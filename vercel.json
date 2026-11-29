@@ -30,6 +30,15 @@
       ]
     },
     {
+      "source": "/Harish-resume-(.*).pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
+    },
+    {
       "source": "/(.*).tex",
       "headers": [
         {

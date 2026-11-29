@@ -16,6 +16,7 @@
     2026-11-29: §3 drops framer-motion and §4 replaces the data-reveal contract with the
                 list of template patterns the site does not use.
     2026-11-29: §5 records the per-page share cards, the journal feed and `npm test`.
+    2026-11-29: §5 records the noindex header on the résumé variant PDFs.
 -->
 
 # Harish G Portfolio: Project Rules
@@ -132,7 +133,11 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   it the host answered 200 at *both*, so every page existed at two URLs and split its own ranking
   signals. The `headers` entries give the content-hashed `/assets` and the self-hosted `/fonts` a
   one-year immutable cache, in place of the 4-hour default that applied to everything. `/og` gets the
-  same, because its share-card filenames are content-hashed.
+  same, because its share-card filenames are content-hashed. Every `/Harish-resume-*.pdf` variant is served with
+  `X-Robots-Tag: noindex` (like the `.tex` sources): they exist to be sent in applications, not found
+  in search, and a company-targeted résumé surfacing for a search of the owner's name would show one
+  employer the version written for another. Only `/resume.pdf`, the one the site links, stays
+  indexable. The rule covers every variant by name pattern, so a new company file needs no edit.
 - **Per-page share cards live in `public/og/`, and they are generated, never hand-edited.** Every page
   but `/` and `/about` (which keep `og-image.png`) gets a 1200x630 card with its own title, so a link
   shared on LinkedIn, X, Slack or WhatsApp says what it points at. The filename carries a hash of the
