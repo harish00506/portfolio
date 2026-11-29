@@ -1,8 +1,10 @@
 import { Link } from 'react-router-dom'
 import { Github } from 'lucide-react'
 import DocCard from '../components/DocCard.jsx'
+import ProjectSubNav from '../components/ProjectSubNav.jsx'
 import { Button } from '@/components/ui/button'
 import { rekhon } from '../data/rekhon.js'
+import { getProjectBySlug, projectPages } from '../data/portfolio.js'
 import { designMeta, designDocs, designTotals } from '../data/rekhonDesign.js'
 
 /**
@@ -15,12 +17,16 @@ import { designMeta, designDocs, designTotals } from '../data/rekhonDesign.js'
  * Changelog: 2026-10-24 - Created, splitting the proposals out of /rekhon/docs.
  *            2026-10-31 - Scroll motion: header rises in with CSS, the rest reveals as it scrolls in.
  *            2026-11-29 - Scroll reveals removed, no arrow icon on the back button, commas in the totals heading.
+ *            2026-11-29 - ProjectSubNav at the top replaces the "The app as it is" button.
  */
 export default function RekhonDesignPage() {
+  const project = getProjectBySlug(rekhon.slug)
   return (
     <article className="pb-24 pt-28 sm:pt-32">
       <div className="container-x">
-        <header>
+        <ProjectSubNav name={project.name} pages={projectPages(project)} current={project.designPage} />
+
+        <header className="mt-8">
           <h1 className="display rise max-w-[22ch] text-balance text-[clamp(1.875rem,6vw,4.5rem)] font-extrabold leading-[0.98] text-foreground">
             {designMeta.h1}
           </h1>
@@ -30,11 +36,6 @@ export default function RekhonDesignPage() {
           </p>
 
           <div style={{ animationDelay: '0.18s' }} className="rise mt-8 flex flex-wrap items-center gap-3">
-            <Button variant="outline" asChild>
-              <Link to="/rekhon/docs">
-                The app as it is
-              </Link>
-            </Button>
             <Button variant="outline" asChild>
               <a href={rekhon.repo} target="_blank" rel="noreferrer">
                 <Github />

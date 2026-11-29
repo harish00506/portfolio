@@ -8,6 +8,13 @@
 // and emits dist/404.html (noindex, no canonical, no structured data).
 //
 // Changelog:
+//   2026-11-29 - Sitemap and share-card selection moved to scripts/seo/ (output unchanged).
+//   2026-11-29 - Per-page share cards (scripts/seo/shareCards.mjs): og:image, twitter:image and
+//                their alt text follow the page, with the site card as the fallback.
+//   2026-11-29 - Writes the journal RSS feed (scripts/seo/feed.mjs) and links it from every page head.
+//   2026-11-29 - og:type per route (article / website / profile) with article:* tags on posts and
+//                case studies; a journal post's <lastmod> is its own date.
+//   2026-11-29 - JSON-LD builders moved to scripts/seo/structuredData.mjs (output unchanged).
 //   2026-10-24 - llms.txt is generated here instead of being hand-maintained in public/, and the
 //                build fails if a route it builds is not described (see the llms.txt gate below).
 //   2026-09-12 - Meta patterns tolerate wrapped tags; the build fails if a description is not rewritten.
@@ -16,9 +23,12 @@
 //                length gate, BreadcrumbList on case studies, ProfilePage on /about, and a noindex 404.
 import { readFile, writeFile, rm, mkdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
-import { execFileSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
+import { StructuredData } from './seo/structuredData.mjs'
+import { JournalFeed } from './seo/feed.mjs'
+import { ShareCardLinker, MANIFEST } from './seo/shareCards.mjs'
+import { Sitemap } from './seo/sitemap.mjs'
 
 const root = path.resolve(fileURLToPath(import.meta.url), '../..')
 const distDir = path.join(root, 'dist')
@@ -62,191 +72,21 @@ const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const abs = (route) => `${site.url}${route === '/' ? '/' : route}`
 
 // --- shared JSON-LD builders ----------------------------------------------
-const [locality, country] = profile.location.split(',').map((s) => s.trim())
-const sameAs = Object.values(profile.socials).filter(
-  (u) => u && !u.endsWith('github.com/') && !u.endsWith('linkedin.com/'),
-)
-
-const personLd = {
-  '@type': 'Person',
-  name: profile.name,
-  jobTitle: profile.title,
-  description: profile.metaDescription,
-  email: `mailto:${profile.email}`,
-  telephone: profile.phone,
-  url: site.url,
-  image: `${site.url}${site.ogImage}`,
-  address: { '@type': 'PostalAddress', addressLocality: locality, addressCountry: country },
-  knowsAbout: skills.flatMap((g) => g.items),
-  alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
-  ...(experience[0] && { worksFor: { '@type': 'Organization', name: experience[0].company } }),
-  ...(sameAs.length && { sameAs }),
-}
-
-const websiteLd = { '@type': 'WebSite', name: `${profile.name} | Portfolio`, url: site.url }
-
-const projectLd = (p) => ({
-  '@type': 'SoftwareSourceCode',
-  ...(p.roadmap?.asOf && { dateModified: p.roadmap.asOf }),
-  name: p.name,
-  description: p.metaDescription ?? p.blurb,
-  keywords: p.tags.join(', '),
-  url: abs(`/works/${p.slug}`),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
+// The schema.org builders live in scripts/seo/structuredData.mjs.
+const sd = new StructuredData({
+  site, profile, skills, projects, experience, education, journalMeta, rekhon, docsMeta, allDocs, designMeta, designDocs,
 })
 
-// Breadcrumbs let Google show "Home › Work › Project" in place of a bare URL.
-const breadcrumbLd = (p) => ({
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: 'Work', item: abs('/works') },
-    { '@type': 'ListItem', position: 3, name: p.name, item: abs(`/works/${p.slug}`) },
-  ],
-})
+// --- per-route share cards ------------------------------------------------
+// A page with its own card links /og/<key>-<hash>.png once `node scripts/make-share-cards.mjs` has
+// drawn it; until then it falls back to the site card and is listed at the end of the build.
+const cardLinker = new ShareCardLinker({ distDir, site, profile })
+const shareImage = (route, card) => cardLinker.image(route, card)
+const defaultImage = cardLinker.defaultImage
 
-const itemListLd = {
-  '@type': 'ItemList',
-  name: `Projects by ${profile.name}`,
-  itemListElement: projects.map((p, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    url: abs(`/works/${p.slug}`),
-    item: projectLd(p),
-  })),
-}
-
-// A journal entry is a BlogPosting; the index is the Blog that holds them. `datePublished` is the
-// entry's own date (the day the decision landed), which is the only date a reader can check against
-// the repository.
-const blogLd = {
-  '@type': 'Blog',
-  name: `${journalMeta.title} — ${profile.name}`,
-  url: abs('/journal'),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-}
-
-const entryLd = (e) => ({
-  '@type': 'BlogPosting',
-  dateModified: e.date,
-  headline: e.title,
-  description: e.metaDescription ?? e.summary,
-  datePublished: e.date,
-  url: abs(`/journal/${e.slug}`),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-  ...(e.tags?.length && { keywords: e.tags.join(', ') }),
-  isPartOf: { '@type': 'Blog', name: journalMeta.title, url: abs('/journal') },
-  ...(e.source?.href && { citation: e.source.href }),
-})
-
-const entryBreadcrumbLd = (e) => ({
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: journalMeta.title, item: abs('/journal') },
-    { '@type': 'ListItem', position: 3, name: e.title, item: abs(`/journal/${e.slug}`) },
-  ],
-})
-
-// /rekhon describes the app itself, so it gets MobileApplication rather than SoftwareSourceCode
-// (which is what the case study about building it carries). `offers` at price 0 is the honest
-// statement for an app whose source is public and which is not sold; `installUrl` is deliberately
-// absent, because it is not published to any store.
-const appLd = {
-  '@type': 'MobileApplication',
-  name: rekhon.name,
-  alternateName: 'Rekhon personal finance',
-  description: rekhon.metaDescription,
-  applicationCategory: 'FinanceApplication',
-  applicationSubCategory: 'Personal finance',
-  operatingSystem: 'Android',
-  softwareVersion: '0.13.9',
-  url: abs('/rekhon'),
-  codeRepository: rekhon.repo,
-  programmingLanguage: 'Kotlin',
-  license: 'https://www.gnu.org/licenses/agpl-3.0.html',
-  isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-  featureList: rekhon.facts.map((f) => `${f.label}: ${f.value}`),
-  dateModified: rekhon.updated,
-}
-
-// FAQPage from the same data the page renders, so the markup can never claim an answer the page
-// does not show — Google treats that as a violation, and it would be a lie besides.
-const faqLd = {
-  '@type': 'FAQPage',
-  mainEntity: rekhon.faq.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  })),
-}
-
-const rekhonBreadcrumbLd = {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: rekhon.name, item: abs('/rekhon') },
-  ],
-}
-
-// /rekhon/docs hands over eleven downloadable PDFs, so it is a CollectionPage whose parts are
-// DigitalDocuments. `contentUrl` is the file the page actually serves, which is what makes the
-// markup checkable: a crawler can fetch every one of them.
-const docsCollectionLd = {
-  '@type': 'CollectionPage',
-  name: docsMeta.h1,
-  description: docsMeta.metaDescription,
-  url: abs('/rekhon/docs'),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-  about: { '@type': 'MobileApplication', name: rekhon.name, url: abs('/rekhon') },
-  hasPart: allDocs.map((d) => ({
-    '@type': 'DigitalDocument',
-    name: d.title,
-    description: d.what,
-    url: abs('/rekhon/docs'),
-    contentUrl: `${site.url}${d.href}`,
-    encodingFormat: 'application/pdf',
-    author: { '@type': 'Person', name: profile.name, url: site.url },
-  })),
-}
-
-const designCollectionLd = {
-  '@type': 'CollectionPage',
-  name: designMeta.h1,
-  description: designMeta.metaDescription,
-  url: abs('/rekhon/design'),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-  about: { '@type': 'MobileApplication', name: rekhon.name, url: abs('/rekhon') },
-  hasPart: designDocs.map((d) => ({
-    '@type': 'DigitalDocument',
-    name: d.title,
-    description: d.what,
-    url: abs('/rekhon/design'),
-    contentUrl: `${site.url}${d.href}`,
-    encodingFormat: 'application/pdf',
-    author: { '@type': 'Person', name: profile.name, url: site.url },
-  })),
-}
-
-const designBreadcrumbLd = {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: rekhon.name, item: abs('/rekhon') },
-    { '@type': 'ListItem', position: 3, name: 'Design', item: abs('/rekhon/design') },
-  ],
-}
-
-const docsBreadcrumbLd = {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: rekhon.name, item: abs('/rekhon') },
-    { '@type': 'ListItem', position: 3, name: 'Documents', item: abs('/rekhon/docs') },
-  ],
-}
+/** "25 Jul 2026" from '2026-07-25', for card labels. */
+const cardDay = (iso) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
 
 // --- per-route metadata + structured data ---------------------------------
 function metaFor(route) {
@@ -254,77 +94,102 @@ function metaFor(route) {
     return {
       title: `${profile.name} | ${profile.title}`,
       description: profile.metaDescription,
-      ld: { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, itemListLd] },
+      ogType: 'profile',
+      ld: { '@context': 'https://schema.org', '@graph': [sd.person(), sd.website(), sd.projectList()] },
     }
   }
   if (route === '/works') {
     const areas = projectCategories.filter((c) => c !== 'All').join(', ')
+    const image = shareImage(route, { title: `Projects by ${profile.name}`, label: `${projects.length} case studies: ${areas}` })
     return {
+      image,
       title: `Projects by ${profile.name} | ${profile.title}`,
       description: `Case studies by ${profile.name} across ${areas}: each with its architecture, real code and results.`,
-      ld: { '@context': 'https://schema.org', ...itemListLd },
+      ogType: 'website',
+      ld: { '@context': 'https://schema.org', ...sd.projectList() },
     }
   }
   if (route === '/about') {
     return {
       title: `About ${profile.name} | ${profile.title}`,
-      description: `${profile.name}, ${profile.title} in ${locality}: skills, experience at ${experience[0].company} and education.`,
-      ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs('/about'), mainEntity: personLd },
+      description: `${profile.name}, ${profile.title} in ${sd.locality}: skills, experience at ${experience[0].company} and education.`,
+      ogType: 'profile',
+      ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs('/about'), mainEntity: sd.person() },
     }
   }
   if (route === '/rekhon') {
+    const image = shareImage(route, { title: rekhon.metaTitle, label: rekhon.kicker })
     return {
+      image,
       title: `${rekhon.metaTitle} | ${profile.name}`,
       description: rekhon.metaDescription,
-      ld: { '@context': 'https://schema.org', '@graph': [appLd, faqLd, rekhonBreadcrumbLd] },
+      ogType: 'website',
+      ld: { '@context': 'https://schema.org', '@graph': [sd.app(), sd.faq(), sd.rekhonBreadcrumb()] },
     }
   }
   if (route === '/rekhon/docs') {
+    const image = shareImage(route, { title: docsMeta.h1, label: docsMeta.kicker })
     return {
+      image,
       title: `${docsMeta.metaTitle} | ${profile.name}`,
       description: docsMeta.metaDescription,
-      ld: { '@context': 'https://schema.org', '@graph': [docsCollectionLd, docsBreadcrumbLd] },
+      ogType: 'website',
+      ld: { '@context': 'https://schema.org', '@graph': [sd.docsCollection(), sd.rekhonChildBreadcrumb('Documents', '/rekhon/docs')] },
     }
   }
   if (route === '/rekhon/design') {
+    const image = shareImage(route, { title: designMeta.h1, label: designMeta.kicker })
     return {
+      image,
       title: `${designMeta.metaTitle} | ${profile.name}`,
       description: designMeta.metaDescription,
-      ld: { '@context': 'https://schema.org', '@graph': [designCollectionLd, designBreadcrumbLd] },
+      ogType: 'website',
+      ld: { '@context': 'https://schema.org', '@graph': [sd.designCollection(), sd.rekhonChildBreadcrumb('Design', '/rekhon/design')] },
     }
   }
   if (route === '/journal') {
+    const image = shareImage(route, { title: journalMeta.title, label: `Notes from building Rekhon. ${journalMeta.cadenceLabel}` })
     return {
+      image,
       title: `${journalMeta.title} | ${profile.name}`,
       description: `Dated notes from building Rekhon: the decisions, the trade-offs and the records behind them. ${journalMeta.cadenceLabel}.`,
+      ogType: 'website',
       ld: {
         '@context': 'https://schema.org',
-        '@graph': [{ ...blogLd, blogPost: publishedEntries.map(entryLd) }],
+        '@graph': [{ ...sd.blog(), blogPost: publishedEntries.map((e) => sd.entry(e)) }],
       },
     }
   }
   if (route.startsWith('/journal/')) {
     const entrySlug = route.replace('/journal/', '')
     const e = publishedEntries.find((x) => x.slug === entrySlug)
+    const image = shareImage(route, { title: e.title, label: `${journalMeta.title}, ${cardDay(e.date)}` })
     return {
+      image,
       title: `${e.title} | ${profile.name}`,
       description: e.metaDescription ?? e.summary,
-      ld: { '@context': 'https://schema.org', '@graph': [entryLd(e), entryBreadcrumbLd(e)] },
+      ogType: 'article',
+      article: { published: e.date, modified: e.date, section: journalMeta.title, tags: e.tags ?? [] },
+      ld: { '@context': 'https://schema.org', '@graph': [{ ...sd.entry(e), image: image.url }, sd.entryBreadcrumb(e)] },
     }
   }
   // /works/:slug
   const slug = route.replace('/works/', '')
   const p = projects.find((x) => x.slug === slug)
+  const image = shareImage(route, { title: p.metaTitle ?? p.name, label: `Case study: ${p.categories.join(', ')}` })
   return {
+    image,
     title: `${p.metaTitle ?? p.name} | ${profile.name}`,
     description: p.metaDescription ?? p.blurb,
-    ld: { '@context': 'https://schema.org', '@graph': [projectLd(p), breadcrumbLd(p)] },
+    ogType: 'article',
+    article: { section: 'Case study', tags: p.tags },
+    ld: { '@context': 'https://schema.org', '@graph': [{ ...sd.project(p), image: image.url }, sd.projectBreadcrumb(p)] },
   }
 }
 
 // Rewrite the template <head> for a given route and inject body + JSON-LD.
 function buildHtml(route, appHtml) {
-  const { title, description, ld } = metaFor(route)
+  const { title, description, ld, ogType, article, image = defaultImage } = metaFor(route)
   if (title.length > TITLE_MAX) {
     throw new Error(`prerender: title for ${route} is ${title.length} chars (max ${TITLE_MAX}): "${title}"`)
   }
@@ -350,6 +215,11 @@ function buildHtml(route, appHtml) {
       `$1${escapeAttr(description)}$2`,
     )
     .replace(/(<meta\s+property="og:url"\s+content=")[\s\S]*?("\s*\/>)/, `$1${url}$2`)
+    .replace(/(<meta\s+property="og:type"\s+content=")[\s\S]*?("\s*\/>)/, `$1${ogType}$2`)
+    .replace(/(<meta\s+property="og:image"\s+content=")[\s\S]*?("\s*\/>)/, `$1${image.url}$2`)
+    .replace(/(<meta\s+name="twitter:image"\s+content=")[\s\S]*?("\s*\/>)/, `$1${image.url}$2`)
+    .replace(/(<meta\s+property="og:image:alt"\s+content=")[\s\S]*?("\s*\/>)/, `$1${escapeAttr(image.alt)}$2`)
+    .replace(/(<meta\s+name="twitter:image:alt"\s+content=")[\s\S]*?("\s*\/>)/, `$1${escapeAttr(image.alt)}$2`)
     .replace(/(<meta\s+name="twitter:title"\s+content=")[\s\S]*?("\s*\/>)/, `$1${escapeAttr(title)}$2`)
     .replace(
       /(<meta\s+name="twitter:description"\s+content=")[\s\S]*?("\s*\/>)/,
@@ -364,12 +234,33 @@ function buildHtml(route, appHtml) {
     }
   }
 
+  if (!html.includes(`<meta property="og:image" content="${image.url}"`)) {
+    throw new Error(`prerender: og:image was not rewritten for ${route}`)
+  }
+  // og:type said "profile" on every page, journal posts included, until each route declared its own.
+  if (!new RegExp(`<meta\\s+property="og:type"\\s+content="${ogType}"`).test(html)) {
+    throw new Error(`prerender: og:type was not rewritten to "${ogType}" for ${route}`)
+  }
+  // article:* lets LinkedIn, Facebook and Slack show a post's date and topic on the share card.
+  if (article) {
+    const tags = [
+      article.published && `<meta property="article:published_time" content="${article.published}" />`,
+      article.modified && `<meta property="article:modified_time" content="${article.modified}" />`,
+      `<meta property="article:author" content="${site.url}/about" />`,
+      article.section && `<meta property="article:section" content="${escapeAttr(article.section)}" />`,
+      ...article.tags.map((t) => `<meta property="article:tag" content="${escapeAttr(t)}" />`),
+    ].filter(Boolean)
+    html = html.replace(/(<meta\s+property="og:type"[^>]*\/>)/, `$1\n    ${tags.join('\n    ')}`)
+  }
+
   if (!html.includes('<div id="root"></div>')) {
     throw new Error('prerender: could not find empty <div id="root"></div> in template')
   }
+  // Feed auto-discovery on every page, so a reader or tool pointed at any URL finds the journal feed.
+  const feedLink = `<link rel="alternate" type="application/rss+xml" title="${escapeAttr(`${journalMeta.title} | ${profile.name}`)}" href="${JournalFeed.PATH}" />`
   html = html
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
-    .replace('</head>', `    ${jsonLd}\n  </head>`)
+    .replace('</head>', `    ${feedLink}\n    ${jsonLd}\n  </head>`)
   return html
 }
 
@@ -475,55 +366,8 @@ const notFoundHtml = buildHtml('/', render('/__not_found__'))
   .replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
 await writeFile(path.join(distDir, '404.html'), notFoundHtml, 'utf8')
 
-// Regenerate sitemap.xml from the route list (overwrites the static copy).
-//
-// <lastmod> used to be today's date on every URL, which meant every deploy told crawlers that all
-// twelve pages had just changed. Google ignores a lastmod it cannot trust, so the claim bought
-// nothing and cost the signal. Each route now reports the last commit that touched the files it is
-// actually built from. On a shallow CI clone git may know only one commit, and in a tarball it may
-// not be there at all; either way this falls back to today rather than failing the build, because a
-// missing date is a worse sitemap than an imprecise one.
-const today = new Date().toISOString().slice(0, 10)
-
-const lastCommitDate = (paths) => {
-  try {
-    const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', ...paths], {
-      cwd: root,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
-    }).trim()
-    return out ? out.slice(0, 10) : today
-  } catch {
-    return today
-  }
-}
-
-// Every route renders from portfolio.js, so each one's date is the later of that file and its page.
-const dataFile = 'src/data/portfolio.js'
-const journalFile = 'src/data/journal.js'
-const lastmodFor = (route) => {
-  if (route === '/') return lastCommitDate([dataFile, 'src/pages/HomePage.jsx', 'src/components/Hero.jsx'])
-  if (route === '/works') return lastCommitDate([dataFile, 'src/pages/WorksPage.jsx'])
-  if (route === '/about') return lastCommitDate([dataFile, 'src/pages/AboutPage.jsx'])
-  if (route === '/rekhon') return lastCommitDate(['src/data/rekhon.js', 'src/pages/RekhonPage.jsx'])
-  if (route === '/rekhon/docs')
-    return lastCommitDate(['src/data/rekhonDocs.js', 'src/pages/RekhonDocsPage.jsx'])
-  if (route === '/rekhon/design')
-    return lastCommitDate(['src/data/rekhonDesign.js', 'src/pages/RekhonDesignPage.jsx'])
-  if (route === '/journal') return lastCommitDate([journalFile, 'src/pages/JournalPage.jsx'])
-  if (route.startsWith('/journal/')) return lastCommitDate([journalFile, 'src/pages/JournalPostPage.jsx'])
-  return lastCommitDate([dataFile, 'src/pages/ProjectDetailPage.jsx'])
-}
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes
-  .map(
-    (r) =>
-      `  <url>\n    <loc>${abs(r)}</loc>\n    <lastmod>${lastmodFor(r)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${r === '/' ? '1.0' : r === '/rekhon' ? '0.9' : '0.8'}</priority>\n  </url>`,
-  )
-  .join('\n')}
-</urlset>
-`
+// Regenerate sitemap.xml from the route list (scripts/seo/sitemap.mjs explains the <lastmod> rules).
+const sitemap = new Sitemap({ root, abs, publishedEntries }).render(routes)
 await writeFile(path.join(distDir, 'sitemap.xml'), sitemap, 'utf8')
 
 // Regenerate llms.txt from the data files, for the same reason the sitemap is generated: the
@@ -562,6 +406,20 @@ if (undescribed.length || phantom.length) {
 }
 
 await writeFile(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8')
+
+// The journal's RSS feed, from the same published entries the pages render.
+const feed = new JournalFeed({ site, profile, journalMeta, entries: publishedEntries }).render()
+await writeFile(path.join(distDir, JournalFeed.PATH), feed, 'utf8')
+
+// The manifest make-share-cards.mjs draws from. A missing card is a warning, not a failure: the page
+// still ships, with the site card, and the fix is one command away.
+await writeFile(path.join(distDir, MANIFEST), `${JSON.stringify(cardLinker.cards, null, 2)}\n`, 'utf8')
+if (cardLinker.missing.length) {
+  console.warn(
+    `prerender: ${cardLinker.missing.length} page(s) use the site share card because theirs is missing or stale:\n  ` +
+      `${cardLinker.missing.join('\n  ')}\n  Run \`node scripts/make-share-cards.mjs\`, then rebuild.`,
+  )
+}
 
 // `rekhonCounted` is the structured copy of figures that are also prose inside portfolio.js, which
 // by §2 imports nothing and so cannot read them. This is what keeps the two in step: recount one

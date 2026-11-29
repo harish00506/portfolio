@@ -1,9 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Github, Palette } from 'lucide-react'
 import DocCard from '../components/DocCard.jsx'
+import ProjectSubNav from '../components/ProjectSubNav.jsx'
+import OnThisPage from '../components/OnThisPage.jsx'
 import ArticleFigure, { WorkedSum, DataTable, FlowDiagram } from '../components/ArticleFigure.jsx'
 import { Button } from '@/components/ui/button'
 import { rekhon, rekhonCounted } from '../data/rekhon.js'
+import { getProjectBySlug, projectPages } from '../data/portfolio.js'
 import { docsMeta, docGroups, docContents, docTotals, docsSource } from '../data/rekhonDocs.js'
 import { articleSections, articleContents } from '../data/rekhonArticle.js'
 
@@ -23,6 +26,8 @@ import { articleSections, articleContents } from '../data/rekhonArticle.js'
  *   2026-10-31 - Scroll motion: header rises in with CSS; headings, paragraphs, tables, cards and
  *                callouts reveal as they scroll in. The sum and the flow animate themselves.
  *   2026-11-29 - Scroll reveals removed, and no arrow icon on the back button.
+ *   2026-11-29 - ProjectSubNav at the top replaces the "What the app is" button.
+ *   2026-11-29 - Both contents boxes are the shared OnThisPage component.
  */
 
 /** Renders an ISO day as e.g. "23 October 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
@@ -36,10 +41,13 @@ function formatDay(iso) {
 }
 
 export default function RekhonDocsPage() {
+  const project = getProjectBySlug(rekhon.slug)
   return (
     <article className="pb-24 pt-28 sm:pt-32">
       <div className="container-x">
-        <header>
+        <ProjectSubNav name={project.name} pages={projectPages(project)} current={project.docsPage} />
+
+        <header className="mt-8">
           <h1 className="display rise max-w-[22ch] text-balance text-[clamp(1.875rem,6vw,4.5rem)] font-extrabold leading-[0.98] text-foreground">
             {docsMeta.h1}
           </h1>
@@ -49,11 +57,6 @@ export default function RekhonDocsPage() {
           </p>
 
           <div style={{ animationDelay: '0.18s' }} className="rise mt-8 flex flex-wrap items-center gap-3">
-            <Button variant="outline" asChild>
-              <Link to="/rekhon">
-                What the app is
-              </Link>
-            </Button>
             <Button variant="outline" asChild>
               <a href={rekhon.repo} target="_blank" rel="noreferrer">
                 <Github />
@@ -74,21 +77,11 @@ export default function RekhonDocsPage() {
         {/* The article. It comes before the downloads because a shelf of PDFs answers a question
             nobody has yet asked: it is useful once you want a document, useless for deciding
             whether you do. Every picture is an artefact the app's own build produces. */}
-        <nav aria-label="What this page explains" className="mt-14 bg-secondary p-6">
-          <h2 className="display text-xl font-bold text-foreground">What this page explains</h2>
-          <ol className="mt-4 grid gap-2 sm:grid-cols-2">
-            {articleContents.map((c, i) => (
-              <li key={c.id}>
-                <a
-                  href={`#${c.id}`}
-                  className="rounded-sm leading-relaxed text-foreground underline decoration-primary/60 underline-offset-[4px] transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {c.heading}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <OnThisPage
+          title="What this page explains"
+          ordered
+          items={articleContents.map((c) => ({ id: c.id, label: c.heading }))}
+        />
 
         {articleSections.map((section) => (
           <section key={section.id} aria-labelledby={section.id} className="mt-20">
@@ -147,22 +140,7 @@ export default function RekhonDocsPage() {
 
         {/* On-page contents. Eleven cards is a long scroll, and these sometimes surface as
             sitelinks in search results. */}
-        <nav aria-label="On this page" className="mt-14 bg-secondary p-6">
-          <h2 className="display text-xl font-bold text-foreground">On this page</h2>
-          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-            {docContents.map((c) => (
-              <li key={c.id}>
-                <a
-                  href={`#${c.id}`}
-                  className="rounded-sm leading-relaxed text-foreground underline decoration-primary/60 underline-offset-[4px] transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {c.title}{' '}
-                  <span className="text-muted-foreground">({c.count})</span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <OnThisPage items={docContents.map((c) => ({ id: c.id, label: c.title, note: c.count }))} />
 
         {docGroups.map((group) => (
           <section key={group.id} aria-labelledby={group.id} className="mt-20">

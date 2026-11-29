@@ -912,6 +912,21 @@ export function getProjectBySlug(slug) {
   return projects.find((p) => p.slug === slug)
 }
 
+// The pages one project spans, in reading order, as [{ to, label }]: the case study first, then
+// whichever of appPage / docsPage / designPage it has. Empty for a project with only a case study.
+// Why: Rekhon is four pages, and a Laws of UX audit (Mental Model) found none of them showed the
+// other three or which one you were on. ProjectSubNav renders this list on all four, so the set and
+// its labels have one definition.
+export function projectPages(project) {
+  const extra = [
+    [project.appPage, 'What the app does'],
+    [project.docsPage, 'The documents'],
+    [project.designPage, 'Design proposals'],
+  ].filter(([to]) => to)
+  if (!extra.length) return []
+  return [{ to: `/works/${project.slug}`, label: 'Case study' }, ...extra.map(([to, label]) => ({ to, label }))]
+}
+
 export const education = {
   degree: 'B.E. in Information Science & Engineering',
   school: 'Vivekananda Institute of Technology, Bangalore',

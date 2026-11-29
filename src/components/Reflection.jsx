@@ -5,7 +5,12 @@
  * Result: A short list of concrete changes, or nothing when the project has none recorded.
  * Changelog: 2026-09-12 - Created for the Switchboard case-study layout.
  *            2026-11-29 - Removed the "Looking back" eyebrow above the heading.
+ *            2026-11-29 - Heading text and id exported as reflectionHeading for the case-study contents list.
  */
+
+// The section's heading and its id, exported so a page's "On this page" list links here with the
+// same words the heading shows.
+export const reflectionHeading = { id: 'reflection-title', label: 'What I would do differently' }
 
 /**
  * Reflection section.
@@ -18,14 +23,14 @@ export default function Reflection({ items = [] }) {
 
   return (
     <section
-      aria-labelledby="reflection-title"
+      aria-labelledby={reflectionHeading.id}
       className="bg-secondary p-6 sm:p-10"
     >
       <h2
-        id="reflection-title"
+        id={reflectionHeading.id}
         className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
       >
-        What I would do differently
+        {reflectionHeading.label}
       </h2>
       <ul className="mt-8 space-y-4">
         {items.map((item) => (

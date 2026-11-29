@@ -7,6 +7,7 @@
  *         phone number.
  * Changelog: 2026-09-12 - Created; replaces Contact.jsx and Footer.jsx.
  *            2026-11-29 - Dropped the arrow icons after the email address and "Back to top".
+ *            2026-11-29 - "Back to top" and the email link are 44 px tall targets (were 20 and 28 px).
  */
 import { FileText, Github, Linkedin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -39,7 +40,7 @@ export default function SayHello({ profile }) {
 
         <a
           href={`mailto:${email}`}
-          className="group mt-10 inline-flex max-w-full items-center gap-3 text-[clamp(1.15rem,4vw,2.25rem)] font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[0.3em] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+          className="group mt-10 inline-flex min-h-11 max-w-full items-center gap-3 text-[clamp(1.15rem,4vw,2.25rem)] font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[0.3em] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
         >
           <span className="break-all">{email}</span>
         </a>
@@ -65,7 +66,7 @@ export default function SayHello({ profile }) {
           </p>
           <a
             href="#top"
-            className="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Back to top
           </a>
