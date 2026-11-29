@@ -7,6 +7,7 @@
  * Result: Four or five short lanes, every planned or blocked item visibly labelled as such, and an
  *         as-of date so a stale roadmap looks stale instead of looking current.
  * Changelog: 2026-10-11 - Created for the Rekhon case study.
+ *            2026-11-29 - Removed the "Where it stands" eyebrow above the heading.
  */
 
 const LANE_STYLE = {
@@ -92,10 +93,9 @@ export default function ProjectRoadmap({ roadmap }) {
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <div>
-          <p className="kicker">Where it stands</p>
           <h2
             id="roadmap-title"
-            className="display mt-3 text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
+            className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
           >
             Roadmap
           </h2>

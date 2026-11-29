@@ -6,8 +6,9 @@
  * Result: A contact block on every route, anchored at #contact for the navbar. It deliberately shows no
  *         phone number.
  * Changelog: 2026-09-12 - Created; replaces Contact.jsx and Footer.jsx.
+ *            2026-11-29 - Dropped the arrow icons after the email address and "Back to top".
  */
-import { ArrowUp, ArrowUpRight, FileText, Github, Linkedin } from 'lucide-react'
+import { FileText, Github, Linkedin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 
 /**
@@ -41,10 +42,6 @@ export default function SayHello({ profile }) {
           className="group mt-10 inline-flex max-w-full items-center gap-3 text-[clamp(1.15rem,4vw,2.25rem)] font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[0.3em] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
         >
           <span className="break-all">{email}</span>
-          <ArrowUpRight
-            aria-hidden
-            className="h-[0.9em] w-[0.9em] flex-none transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-          />
         </a>
 
         <ul className="mt-10 flex flex-wrap gap-3">
@@ -71,7 +68,6 @@ export default function SayHello({ profile }) {
             className="inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Back to top
-            <ArrowUp size={14} aria-hidden />
           </a>
         </div>
       </div>

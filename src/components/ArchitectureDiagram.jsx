@@ -3,10 +3,11 @@
  *      way a request moves through a system is exactly what a technical reader wants to see. Each step
  *      names the real file that handles it, so the picture doubles as evidence.
  * What: The architecture flow on a project page.
- * Result: An ordered chain of steps (numbered, because the order is the point) with the data stores
- *         beneath. It is plain HTML rather than SVG, so it reads in order for screen readers, wraps to a
+ * Result: An ordered chain of steps joined by arrows, with the data stores beneath. It is plain HTML rather than SVG, so it reads in order for screen readers, wraps to a
  *         vertical chain on phones, and takes every colour from the theme tokens.
  * Changelog: 2026-09-12 - Created for the Switchboard case-study layout.
+ *            2026-11-29 - Dropped the step numbers (the arrows and the <ol> already carry the
+ *            order) and the "How it works" label beside the title.
  */
 import { ArrowDown, ArrowRight } from 'lucide-react'
 
@@ -22,12 +23,7 @@ export default function ArchitectureDiagram({ diagram }) {
 
   return (
     <figure className="bg-secondary p-5 sm:p-8">
-      <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-        <span className="text-sm font-medium text-muted-foreground">
-          How it works
-        </span>
-        <span className="display text-lg font-bold text-foreground sm:text-xl">{title}</span>
-      </figcaption>
+      <figcaption className="display text-lg font-bold text-foreground sm:text-xl">{title}</figcaption>
 
       <ol
         style={{ '--steps': steps.length }}
@@ -36,10 +32,7 @@ export default function ArchitectureDiagram({ diagram }) {
         {steps.map(({ label, detail }, i) => (
           <li key={label} className="relative">
             <div className="h-full bg-secondary p-4">
-              <span className="text-sm font-medium text-primary">
-                {i + 1}
-              </span>
-              <p className="mt-1 text-sm font-semibold leading-snug text-foreground">{label}</p>
+              <p className="text-sm font-semibold leading-snug text-foreground">{label}</p>
               {detail && (
                 <p className="mt-1 break-words text-sm font-medium leading-snug text-muted-foreground">
                   {detail}

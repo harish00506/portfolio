@@ -13,6 +13,8 @@
                 document cards collapse.
     2026-10-24: §5 records that llms.txt is generated, and §1 that counted figures live in a
                 structured export rather than in prose.
+    2026-11-29: §3 drops framer-motion and §4 replaces the data-reveal contract with the
+                list of template patterns the site does not use.
 -->
 
 # Harish G Portfolio: Project Rules
@@ -55,8 +57,8 @@ Routes live in `src/App.jsx` and nowhere else.
 
 ## 3. Stack (pinned: a swap needs a note in this file)
 
-React 18 · Vite 5 · **react-router-dom 6** · Tailwind CSS 3 + shadcn/ui (Switchboard tokens) ·
-framer-motion · lucide-react. Ship no new dependency for what a few lines of the existing stack does.
+React 18, Vite 5, **react-router-dom 6**, Tailwind CSS 3 + shadcn/ui (Switchboard tokens) and
+lucide-react. Ship no new dependency for what a few lines of the existing stack does.
 
 > **2026-09-12:** Editorial Light → **Switchboard**: Schibsted Grotesk / Atkinson Hyperlegible Next /
 > Martian Mono, carmine primary, and a live dark palette (`.dark` on `<html>`, set before paint by
@@ -69,6 +71,9 @@ framer-motion · lucide-react. Ship no new dependency for what a few lines of th
 > step (`bg-card` on a `bg-secondary` section, `bg-secondary` on the page). A `.kicker` context line goes
 > *under* a heading, never above it. Check a page with the skill's `inspect.mjs` against a static serve
 > of `dist/`.
+>
+> **2026-11-29:** framer-motion removed. Its only job was fading blocks in on scroll, which is gone
+> (§4), and the CSS `.rise` entrance on page headers needs no library.
 
 ## 4. Styling
 
@@ -80,17 +85,15 @@ framer-motion · lucide-react. Ship no new dependency for what a few lines of th
 - **Text contrast is AA (4.5:1) in both themes.** An opacity modifier on a text colour is where this
   breaks: `text-muted-foreground/70` measured 3.12:1 on light and 4.13:1 on dark and failed both.
   Use the bare token; if a thing is decorative, mark it `aria-hidden` rather than fading it.
-- **Every scroll-reveal wrapper must carry `data-reveal`.** framer-motion serialises its `initial`
-  state into an *inline* style during SSR, so a reveal block ships as `opacity:0` and only
-  JavaScript ever clears it. Before this was fixed the prerendered home page painted 15 blocks
-  invisible, `/about` 17 and `/works` 11: with JS off the site was a hero and then nothing, which
-  quietly undid the SSG. `index.html` adds `js-ready` to `<html>` before first paint, and
-  `index.css` carries `html:not(.js-ready) [data-reveal]` plus a `prefers-reduced-motion` twin, both
-  `!important` because a class cannot otherwise beat an inline style. **A new `motion.*` wrapper with
-  an `initial` opacity and no `data-reveal` reintroduces the bug** — and nothing fails the build if
-  you forget, so check the rendered HTML: every `style="opacity:0"` element must also match
-  `data-reveal`. The reduced-motion twin is also the only thing that honours that setting for
-  framer-motion; the `.rise` media query below covers the CSS animations only.
+- **No stock AI-template patterns.** Specifically: no scroll-triggered fade-ins (content is in
+  the prerendered HTML and simply there; the old framer-motion reveals also shipped every block as
+  inline `opacity:0`, so with JS off the site was a hero and then nothing). No arrow icons on
+  buttons or text links; arrows only where they show flow in a diagram. No `·` between words (use
+  commas or a colon). No label above a heading (an eyebrow); a `.kicker` goes under it. No step or
+  section numbers as decoration. No sparkle icons, pulsing status dots, glow blobs behind the hero,
+  cream page backgrounds, coloured left borders, dithering, or a single italic word in a headline.
+  In copy, avoid the filler words "quiet/quietly" and "real" (as in "real code"), and two-word
+  sentences used for punch.
 - **The three families are self-hosted from `public/fonts`,** not fetched from Google. Loading them
   from fonts.googleapis.com cost a render-blocking request to a third origin plus a second connection
   to fonts.gstatic.com before any text could paint: 960ms of the mobile LCP. `src/index.css` holds the

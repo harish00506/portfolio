@@ -1,7 +1,6 @@
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import ProseBlock from '../components/ProseBlock.jsx'
-import { Reveal, stagger, proseStagger } from '../components/Section.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
 import { Badge } from '@/components/ui/badge'
 import { getEntryBySlug, publishedEntries } from '../data/journal.js'
@@ -17,6 +16,7 @@ import { getProjectBySlug } from '../data/portfolio.js'
  *            2026-10-31 - Scroll motion: the header rises in with CSS at first paint, the body
  *            reveals block by block (a heading leads its paragraphs), then the source and the
  *            neighbours. Restyle: sentence-case h1, full-ink summary, a real h2 for the source.
+ *            2026-11-29 - Scroll reveals removed, and no arrows on the back and earlier/later links.
  */
 
 /** Renders an ISO day as e.g. "25 July 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
@@ -59,7 +59,6 @@ export default function JournalPostPage() {
           to="/journal"
           className="group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <ArrowLeft size={14} aria-hidden className="transition-transform group-hover:-translate-x-1" />
           Build journal
         </Link>
 
@@ -107,14 +106,14 @@ export default function JournalPostPage() {
 
         <div className="mt-2">
           {body.map((block, i) => (
-            <Reveal key={i} delay={proseStagger(body, i)}>
+            <div key={i}>
               <ProseBlock block={block} />
-            </Reveal>
+            </div>
           ))}
         </div>
 
         {source && (
-          <Reveal as="aside" className="mt-16 bg-secondary p-6 sm:p-7">
+          <aside className="mt-16 bg-secondary p-6 sm:p-7">
             <h2 className="display text-xl font-bold text-foreground">Source</h2>
             <a
               href={source.href}
@@ -128,18 +127,17 @@ export default function JournalPostPage() {
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
               Read the decision at its source instead of taking this summary on trust.
             </p>
-          </Reveal>
+          </aside>
         )}
 
         {(prev || next) && (
-          <Reveal as="nav" delay={stagger(1)} aria-label="Other entries" className="mt-20 grid gap-6 pt-10 sm:grid-cols-2">
+          <nav aria-label="Other entries" className="mt-20 grid gap-6 pt-10 sm:grid-cols-2">
             {prev ? (
               <Link
                 to={`/journal/${prev.slug}`}
                 className="group rounded-sm py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                  <ArrowLeft size={14} aria-hidden className="transition-transform group-hover:-translate-x-1" />
                   Earlier
                 </span>
                 <p className="display mt-2 max-w-[24ch] text-balance text-xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
@@ -156,14 +154,13 @@ export default function JournalPostPage() {
               >
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
                   Later
-                  <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-1" />
                 </span>
                 <p className="display mt-2 max-w-[24ch] text-balance text-xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
                   {next.title}
                 </p>
               </Link>
             )}
-          </Reveal>
+          </nav>
         )}
       </div>
     </article>

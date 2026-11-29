@@ -25,6 +25,7 @@ import { Button } from '@/components/ui/button'
  *         form - { label, hint }[] in render order. Labels map to fields by position, so the
  *                array order is the render order.
  * Output: a card element.
+ *   2026-11-29 - Meta line joined with commas instead of middle dots.
  */
 export default function DocCard({ doc, form }) {
   // form[0] is always "What it is", which stays visible; the rest open on request.
@@ -37,13 +38,7 @@ export default function DocCard({ doc, form }) {
           {doc.title}
         </h3>
         <p className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-medium text-muted-foreground">
-          <span>PDF</span>
-          <span aria-hidden>·</span>
-          <span>
-            {doc.pages} {doc.pages === 1 ? 'page' : 'pages'}
-          </span>
-          <span aria-hidden>·</span>
-          <span>{doc.size}</span>
+          PDF, {doc.pages} {doc.pages === 1 ? 'page' : 'pages'}, {doc.size}
         </p>
       </div>
 

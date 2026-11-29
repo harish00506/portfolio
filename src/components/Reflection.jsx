@@ -4,6 +4,7 @@
  * What: The "What I would do differently" section near the end of a project page.
  * Result: A short list of concrete changes, or nothing when the project has none recorded.
  * Changelog: 2026-09-12 - Created for the Switchboard case-study layout.
+ *            2026-11-29 - Removed the "Looking back" eyebrow above the heading.
  */
 
 /**
@@ -20,10 +21,9 @@ export default function Reflection({ items = [] }) {
       aria-labelledby="reflection-title"
       className="bg-secondary p-6 sm:p-10"
     >
-      <p className="kicker">Looking back</p>
       <h2
         id="reflection-title"
-        className="display mt-3 text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
+        className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
       >
         What I would do differently
       </h2>
