@@ -9,6 +9,8 @@
  *            shadow or top bar: the card is a white surface on the grey section.
  *            2026-11-29 - Plain <article>: no scroll reveal, no hover lift, no hover arrow, no "→"
  *            after the inner links, and categories joined with commas instead of middle dots.
+ *            2026-11-29 - Tap targets: the GitHub icon (was 18 x 18 px) and the two inner links
+ *            (were 20 px tall) now give a 44 px hit area; Lighthouse's target-size audit failed them.
  */
 import { Link } from 'react-router-dom'
 import { Github, Star } from 'lucide-react'
@@ -59,7 +61,7 @@ export default function ProjectCard({ project, headingLevel = 3, className }) {
             target="_blank"
             rel="noreferrer"
             aria-label={`${name} source code`}
-            className="relative z-10 mt-1.5 rounded-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative z-10 -m-[13px] mt-[-7px] rounded-sm p-[13px] text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Github size={18} />
           </a>
@@ -86,7 +88,7 @@ export default function ProjectCard({ project, headingLevel = 3, className }) {
           separately clickable link — and it puts that page one hop from the home page and /works,
           which are the pages with the most inbound weight. `z-10` keeps it above the card overlay. */}
       {(appPage || docsPage) && (
-        <div className="relative z-10 mt-2 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <div className="relative z-10 mt-0.5 flex flex-wrap items-center gap-x-5">
           {[
             { to: appPage, label: 'What the app does' },
             { to: docsPage, label: 'The documents' },
@@ -96,7 +98,7 @@ export default function ProjectCard({ project, headingLevel = 3, className }) {
               <Link
                 key={l.to}
                 to={l.to}
-                className="inline-block rounded-sm text-sm font-medium text-foreground underline decoration-primary underline-offset-[3px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-h-11 items-center rounded-sm text-sm font-medium text-foreground underline decoration-primary underline-offset-[3px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {l.label}
               </Link>

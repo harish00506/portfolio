@@ -8,30 +8,39 @@
  *            reflection and previous/next links. The body no longer waits on an animation to be visible,
  *            so the prerendered HTML reads correctly before (and without) JavaScript.
  *            2026-11-29 - No arrow on the back link, commas for the category line, and no eyebrow over the chapter or journal headings.
+ *            2026-11-29 - "All work" and "All entries" are 44 px tall tap targets.
+ *            2026-11-29 - A project spanning several pages shows ProjectSubNav under "All work"; its app, documents and design buttons left the header.
+ *            2026-11-29 - The result figures moved from the Result chapter to just under the header.
+ *            2026-11-29 - Reading time in the category line, and an "On this page" list on case studies long enough to need one.
  */
 import { Link, useParams } from 'react-router-dom'
 import { ExternalLink, Github } from 'lucide-react'
-import { projects, getProjectBySlug } from '../data/portfolio.js'
+import { projects, getProjectBySlug, projectPages } from '../data/portfolio.js'
 import { publishedEntriesForProject } from '../data/journal.js'
 import ArchitectureDiagram from '../components/ArchitectureDiagram.jsx'
 import CodeSample from '../components/CodeSample.jsx'
 import MetricStat from '../components/MetricStat.jsx'
 import ProjectDetails from '../components/ProjectDetails.jsx'
 import ProjectPager from '../components/ProjectPager.jsx'
-import Reflection from '../components/Reflection.jsx'
-import ProjectRoadmap from '../components/ProjectRoadmap.jsx'
+import Reflection, { reflectionHeading } from '../components/Reflection.jsx'
+import OnThisPage from '../components/OnThisPage.jsx'
+import ProjectRoadmap, { roadmapHeading } from '../components/ProjectRoadmap.jsx'
+import ProjectSubNav from '../components/ProjectSubNav.jsx'
 import Screenshot from '../components/Screenshot.jsx'
 import { Button } from '@/components/ui/button'
+import { countWords, readingMinutes, contentsWorthShowing } from '@/lib/readingTime'
+import { uniqueHeadingId } from '@/lib/headingId'
 import NotFoundPage from './NotFoundPage.jsx'
 
 /**
  * One chapter of the story (Situation, Task, Action or Result): the label beside a readable text
  * column, with any wide media (code, screenshots, metrics) spanning the full width below.
  *
- * Input:  label - chapter name; text - narrative string; media - optional React node.
+ * Input:  id - the h2's id, for the contents list; label - chapter name; heading - optional
+ *         descriptive h2; text - narrative string; media - optional React node.
  * Output: <section>, or null when the chapter has neither text nor media.
  */
-function Chapter({ label, heading, text, media }) {
+function Chapter({ id, label, heading, text, media }) {
   if (!text && !media) return null
   // With a `heading`, the descriptive line is the h2 and the STAR label is not shown: a small
   // coloured "Situation" over the real heading was an eyebrow, and nobody searches for it. Without
@@ -42,11 +51,11 @@ function Chapter({ label, heading, text, media }) {
         {heading ? (
           <span aria-hidden className="hidden md:block" />
         ) : (
-          <h2 className="text-sm font-medium text-primary md:pt-1.5">{label}</h2>
+          <h2 id={id} className="text-sm font-medium text-primary md:pt-1.5">{label}</h2>
         )}
         <div>
           {heading && (
-            <h2 className="display max-w-[30ch] text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+            <h2 id={id} className="display max-w-[30ch] text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
               {heading}
             </h2>
           )}
@@ -69,6 +78,9 @@ function Chapter({ label, heading, text, media }) {
  * Input:  slug - the current project's slug (known to exist).
  * Output: { prev, next } project objects.
  */
+// The build-journal section's heading, shared by its h2 and the contents list.
+const journalHeading = { id: 'journal-title', label: 'How the thinking moved' }
+
 function neighbours(slug) {
   const i = projects.findIndex((p) => p.slug === slug)
   const at = (k) => projects[(k + projects.length) % projects.length]
@@ -86,13 +98,31 @@ export default function ProjectDetailPage() {
   const entries = publishedEntriesForProject(slug)
   const action = star.action ?? {}
   const headings = star.headings ?? {}
-  const appPage = project.appPage
-  const docsPage = project.docsPage
-  const designPage = project.designPage
+  const pages = projectPages(project)
   const samples = action.samples ?? []
   const screenshots = action.screenshots ?? []
   const metrics = star.result?.metrics ?? []
   const { prev, next } = neighbours(slug)
+
+  // The four STAR chapters, in order; a chapter with neither text nor media is not rendered.
+  const usedIds = new Set()
+  const chapters = [
+    { label: 'Situation', heading: headings.situation, text: star.situation },
+    { label: 'Task', heading: headings.task, text: star.task },
+    { label: 'Action', heading: headings.action, text: action.narrative, hasMedia: samples.length + screenshots.length > 0 },
+    { label: 'Result', heading: headings.result, text: star.result?.narrative },
+  ]
+    .filter((c) => c.text || c.hasMedia)
+    .map((c) => ({ ...c, id: uniqueHeadingId(c.heading ?? c.label, usedIds) }))
+
+  // Reading time and the contents list (Laws of UX audit: Goal-Gradient Effect, Working Memory).
+  const minutes = readingMinutes(countWords([blurb, star, details?.responsibilities, reflection, roadmap]))
+  const contents = [
+    ...chapters.map((c) => ({ id: c.id, label: c.heading ?? c.label })),
+    roadmap && roadmapHeading,
+    entries.length > 0 && journalHeading,
+    reflection?.length > 0 && reflectionHeading,
+  ].filter(Boolean)
 
   const actionMedia =
     samples.length || screenshots.length ? (
@@ -110,12 +140,14 @@ export default function ProjectDetailPage() {
       </div>
     ) : null
 
-  const resultMedia = metrics.length ? (
-    <div className="grid gap-2 sm:grid-cols-3">
+  // The result figures lead the page, under the header: the Laws of UX audit (Serial Position
+  // Effect) found the outcome sat 6.5 screens into a 13-screen case study on a phone.
+  const resultFigures = metrics.length ? (
+    <section aria-label="Results" className="mt-12 grid gap-2 sm:grid-cols-3">
       {metrics.map((m) => (
         <MetricStat key={m.label} metric={m} />
       ))}
-    </div>
+    </section>
   ) : null
 
   return (
@@ -123,40 +155,27 @@ export default function ProjectDetailPage() {
       <div className="container-x">
         <Link
           to="/works"
-          className="group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           All work
         </Link>
 
-        <header className="mt-10">
+        <ProjectSubNav name={name} pages={pages} current={`/works/${slug}`} className="mt-6" />
+
+        <header className={pages.length ? 'mt-8' : 'mt-10'}>
           <h1 className="display max-w-[18ch] text-balance text-[clamp(2.5rem,7vw,5rem)] font-extrabold uppercase leading-[0.95] text-foreground">
             {name}
           </h1>
           <p className="kicker mt-4">
-            {[...categories, 'Case study'].join(', ')}
+            {[...categories, 'Case study', `${minutes} min read`].join(', ')}
             {note && <span className="text-brand-accent">{note}</span>}
           </p>
           <p className="mt-6 max-w-3xl text-xl leading-relaxed text-foreground">{blurb}</p>
 
-          {(links.live || links.github || appPage || docsPage || designPage) && (
+          {(links.live || links.github) && (
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {appPage && (
-                <Button asChild>
-                  <Link to={appPage}>What the app does</Link>
-                </Button>
-              )}
-              {docsPage && (
-                <Button variant="outline" asChild>
-                  <Link to={docsPage}>The documents</Link>
-                </Button>
-              )}
-              {designPage && (
-                <Button variant="outline" asChild>
-                  <Link to={designPage}>Design proposals</Link>
-                </Button>
-              )}
               {links.live && (
-                <Button variant={appPage ? 'outline' : 'default'} asChild>
+                <Button asChild>
                   <a href={links.live} target="_blank" rel="noreferrer">
                     <ExternalLink />
                     Live site
@@ -175,6 +194,10 @@ export default function ProjectDetailPage() {
           )}
         </header>
 
+        {resultFigures}
+
+        {contentsWorthShowing(contents.length, minutes) && <OnThisPage items={contents} />}
+
         <div className="mt-14">
           <ProjectDetails details={details} stack={tags} />
         </div>
@@ -186,15 +209,16 @@ export default function ProjectDetailPage() {
         )}
 
         <div className="mt-16 space-y-14">
-          <Chapter label="Situation" heading={headings.situation} text={star.situation} />
-          <Chapter label="Task" heading={headings.task} text={star.task} />
-          <Chapter label="Action" heading={headings.action} text={action.narrative} media={actionMedia} />
-          <Chapter
-            label="Result"
-            heading={headings.result}
-            text={star.result?.narrative}
-            media={resultMedia}
-          />
+          {chapters.map((c) => (
+            <Chapter
+              key={c.label}
+              id={c.id}
+              label={c.label}
+              heading={c.heading}
+              text={c.text}
+              media={c.label === 'Action' ? actionMedia : null}
+            />
+          ))}
         </div>
 
         {roadmap && (
@@ -204,12 +228,12 @@ export default function ProjectDetailPage() {
         )}
 
         {entries.length > 0 && (
-          <section aria-labelledby="journal-title" className="mt-20">
+          <section aria-labelledby={journalHeading.id} className="mt-20">
             <h2
-              id="journal-title"
+              id={journalHeading.id}
               className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
             >
-              How the thinking moved
+              {journalHeading.label}
             </h2>
             <p className="mt-4 max-w-[66ch] leading-relaxed text-muted-foreground">
               Dated entries on the decisions behind this project, each linking to the record it came
@@ -242,7 +266,7 @@ export default function ProjectDetailPage() {
             </ul>
             <Link
               to="/journal"
-              className="mt-7 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               All entries
             </Link>

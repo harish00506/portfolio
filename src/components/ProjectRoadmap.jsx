@@ -8,7 +8,12 @@
  *         as-of date so a stale roadmap looks stale instead of looking current.
  * Changelog: 2026-10-11 - Created for the Rekhon case study.
  *            2026-11-29 - Removed the "Where it stands" eyebrow above the heading.
+ *            2026-11-29 - Heading text and id exported as roadmapHeading for the case-study contents list.
  */
+
+// The section's heading and its id, exported so a page's "On this page" list links here with the
+// same words the heading shows.
+export const roadmapHeading = { id: 'roadmap-title', label: 'Roadmap' }
 
 const LANE_STYLE = {
   shipped: { dot: 'bg-primary', label: 'text-foreground' },
@@ -88,16 +93,16 @@ export default function ProjectRoadmap({ roadmap }) {
 
   return (
     <section
-      aria-labelledby="roadmap-title"
+      aria-labelledby={roadmapHeading.id}
       className="bg-secondary p-6 sm:p-10"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <div>
           <h2
-            id="roadmap-title"
+            id={roadmapHeading.id}
             className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
           >
-            Roadmap
+            {roadmapHeading.label}
           </h2>
         </div>
         {(version || asOf) && (

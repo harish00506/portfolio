@@ -35,7 +35,7 @@ export default function HomePage() {
 
         <Link
           to="/works"
-          className="mt-10 inline-block text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary"
+          className="mt-10 inline-flex min-h-11 items-center text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary"
         >
           View all work
         </Link>
@@ -50,7 +50,7 @@ export default function HomePage() {
             </p>
             <Link
               to="/about"
-              className="mt-7 inline-block text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary"
+              className="mt-7 inline-flex min-h-11 items-center text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary"
             >
               More about me
             </Link>
