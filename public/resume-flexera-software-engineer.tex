@@ -9,6 +9,10 @@
 % Result:  Python backend, async workers, external SaaS integrations,
 %          multi-tenant data and CI gates as the through-line, with keywords
 %          in bold for a skimming reader.
+% Changed: 2026-11-05 -- worked in the job ad's keywords where the repositories
+%          support them. AWS and gRPC are left out: neither appears in any repo.
+% Changed: 2026-11-05 -- narrowed Go and Kubernetes to what is actually known
+%          and cut Selected Projects to three (dropped Lendly).
 % Changed: 2026-11-05 -- merged CortexCraft into one role (Jan 2026-present);
 %          freelance now Jun 2025-Jan 2026 with three service bullets; Go and
 %          Kubernetes moved from "Learning" to "Basic" with concepts; added
@@ -60,47 +64,50 @@
 \begin{document}
 
 {\LARGE\bfseries Harish G}\\[1pt]
-{\normalsize\bfseries Software Engineer \textbar{} Python Backend, APIs, Integrations, CI/CD}\\[2pt]
+{\normalsize\bfseries Software Engineer \textbar{} Python Backend, REST APIs, Integrations, Data Pipelines, CI/CD}\\[2pt]
 {\small Bengaluru, India \quad\textbar\quad +91 7892855850 \quad\textbar\quad
 \href{mailto:harishgreddy.work@gmail.com}{harishgreddy.work@gmail.com} \quad\textbar\quad
 \href{https://www.linkedin.com/in/harishgreddy/}{LinkedIn} \quad\textbar\quad
 \href{https://github.com/harish00506/}{GitHub} \quad\textbar\quad \href{https://www.harishg.com}{harishg.com}}
 
 \section{Profile}
-I build \textbf{backend services} in \textbf{Python} and stay with them after they ship. Since
-January 2026 I have worked at CortexCraft on a voice-agent platform: \textbf{REST APIs} that other
-products call, \textbf{Celery} workers, telephony \textbf{integrations} and the \textbf{CI/CD} that
-gates every merge. Before that I freelanced for local clients. Most of what I know about debugging
-came from production, like a Docker TLS failure that turned out to be NAT hairpinning. I have a
-basic understanding of \textbf{Go} and \textbf{Kubernetes} and can implement with both; I wrote the
-platform's staging Helm chart. I use AI tools for code exploration and tests, and I read and own
-every change that goes in.
+I build \textbf{backend services} and \textbf{APIs} in \textbf{Python} and stay with them through
+testing, deployment and production operations. Since January 2026 I have worked at CortexCraft on a
+containerised SaaS voice-agent platform: \textbf{REST APIs} that other products call,
+\textbf{asynchronous} workers, external \textbf{integrations} and the \textbf{CI/CD} that gates every
+merge. Before that I freelanced for local clients. I debug methodically: one Docker TLS failure I
+traced to its \textbf{root cause} turned out to be NAT hairpinning. I know the basics of \textbf{Go}
+and \textbf{Kubernetes} and am building on them. I use \textbf{AI development tools} for
+implementation, testing, debugging and code exploration, and I understand, validate and own every
+change that goes in.
 
 \section{Core Skills}
 \skill{Languages}{Python \sep SQL \sep JavaScript \sep TypeScript \sep Java 21 \sep Kotlin}
-\skill{Go (Basic)}{Goroutines \sep Channels \sep Structs \& Interfaces \sep Error Handling \sep net/http \sep Go Modules}
-\skill{Kubernetes (Basic)}{Pods \sep Deployments \sep Services \sep Ingress \sep ConfigMaps \& Secrets \sep HPA \sep Probes}
-\skill{Backend}{FastAPI \sep REST APIs \sep Celery \sep WebSockets \sep Node.js/Express \sep Multi-Tenant SaaS}
-\skill{Data}{PostgreSQL \sep Alembic \sep Flyway \sep Redis \sep MongoDB \sep Neo4j}
-\skill{Platform}{Docker \& Compose \sep Helm \sep GitLab CI \sep GitHub Actions \sep Jenkins \sep Git}
-\skill{Integrations}{Twilio \sep Plivo \sep WhatsApp \sep Gemini API \sep Webhooks}
+\skill{Go (Basic)}{Structs \sep Interfaces}
+\skill{Kubernetes (Basic)}{Pods \sep Deployments \sep Services \sep Namespaces \sep ConfigMaps \& Secrets \sep kubectl}
+\skill{Backend}{FastAPI \sep REST APIs \sep Service-to-Service APIs \sep Celery \sep Queues \sep WebSockets \sep Node.js}
+\skill{SaaS}{Multi-Tenant SaaS \sep SaaS Integrations \sep Twilio \sep Plivo \sep WhatsApp \sep Gemini API \sep Webhooks}
+\skill{Data}{PostgreSQL \sep Relational Databases \sep Alembic \sep Flyway \sep Redis \sep MongoDB \sep Neo4j}
+\skill{Cloud \& CI/CD}{Docker \& Containers \sep Terraform \sep GCP \sep GitLab CI \sep GitHub Actions \sep Jenkins}
 \skill{Observability}{Structured JSON Logging \sep Request-ID Tracing \sep Prometheus Metrics \sep Runbooks}
+\skill{Foundations}{Data Structures \sep Debugging \sep Automated Testing \sep Git \& Version Control \sep Code Review}
 
 \section{Experience}
 \entry{Software Developer, CortexCraft.ai}{Jan 2026 -- Present}
 \begin{itemize}
-  \item Build and maintain the voice-agent platform, including the external \textbf{REST API} other
-        products integrate against, so one backend serves several shipped products.
-  \item Own \textbf{production reliability} of the call pipeline: fixed outbound routing, added
-        reconnect handling for dropped sockets, and traced a \textbf{Docker} TLS failure to NAT
-        hairpinning, written up as an incident report.
-  \item Shipped LeadCall AI on the platform: \textbf{Celery} dial and callback workers behind
-        \textbf{Redis} dial locks, per-tenant credentials encrypted at rest, Alembic-migrated
-        \textbf{PostgreSQL} and an append-only audit log of operator actions.
-  \item Wrote the platform's staging \textbf{Helm} chart for \textbf{Kubernetes}: Deployments,
-        StatefulSets, Ingress, HPA, health probes and a NetworkPolicy.
-  \item Gate merges on \textbf{GitLab CI} with 132 \textbf{pytest} files, working on feature branches
-        with conventional commits and code review.
+  \item Build and maintain \textbf{backend services} for the voice-agent platform: the external
+        \textbf{REST API} other products integrate against and the \textbf{service-to-service API}
+        between the SaaS backend and the voice engine.
+  \item Own scoped fixes through to \textbf{production}: corrected outbound routing, added reconnect
+        handling for dropped sockets, and traced a \textbf{Docker} TLS failure to its \textbf{root
+        cause} (NAT hairpinning), written up as an incident report.
+  \item Shipped LeadCall AI, a \textbf{multi-tenant SaaS}: \textbf{asynchronous} Celery workers and
+        task \textbf{queues}, Redis dial locks, per-tenant credentials encrypted at rest,
+        Alembic-migrated \textbf{PostgreSQL} and an append-only audit log.
+  \item Wrote \textbf{cloud-native} deployment config: a staging \textbf{Helm} chart for
+        \textbf{Kubernetes} and \textbf{Terraform} for GCP (Cloud Run, Cloud SQL, Memorystore).
+  \item Gate merges on \textbf{GitLab CI} with 132 pytest files of \textbf{automated tests}, using
+        feature branches, conventional commits and \textbf{code review}.
 \end{itemize}
 
 \vspace{1pt}
@@ -116,15 +123,17 @@ every change that goes in.
 \section{Selected Projects}
 \textbf{CortexCraft Voice Agent, production telephony platform} \textit{Python, FastAPI, Gemini Live, Twilio, Plivo, Redis}
 \begin{itemize}
-  \item Built the campaign runner and outbound dispatch, \textbf{Gemini Live} session handling, and
-        post-call transcript extraction that delivers results through customer \textbf{webhooks}.
+  \item Built the campaign runner and outbound dispatch, with \textbf{external integrations} to Twilio,
+        Plivo and the \textbf{Gemini Live} AI API.
+  \item Built the post-call \textbf{data pipeline}: transcript extraction, values coerced to their
+        declared types, and results delivered through customer \textbf{webhooks}.
 \end{itemize}
 
 \vspace{1pt}
-\textbf{Rekhon, offline Android personal finance} \textit{Kotlin, Jetpack Compose, Room/SQLCipher, Hilt, Gradle}
+\textbf{Rekhon, open-source offline Android personal finance} \textit{Kotlin, Jetpack Compose, Room/SQLCipher, Hilt, Gradle}
 \begin{itemize}
-  \item Sole author: 60 \textbf{Gradle modules} on a one-way dependency rule, with 3,822 tests across
-        355 files. Open source.
+  \item Sole author: 60 \textbf{Gradle modules} on a one-way dependency rule, with 3,822 \textbf{automated tests} across
+        355 files.
   \item Rupees are integer paise end to end, and a \textbf{custom lint rule fails the build} if a
         floating-point type holds an amount. Data is \textbf{encrypted on device} with no server.
 \end{itemize}
@@ -132,18 +141,11 @@ every change that goes in.
 \vspace{1pt}
 \textbf{KisanVoice AI, multilingual survey platform} \textit{Python, FastAPI, MongoDB, Jenkins, Docker}
 \begin{itemize}
-  \item Every request carries an \textbf{\texttt{X-Request-ID}}, every log line is one \textbf{JSON}
+  \item Built in \textbf{observability}: every request carries an \texttt{X-Request-ID}, every log line is one JSON
         object with that ID, and a \textbf{Prometheus} instrumentator exposes \texttt{/metrics}.
   \item \textbf{Migrated} the Node.js backend to FastAPI and moved speech providers behind a
         config-driven registry of 24 locales without interrupting live surveys. Ships with a
         deployment runbook and a rollback procedure.
-\end{itemize}
-
-\vspace{1pt}
-\textbf{Lendly, lending platform backend} \textit{Java 21, Spring Boot 3.5, PostgreSQL, Flyway, Docker}
-\begin{itemize}
-  \item \textbf{Spring Security} with JJWT, Data JPA and Bean Validation; \textbf{Flyway} versioned
-        migrations on PostgreSQL with H2 for tests; \textbf{GitHub Actions} CI and Docker Compose.
 \end{itemize}
 
 \section{Education}
