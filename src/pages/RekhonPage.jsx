@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
-import { ExternalLink, FileText, Github } from 'lucide-react'
+import { FileText, Github } from 'lucide-react'
 import ProseBlock from '../components/ProseBlock.jsx'
+import ProjectSubNav from '../components/ProjectSubNav.jsx'
 import { Button } from '@/components/ui/button'
 import { rekhon, rekhonBlocks, rekhonContents } from '../data/rekhon.js'
 import { publishedEntriesForProject } from '../data/journal.js'
+import { getProjectBySlug, projectPages } from '../data/portfolio.js'
 
 /**
  * Why: The case study at /works/rekhon is about building the app, and its headings are STAR labels
@@ -17,14 +19,18 @@ import { publishedEntriesForProject } from '../data/journal.js'
  *            2026-10-31 - Scroll motion and the taste-skill restyle: the header rises in with CSS,
  *            every block below reveals as it scrolls in, staggered within its group.
  *            2026-11-29 - Scroll reveals removed; every block renders in place.
+ *            2026-11-29 - ProjectSubNav at the top replaces the "How it was built" and "The documents" buttons.
  */
 export default function RekhonPage() {
   const entries = publishedEntriesForProject('rekhon')
+  const project = getProjectBySlug(rekhon.slug)
 
   return (
     <article className="pb-24 pt-28 sm:pt-32">
       <div className="container-x">
-        <header>
+        <ProjectSubNav name={project.name} pages={projectPages(project)} current={project.appPage} />
+
+        <header className="mt-8">
           <h1 className="display rise max-w-[24ch] text-balance text-[clamp(1.875rem,6vw,4.5rem)] font-extrabold leading-[0.98] text-foreground">
             {rekhon.h1}
           </h1>
@@ -39,18 +45,6 @@ export default function RekhonPage() {
                 <Github />
                 Source on GitHub
               </a>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link to={rekhon.caseStudy}>
-                How it was built
-                <ExternalLink />
-              </Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link to="/rekhon/docs">
-                <FileText />
-                The documents
-              </Link>
             </Button>
           </div>
         </header>

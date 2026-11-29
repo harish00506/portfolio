@@ -9,10 +9,11 @@
  *            so the prerendered HTML reads correctly before (and without) JavaScript.
  *            2026-11-29 - No arrow on the back link, commas for the category line, and no eyebrow over the chapter or journal headings.
  *            2026-11-29 - "All work" and "All entries" are 44 px tall tap targets.
+ *            2026-11-29 - A project spanning several pages shows ProjectSubNav under "All work"; its app, documents and design buttons left the header.
  */
 import { Link, useParams } from 'react-router-dom'
 import { ExternalLink, Github } from 'lucide-react'
-import { projects, getProjectBySlug } from '../data/portfolio.js'
+import { projects, getProjectBySlug, projectPages } from '../data/portfolio.js'
 import { publishedEntriesForProject } from '../data/journal.js'
 import ArchitectureDiagram from '../components/ArchitectureDiagram.jsx'
 import CodeSample from '../components/CodeSample.jsx'
@@ -21,6 +22,7 @@ import ProjectDetails from '../components/ProjectDetails.jsx'
 import ProjectPager from '../components/ProjectPager.jsx'
 import Reflection from '../components/Reflection.jsx'
 import ProjectRoadmap from '../components/ProjectRoadmap.jsx'
+import ProjectSubNav from '../components/ProjectSubNav.jsx'
 import Screenshot from '../components/Screenshot.jsx'
 import { Button } from '@/components/ui/button'
 import NotFoundPage from './NotFoundPage.jsx'
@@ -87,9 +89,7 @@ export default function ProjectDetailPage() {
   const entries = publishedEntriesForProject(slug)
   const action = star.action ?? {}
   const headings = star.headings ?? {}
-  const appPage = project.appPage
-  const docsPage = project.docsPage
-  const designPage = project.designPage
+  const pages = projectPages(project)
   const samples = action.samples ?? []
   const screenshots = action.screenshots ?? []
   const metrics = star.result?.metrics ?? []
@@ -129,7 +129,9 @@ export default function ProjectDetailPage() {
           All work
         </Link>
 
-        <header className="mt-10">
+        <ProjectSubNav name={name} pages={pages} current={`/works/${slug}`} className="mt-6" />
+
+        <header className={pages.length ? 'mt-8' : 'mt-10'}>
           <h1 className="display max-w-[18ch] text-balance text-[clamp(2.5rem,7vw,5rem)] font-extrabold uppercase leading-[0.95] text-foreground">
             {name}
           </h1>
@@ -139,25 +141,10 @@ export default function ProjectDetailPage() {
           </p>
           <p className="mt-6 max-w-3xl text-xl leading-relaxed text-foreground">{blurb}</p>
 
-          {(links.live || links.github || appPage || docsPage || designPage) && (
+          {(links.live || links.github) && (
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {appPage && (
-                <Button asChild>
-                  <Link to={appPage}>What the app does</Link>
-                </Button>
-              )}
-              {docsPage && (
-                <Button variant="outline" asChild>
-                  <Link to={docsPage}>The documents</Link>
-                </Button>
-              )}
-              {designPage && (
-                <Button variant="outline" asChild>
-                  <Link to={designPage}>Design proposals</Link>
-                </Button>
-              )}
               {links.live && (
-                <Button variant={appPage ? 'outline' : 'default'} asChild>
+                <Button asChild>
                   <a href={links.live} target="_blank" rel="noreferrer">
                     <ExternalLink />
                     Live site

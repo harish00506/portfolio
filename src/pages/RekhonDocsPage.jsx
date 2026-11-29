@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import { Github, Palette } from 'lucide-react'
 import DocCard from '../components/DocCard.jsx'
+import ProjectSubNav from '../components/ProjectSubNav.jsx'
 import ArticleFigure, { WorkedSum, DataTable, FlowDiagram } from '../components/ArticleFigure.jsx'
 import { Button } from '@/components/ui/button'
 import { rekhon, rekhonCounted } from '../data/rekhon.js'
+import { getProjectBySlug, projectPages } from '../data/portfolio.js'
 import { docsMeta, docGroups, docContents, docTotals, docsSource } from '../data/rekhonDocs.js'
 import { articleSections, articleContents } from '../data/rekhonArticle.js'
 
@@ -23,6 +25,7 @@ import { articleSections, articleContents } from '../data/rekhonArticle.js'
  *   2026-10-31 - Scroll motion: header rises in with CSS; headings, paragraphs, tables, cards and
  *                callouts reveal as they scroll in. The sum and the flow animate themselves.
  *   2026-11-29 - Scroll reveals removed, and no arrow icon on the back button.
+ *   2026-11-29 - ProjectSubNav at the top replaces the "What the app is" button.
  */
 
 /** Renders an ISO day as e.g. "23 October 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
@@ -36,10 +39,13 @@ function formatDay(iso) {
 }
 
 export default function RekhonDocsPage() {
+  const project = getProjectBySlug(rekhon.slug)
   return (
     <article className="pb-24 pt-28 sm:pt-32">
       <div className="container-x">
-        <header>
+        <ProjectSubNav name={project.name} pages={projectPages(project)} current={project.docsPage} />
+
+        <header className="mt-8">
           <h1 className="display rise max-w-[22ch] text-balance text-[clamp(1.875rem,6vw,4.5rem)] font-extrabold leading-[0.98] text-foreground">
             {docsMeta.h1}
           </h1>
@@ -49,11 +55,6 @@ export default function RekhonDocsPage() {
           </p>
 
           <div style={{ animationDelay: '0.18s' }} className="rise mt-8 flex flex-wrap items-center gap-3">
-            <Button variant="outline" asChild>
-              <Link to="/rekhon">
-                What the app is
-              </Link>
-            </Button>
             <Button variant="outline" asChild>
               <a href={rekhon.repo} target="_blank" rel="noreferrer">
                 <Github />
