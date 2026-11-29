@@ -28,9 +28,19 @@
 //                ADR-0001 verified on origin/main and resolving (HTTP 200) first; dated by the
 //                record, 2026-07-25. Backticks dropped from the series title: the prerender
 //                prints titles as plain text, so they showed literally in the h1 and the tab.
+//   2026-11-29 — The four overdue entries (slots 3, 10, 17 and 24 Nov) published. Sources checked on
+//                GitHub first (HTTP 200): MoneyFormatter and ProjectExtensions on main; ADR-0079
+//                and ADR-0080 on dev, pinned to commit 9c815e6 because main stops at ADR-0078.
+//                Dated by the records: 2026-07-25 and 2026-10-10. Two corrections the records
+//                forced: the coverage gate passed with no rules for six days, not "weeks", and
+//                it ran without failing rather than never running, so that entry is now "The
+//                gate that could not fail". Neither renamed slug had ever been a live page.
 
 const REKHON = 'https://github.com/harish00506/Rekhon'
 const REKHON_ADR = `${REKHON}/blob`
+// A commit on the public `dev` branch, for records not yet on `main`. Pinned to the commit rather
+// than the branch so the link cannot move under the reader, which is why `main` is cited elsewhere.
+const REKHON_DEV_PIN = '9c815e61b7a5f492852d9ea1d5a7e4c8be21553c'
 
 /**
  * Journal-wide settings the pages read instead of hardcoding them.
@@ -434,56 +444,163 @@ private fun bisect(signAtLow: Int, values: List<Long>, exponents: List<Int>): Bi
     slug: 'indian-digit-grouping-is-not-a-formatting-detail',
     project: 'rekhon',
     title: '₹1,23,456.78 is not a formatting detail',
-    date: '2026-11-03',
-    status: 'planned',
+    date: '2026-07-25',
+    status: 'published',
+    compiled: true,
     summary:
       'Most apps show ₹123,456.78. Indian digit grouping is ₹1,23,456.78, and reading it should not take three attempts.',
+    metaDescription:
+      'Why Rekhon writes Indian 2,2,3 digit grouping by hand: DecimalFormat cannot do it, and locale data changes the output from one device to the next.',
     tags: ['India', 'Formatting'],
-    scope:
-      'Lakh and crore, Indian digit grouping, and why the formatter is a correctness concern rather than a cosmetic one.',
     source: {
       label: 'MoneyFormatter — Indian digit grouping, lakh and crore',
       href: `${REKHON}/blob/main/core/model/src/main/kotlin/com/aicfo/core/model/MoneyFormatter.kt`,
     },
+    body: [
+      { type: 'p', text: "Most software groups digits in threes, so a balance reads ₹123,456.78. Indian notation keeps the last three digits together and groups the rest in twos: ₹1,23,456.78. One lakh is 1,00,000, never 100,000. A reader in India takes in the second form at a glance and works through the first one digit at a time." },
+      { type: 'p', text: "Rekhon's MoneyFormatter landed on 25 July 2026, with the Money type it formats, and its doc comment records why it does the grouping itself." },
+      { type: 'h2', text: "Why the standard tools were not used" },
+      { type: 'p', text: "Java offers two ready answers. java.text.DecimalFormat supports only a single grouping size, so the pattern #,##,##0.00 falls back to groups of three and 1,23,456 comes out as 123,456. The comment says this was verified, not assumed." },
+      { type: 'p', text: "NumberFormat.getCurrencyInstance for en-IN gets the grouping right, but it hands the output to the platform's locale data, which differs between JDK versions and Android releases, the spacing around the symbol especially. Every screenshot and unit test would then depend on the machine that ran it." },
+      { type: 'h2', text: "The rule, written down" },
+      { type: 'p', text: "So the formatter states the rule instead of delegating it. It turns the paise into an exact digit string, takes the last two digits as paise, keeps the last three rupee digits together and groups everything to their left in twos. A minus sign goes before the ₹, so a refund reads -₹1,23,456.78, and zero is ₹0.00." },
+      {
+        type: 'code',
+        filename: 'MoneyFormatter.kt',
+        language: 'Kotlin',
+        code: `private fun groupIndian(digits: String): String {
+    if (digits.length <= FIRST_GROUP) return digits
+    val lead = digits.dropLast(FIRST_GROUP)
+    val pairs = lead.reversed().chunked(LATER_GROUPS) { it.reversed() }.reversed()
+    return pairs.joinToString(separator = ",") + "," + digits.takeLast(FIRST_GROUP)
+}`,
+      },
+      { type: 'p', text: "The digit string comes from BigInteger rather than Math.abs, because the absolute value of Long.MIN_VALUE overflows, and no Double is allowed to touch an amount." },
+      { type: 'h2', text: "Why it counts as correctness" },
+      { type: 'p', text: "The formatter lives in :core:model beside Money, not in the UI layer. It uses only the Kotlin and JVM standard library, so the engines format amounts for logs and exports with the same function the screens use, and a test can assert on one canonical string that is identical on every JVM and device." },
+      { type: 'p', text: "Reading amounts got the same treatment. parse() accepts what a person types, from 45000 to ₹1,23,456.78, and stays on text and BigInteger, because \"0.07\".toDouble() * 100 is 7.000000000000001. Anything more precise than paise, or outside the range of a Long, returns null instead of a guess." },
+      { type: 'quote', text: "A parser that guesses is worse than one that declines, because the user cannot see it guessing.", cite: "MoneyFormatter.parse" },
+      { type: 'p', text: "It accepts ASCII digits only. Char.isDigit() also accepts Devanagari digits such as १, which then throw inside BigInteger: a validation that reads as correct and crashes. For an app built for India, that input is plausible rather than exotic." },
+    ],
   },
   {
-    slug: 'the-gate-that-never-ran',
+    slug: 'the-gate-that-could-not-fail',
     project: 'rekhon',
-    title: 'The gate that never ran',
-    date: '2026-11-10',
-    status: 'planned',
-    summary: 'My CI was green for weeks. Then I checked what it was actually running.',
+    title: 'The gate that could not fail',
+    date: '2026-07-25',
+    status: 'published',
+    compiled: true,
+    summary:
+      'My coverage gate was green from the first build. For six days it had no rules, so it would have passed at 0%.',
+    metaDescription:
+      'Rekhon ran koverVerify on every build while it had zero rules and passed at any coverage. How the gap was found, closed, and proved to fail.',
     tags: ['CI', 'War story'],
-    scope:
-      'A coverage gate that passed because it was measuring almost nothing, and how that was found.',
     source: {
       label: 'ProjectExtensions.configureCoverage — the coverage gate',
       href: `${REKHON}/blob/main/build-logic/convention/src/main/kotlin/ProjectExtensions.kt`,
     },
+    body: [
+      { type: 'p', text: "Rekhon's CLAUDE.md promised line coverage of at least 85%, and 100% for the money maths. The build ran koverVerify and it was green. Then a governance audit, finding G-01, looked at what koverVerify was checking. Kover had been applied with zero rules, so it passed at any coverage, including 0%." },
+      { type: 'p', text: "Kover went in with the Gradle skeleton on 19 July 2026. The rules arrived on 25 July. For six days the gate could not fail, and nothing on the screen said so." },
+      { type: 'h2', text: "Worse than having no gate" },
+      { type: 'quote', text: "A gate that cannot fail is worse than no gate: CI goes green and reviewers believe it checked something.", cite: "ProjectExtensions.kt" },
+      { type: 'p', text: "A missing check at least looks missing. A check that passes everything looks like protection, so nobody goes looking, and the promise in CLAUDE.md read as enforced while it was a no-op." },
+      { type: 'h2', text: "What it checks now" },
+      { type: 'p', text: "configureCoverage() in the cfo.kotlin.library convention plugin gave koverVerify its first rules: line coverage of at least 85% on the pure-Kotlin modules, and 100% on :core:model, where Money lives. Because the floor sits in the convention plugin, a new module gets it by default and cannot leave it out by forgetting." },
+      {
+        type: 'code',
+        filename: 'ProjectExtensions.kt',
+        language: 'Kotlin',
+        code: `internal fun Project.configureCoverage() {
+    val minimum = if (path == MONEY_MODULE_PATH) FULL_COVERAGE else MIN_MODULE_COVERAGE
+    extensions.configure<KoverProjectExtension> {
+        reports {
+            verify {
+                rule("$path line coverage must be >= $minimum% (CLAUDE.md §4)") {
+                    minBound(minimum, CoverageUnit.LINE, AggregationType.COVERED_PERCENTAGE)
+                }
+            }
+        }
+    }
+}`,
+      },
+      { type: 'h2', text: "Proving it bites" },
+      { type: 'p', text: "The fix was not trusted because it existed. Before it merged, it was made to fail twice: an impossible bound of 101% failed the build, and deleting one test dropped the measurement to 77.5% and failed it again." },
+      { type: 'p', text: "The next issue proved it on a second module. :core:common measured 89.66% before its gaps were closed, so the floor was measuring code and not passing by default. It also showed that Kover counts testFixtures classes, so published test fixtures need tests of their own." },
+      { type: 'p', text: "The habit outlasted the bug. When later work added gates, the changelog records them made red on purpose first, a one-point threshold change for the drift test and temporarily uncovered code for koverVerify, under the heading \"Gates proven to fail before being trusted\", with G-01 named as the reason." },
+    ],
   },
   {
-    slug: 'a-real-llm-on-the-phone-with-no-numbers',
+    slug: 'an-llm-on-the-phone-with-no-numbers',
     project: 'rekhon',
     title: 'I put an LLM on the phone and gave it no numbers',
-    date: '2026-11-17',
-    status: 'planned',
+    date: '2026-10-10',
+    status: 'published',
+    compiled: true,
     summary:
       'There is a language model inside the app, and it has never been given a figure to compute.',
+    metaDescription:
+      'Rekhon runs Qwen2.5-0.5B on the phone, hands it figures already rendered, and checks every digit it writes. Why that runtime, those weights, no download.',
     tags: ['On-device', 'AI'],
-    scope:
-      'A model running on the phone itself, handed figures already rendered and no arithmetic to do. The decision record publishes with the work.',
+    source: {
+      label: 'ADR-0079 — the on-device model is real, and its weights are Apache-2.0',
+      href: `${REKHON}/blob/${REKHON_DEV_PIN}/docs/adr/0079-the-on-device-model-is-real-and-its-weights-are-apache-2-0.md`,
+    },
+    body: [
+      { type: 'p', text: "Rekhon's assistant answers in sentences, and for most of the project those sentences came from TemplateLlmEngine: ten fixed forms from strings.xml, every slot filled from a figure an engine computed. The pipeline around it already ran plan, tools, verbalise, guardrail. The verbalise step was a when over ten templates where a model was meant to be. ADR-0079, dated 10 October 2026, records the model arriving." },
+      { type: 'h2', text: "It writes the words, never the numbers" },
+      { type: 'p', text: "OnDeviceLlmEngine implements the same one-method LlmEngine interface the templates do, so nothing above it changed. It receives the intent and the tool figures, nothing else, and the figures arrive already rendered, Indian grouping and all (₹1,23,456.78), by a pure function a test checks character by character. The model has nothing to compute." },
+      { type: 'p', text: "Its reply then passes two checks in order. DraftSanitiser refuses any digit that is not inside a value the prompt supplied, and the guardrail engine does what it always did. A rounded figure is refused as firmly as an invented one: ₹61,000 is a different claim from ₹61,427.00." },
+      { type: 'h2', text: "Which runtime, which weights" },
+      { type: 'p', text: "The weights run on MediaPipe's LLM Inference API (tasks-genai 0.10.35, Apache-2.0). LiteRT-LM is Google's successor, but it was pre-1.0, and the Apache-2.0 model in its format came only from third-party mirrors. llama.cpp is the most open option and publishes no Android artifact, which would have meant an NDK build and a JNI layer across four ABIs for a solo project to own." },
+      { type: 'p', text: "MediaPipe won on one point: the Apache-2.0 weights are published in its format by the people who built the runtime, so nothing has to be converted or trusted on the way. The bet is hedged behind an internal LlmRuntime interface, so moving to LiteRT-LM is one new class and one catalog line." },
+      { type: 'p', text: "The model is Qwen2.5-0.5B-Instruct, 521 MB, Apache-2.0. A Gemma-class model of the same size would run as well, but it comes with Google's own terms, and in an AGPL-3.0 repository that promises privacy the licence page is the first thing anyone reads. Apache-2.0 weights can be forked and shipped with no further permission." },
+      { type: 'h2', text: "Installed by a person, not downloaded" },
+      { type: 'p', text: "521 MB cannot go in an APK (Play's limit is 200 MB), and the app makes no network call on a core path, so it does not download the weights either. A script on a connected machine downloads the file, verifies it and pushes it into app-private storage. LlmModelStore then refuses anything with the wrong length or digest, because a half-downloaded model fails inside the native library in ways no Kotlin can explain." },
+      { type: 'quote', text: "The presence of a verified file is the opt-in.", cite: "ADR-0079" },
+      { type: 'h2', text: "The templates stay the default" },
+      { type: 'p', text: "SelectingLlmEngine uses the model only with verified weights, an English-language device and no recent run of failures. The template sentences are translated into Hindi, Kannada and Tamil; the model is English-tuned, so on a Hindi phone the deterministic engine is the better answer. After three failures the process stops asking, and LlmEngine.id names the model that wrote each reply, template or on-device." },
+      { type: 'p', text: "The record lists the costs plainly. The native library took the universal release APK from 62 MB to 171 MB, measured, though an arm64 phone downloads about 27 MB more. The model is not bit-reproducible, which is why both checks run on everything it writes. And most phones will never have the weights, which is why the templates were never removed." },
+    ],
   },
   {
     slug: 'a-check-stricter-than-the-gate-it-guarded',
     project: 'rekhon',
     title: 'My safety check was stricter than my safety gate',
-    date: '2026-11-24',
-    status: 'planned',
+    date: '2026-10-10',
+    status: 'published',
+    compiled: true,
     summary:
       'A check meant to protect a feature silently switched it off instead, and nothing went red.',
+    metaDescription:
+      "Rekhon's digit check refused figures its guardrail allowed, so the on-device model fell back to templates and looked absent. How a frozen set caught it.",
     tags: ['Guardrails', 'War story'],
-    scope:
-      'How an inner sanitiser ended up stricter than the guardrail it was guarding, and why a refused reply looked identical to a phone with no model installed. The decision record publishes with the work.',
+    source: {
+      label: "ADR-0080 — the verbaliser is judged by the app's own renderings",
+      href: `${REKHON}/blob/${REKHON_DEV_PIN}/docs/adr/0080-the-verbaliser-is-judged-by-the-apps-own-renderings-and-measured-by-a-frozen-set.md`,
+    },
+    body: [
+      { type: 'p', text: "Rekhon's on-device model writes a sentence around figures it is given, and two checks stand between it and the screen: DraftSanitiser, then the guardrail engine. ADR-0080, dated 10 October 2026, records how the first of those switched the model off, in a way no test, log or screen would have reported." },
+      { type: 'h2', text: "Stricter than the gate it protected" },
+      { type: 'p', text: "DraftSanitiser compared the reply against the literal strings the prompt showed. The prompt shows ₹61,427.00, and a small model told that very often writes ₹61,427. The guardrail, one step later, would have accepted it: its AllowedRenderings had permitted the whole-rupee short form since issue 9.7, because the app writes amounts that way itself." },
+      { type: 'p', text: "So the sanitiser refused a reply the guardrail would have passed. A refusal falls back to the template sentence, and the template sentence looks exactly like a phone with no model installed. Someone who had sideloaded 521 MB of weights would have seen them used for almost nothing, with no error anywhere." },
+      { type: 'h2', text: "One definition of the same figure" },
+      { type: 'p', text: "The guardrail already knew which renderings of a figure are the same figure, from a rulebook row. That answer is now published as FigureRenderings.of(evidence, rules) and the sanitiser reads it, so the two layers cannot disagree. The fix was to stop keeping two copies, not to loosen one." },
+      {
+        type: 'list',
+        items: [
+          "Now accepted: ₹61,427, ₹ 61,427.00, ₹1.5 lakh for exactly ₹1,50,000, and 3 Nov 2026 for 2026-11-03.",
+          "Still refused: about ₹61,000, ₹2 lakh for ₹1.5 lakh, ₹61427.00 in western grouping, and ₹1,23,456 for an amount with paise.",
+        ],
+      },
+      { type: 'h2', text: "Two rates, both held at 100%" },
+      { type: 'p', text: "A frozen set of 46 cases now measures one thing, whether a reply states exactly the figures it was given, as two rates. Every drifted or invented figure must be refused, and every faithful reply must be accepted. The second rate is the one this record exists for." },
+      { type: 'quote', text: "A false refusal is invisible: the user silently gets the plainer sentence every turn and the weights are never used.", cite: "ADR-0080" },
+      { type: 'h2', text: "The set found the code's mistakes" },
+      { type: 'p', text: "The cases were written before the code they measure. The first run passed 39 of 43. A model that reads its figure list back passed every digit check while showing the prompt's own scaffolding as an answer, and a misstated amount was reported as silence because the rules ran in the wrong order. After fixes, 43 of 43." },
+      { type: 'p', text: "Three more cases were then added, and all three failed. One refused a terse, true sentence that opens with a figure, because a new rule required replies to begin with a letter. The record calls that its own mistake made a second time, and the rule was removed. The final run passed 46 of 46." },
+      { type: 'p', text: "One measurement stays open. A device test that runs the model itself has an acceptance floor of 67%, and the record says that floor is a judgement, not a measurement: nothing had run the model on a phone when it was written." },
+    ],
   },
   {
     slug: 'how-do-you-test-a-feature-that-writes-sentences',
