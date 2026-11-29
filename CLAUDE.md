@@ -15,6 +15,7 @@
                 structured export rather than in prose.
     2026-11-29: §3 drops framer-motion and §4 replaces the data-reveal contract with the
                 list of template patterns the site does not use.
+    2026-11-29: §5 records the per-page share cards, the journal feed and `npm test`.
 -->
 
 # Harish G Portfolio: Project Rules
@@ -130,7 +131,21 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   `trailingSlash: false` makes Vercel redirect `/works/zentrax/` to `/works/zentrax`; without
   it the host answered 200 at *both*, so every page existed at two URLs and split its own ranking
   signals. The `headers` entries give the content-hashed `/assets` and the self-hosted `/fonts` a
-  one-year immutable cache, in place of the 4-hour default that applied to everything.
+  one-year immutable cache, in place of the 4-hour default that applied to everything. `/og` gets the
+  same, because its share-card filenames are content-hashed.
+- **Per-page share cards live in `public/og/`, and they are generated, never hand-edited.** Every page
+  but `/` and `/about` (which keep `og-image.png`) gets a 1200x630 card with its own title, so a link
+  shared on LinkedIn, X, Slack or WhatsApp says what it points at. The filename carries a hash of the
+  card's title and label (`scripts/seo/shareCards.mjs`), so a retitled page needs a new card: the build
+  then links the site card instead and lists the page as missing. Fix it with
+  `npm run build && node scripts/make-share-cards.mjs && npm run build`, which draws the missing cards
+  in headless Chrome with the self-hosted fonts and deletes unused ones; commit `public/og/`.
+  `vercel.json` caches `/og` for a year as immutable, which is safe only because the names are hashed.
+- `dist/journal/feed.xml` is the journal's RSS feed, generated with the pages and linked from every
+  page head. `npm test` covers the `scripts/seo/` modules.
+- **After a deploy that changes pages, run `npm run indexnow -- --send`.** It submits the sitemap's
+  URLs to IndexNow (Bing, which feeds ChatGPT search and Copilot, plus Yandex, Seznam and Naver), so
+  they re-crawl within hours instead of on their own schedule. Without `--send` it is a dry run.
 - `public/google*.html` is the Google Search Console ownership token. It looks like a stray
   hash-named file; it is not. Deleting it un-verifies the property. Same for any future
   `BingSiteAuth.xml`.
