@@ -7,6 +7,9 @@
 //         prerender wrote inline before, key for key.
 // Changelog:
 //   2026-11-29 - Moved out of scripts/prerender.mjs unchanged (byte-identical build output).
+//   2026-11-29 - Entity graph: the Person has a stable @id that every author and publisher
+//                references; WebSite, BlogPosting and SoftwareSourceCode gained the properties
+//                Google and AI answer engines read (inLanguage, mainEntityOfPage, codeRepository).
 
 /**
  * Builds schema.org JSON-LD nodes from the site's data files.
@@ -24,14 +27,27 @@ export class StructuredData {
     this.country = country
   }
 
+  /**
+   * The Person's stable identifier. Every page that names an author points at this one node, which
+   * is how a search engine or an AI answer engine learns that all of them are by the same person.
+   * Output: string, e.g. "https://www.harishg.com/#person".
+   */
+  personId() {
+    return `${this.site.url}/#person`
+  }
+
   /** Absolute URL for a route. Input: route ('/', '/works'...). Output: string, no trailing slash. */
   abs(route) {
     return `${this.site.url}${route === '/' ? '/' : route}`
   }
 
-  /** The author reference every authored node carries. Output: a Person stub. */
+  /**
+   * The author reference every authored node carries: the Person's @id, plus name and url for the
+   * consumers that do not resolve references.
+   * Output: a Person stub.
+   */
   author() {
-    return { '@type': 'Person', name: this.profile.name, url: this.site.url }
+    return { '@type': 'Person', '@id': this.personId(), name: this.profile.name, url: this.site.url }
   }
 
   /**
@@ -45,6 +61,7 @@ export class StructuredData {
     )
     return {
       '@type': 'Person',
+      '@id': this.personId(),
       name: profile.name,
       jobTitle: profile.title,
       description: profile.metaDescription,
@@ -60,9 +77,16 @@ export class StructuredData {
     }
   }
 
-  /** The site itself. Output: WebSite node. */
+  /** The site itself, published by the Person. Output: WebSite node. */
   website() {
-    return { '@type': 'WebSite', name: `${this.profile.name} | Portfolio`, url: this.site.url }
+    return {
+      '@type': 'WebSite',
+      '@id': `${this.site.url}/#website`,
+      name: `${this.profile.name} | Portfolio`,
+      url: this.site.url,
+      inLanguage: 'en-IN',
+      publisher: { '@id': this.personId() },
+    }
   }
 
   /** One case study. Input: p - a project from portfolio.js. Output: SoftwareSourceCode node. */
@@ -74,6 +98,7 @@ export class StructuredData {
       description: p.metaDescription ?? p.blurb,
       keywords: p.tags.join(', '),
       url: this.abs(`/works/${p.slug}`),
+      ...(p.links?.github && { codeRepository: p.links.github }),
       author: this.author(),
     }
   }
@@ -133,7 +158,10 @@ export class StructuredData {
       description: e.metaDescription ?? e.summary,
       datePublished: e.date,
       url: this.abs(`/journal/${e.slug}`),
+      mainEntityOfPage: this.abs(`/journal/${e.slug}`),
+      inLanguage: 'en-IN',
       author: this.author(),
+      publisher: { '@id': this.personId() },
       ...(e.tags?.length && { keywords: e.tags.join(', ') }),
       isPartOf: { '@type': 'Blog', name: this.journalMeta.title, url: this.abs('/journal') },
       ...(e.source?.href && { citation: e.source.href }),
@@ -160,7 +188,7 @@ export class StructuredData {
    * Output: MobileApplication node.
    */
   app() {
-    const { rekhon, profile } = this
+    const { rekhon } = this
     return {
       '@type': 'MobileApplication',
       name: rekhon.name,
@@ -176,7 +204,7 @@ export class StructuredData {
       license: 'https://www.gnu.org/licenses/agpl-3.0.html',
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-      author: { '@type': 'Person', name: profile.name, url: this.site.url },
+      author: this.author(),
       featureList: rekhon.facts.map((f) => `${f.label}: ${f.value}`),
       dateModified: rekhon.updated,
     }

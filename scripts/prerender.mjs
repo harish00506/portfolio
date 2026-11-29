@@ -8,6 +8,8 @@
 // and emits dist/404.html (noindex, no canonical, no structured data).
 //
 // Changelog:
+//   2026-11-29 - og:type per route (article / website / profile) with article:* tags on posts and
+//                case studies; a journal post's <lastmod> is its own date.
 //   2026-11-29 - JSON-LD builders moved to scripts/seo/structuredData.mjs (output unchanged).
 //   2026-10-24 - llms.txt is generated here instead of being hand-maintained in public/, and the
 //                build fails if a route it builds is not described (see the llms.txt gate below).
@@ -75,6 +77,7 @@ function metaFor(route) {
     return {
       title: `${profile.name} | ${profile.title}`,
       description: profile.metaDescription,
+      ogType: 'profile',
       ld: { '@context': 'https://schema.org', '@graph': [sd.person(), sd.website(), sd.projectList()] },
     }
   }
@@ -83,6 +86,7 @@ function metaFor(route) {
     return {
       title: `Projects by ${profile.name} | ${profile.title}`,
       description: `Case studies by ${profile.name} across ${areas}: each with its architecture, real code and results.`,
+      ogType: 'website',
       ld: { '@context': 'https://schema.org', ...sd.projectList() },
     }
   }
@@ -90,6 +94,7 @@ function metaFor(route) {
     return {
       title: `About ${profile.name} | ${profile.title}`,
       description: `${profile.name}, ${profile.title} in ${sd.locality}: skills, experience at ${experience[0].company} and education.`,
+      ogType: 'profile',
       ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs('/about'), mainEntity: sd.person() },
     }
   }
@@ -97,6 +102,7 @@ function metaFor(route) {
     return {
       title: `${rekhon.metaTitle} | ${profile.name}`,
       description: rekhon.metaDescription,
+      ogType: 'website',
       ld: { '@context': 'https://schema.org', '@graph': [sd.app(), sd.faq(), sd.rekhonBreadcrumb()] },
     }
   }
@@ -104,6 +110,7 @@ function metaFor(route) {
     return {
       title: `${docsMeta.metaTitle} | ${profile.name}`,
       description: docsMeta.metaDescription,
+      ogType: 'website',
       ld: { '@context': 'https://schema.org', '@graph': [sd.docsCollection(), sd.rekhonChildBreadcrumb('Documents', '/rekhon/docs')] },
     }
   }
@@ -111,6 +118,7 @@ function metaFor(route) {
     return {
       title: `${designMeta.metaTitle} | ${profile.name}`,
       description: designMeta.metaDescription,
+      ogType: 'website',
       ld: { '@context': 'https://schema.org', '@graph': [sd.designCollection(), sd.rekhonChildBreadcrumb('Design', '/rekhon/design')] },
     }
   }
@@ -118,6 +126,7 @@ function metaFor(route) {
     return {
       title: `${journalMeta.title} | ${profile.name}`,
       description: `Dated notes from building Rekhon: the decisions, the trade-offs and the records behind them. ${journalMeta.cadenceLabel}.`,
+      ogType: 'website',
       ld: {
         '@context': 'https://schema.org',
         '@graph': [{ ...sd.blog(), blogPost: publishedEntries.map((e) => sd.entry(e)) }],
@@ -130,6 +139,8 @@ function metaFor(route) {
     return {
       title: `${e.title} | ${profile.name}`,
       description: e.metaDescription ?? e.summary,
+      ogType: 'article',
+      article: { published: e.date, modified: e.date, section: journalMeta.title, tags: e.tags ?? [] },
       ld: { '@context': 'https://schema.org', '@graph': [sd.entry(e), sd.entryBreadcrumb(e)] },
     }
   }
@@ -139,13 +150,15 @@ function metaFor(route) {
   return {
     title: `${p.metaTitle ?? p.name} | ${profile.name}`,
     description: p.metaDescription ?? p.blurb,
+    ogType: 'article',
+    article: { section: 'Case study', tags: p.tags },
     ld: { '@context': 'https://schema.org', '@graph': [sd.project(p), sd.projectBreadcrumb(p)] },
   }
 }
 
 // Rewrite the template <head> for a given route and inject body + JSON-LD.
 function buildHtml(route, appHtml) {
-  const { title, description, ld } = metaFor(route)
+  const { title, description, ld, ogType, article } = metaFor(route)
   if (title.length > TITLE_MAX) {
     throw new Error(`prerender: title for ${route} is ${title.length} chars (max ${TITLE_MAX}): "${title}"`)
   }
@@ -171,6 +184,7 @@ function buildHtml(route, appHtml) {
       `$1${escapeAttr(description)}$2`,
     )
     .replace(/(<meta\s+property="og:url"\s+content=")[\s\S]*?("\s*\/>)/, `$1${url}$2`)
+    .replace(/(<meta\s+property="og:type"\s+content=")[\s\S]*?("\s*\/>)/, `$1${ogType}$2`)
     .replace(/(<meta\s+name="twitter:title"\s+content=")[\s\S]*?("\s*\/>)/, `$1${escapeAttr(title)}$2`)
     .replace(
       /(<meta\s+name="twitter:description"\s+content=")[\s\S]*?("\s*\/>)/,
@@ -183,6 +197,22 @@ function buildHtml(route, appHtml) {
     if (!written.test(html)) {
       throw new Error(`prerender: ${tag} was not rewritten for ${route}`)
     }
+  }
+
+  // og:type said "profile" on every page, journal posts included, until each route declared its own.
+  if (!new RegExp(`<meta\\s+property="og:type"\\s+content="${ogType}"`).test(html)) {
+    throw new Error(`prerender: og:type was not rewritten to "${ogType}" for ${route}`)
+  }
+  // article:* lets LinkedIn, Facebook and Slack show a post's date and topic on the share card.
+  if (article) {
+    const tags = [
+      article.published && `<meta property="article:published_time" content="${article.published}" />`,
+      article.modified && `<meta property="article:modified_time" content="${article.modified}" />`,
+      `<meta property="article:author" content="${site.url}/about" />`,
+      article.section && `<meta property="article:section" content="${escapeAttr(article.section)}" />`,
+      ...article.tags.map((t) => `<meta property="article:tag" content="${escapeAttr(t)}" />`),
+    ].filter(Boolean)
+    html = html.replace(/(<meta\s+property="og:type"[^>]*\/>)/, `$1\n    ${tags.join('\n    ')}`)
   }
 
   if (!html.includes('<div id="root"></div>')) {
@@ -332,7 +362,9 @@ const lastmodFor = (route) => {
   if (route === '/rekhon/design')
     return lastCommitDate(['src/data/rekhonDesign.js', 'src/pages/RekhonDesignPage.jsx'])
   if (route === '/journal') return lastCommitDate([journalFile, 'src/pages/JournalPage.jsx'])
-  if (route.startsWith('/journal/')) return lastCommitDate([journalFile, 'src/pages/JournalPostPage.jsx'])
+  // A post's date is its own: it changes when the post does, not when any other entry in
+  // journal.js is edited, which used to re-date every post at once.
+  if (route.startsWith('/journal/')) return publishedEntries.find((e) => `/journal/${e.slug}` === route).date
   return lastCommitDate([dataFile, 'src/pages/ProjectDetailPage.jsx'])
 }
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
