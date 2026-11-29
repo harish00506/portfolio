@@ -143,6 +143,9 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   `vercel.json` caches `/og` for a year as immutable, which is safe only because the names are hashed.
 - `dist/journal/feed.xml` is the journal's RSS feed, generated with the pages and linked from every
   page head. `npm test` covers the `scripts/seo/` modules.
+- **After a deploy that changes pages, run `npm run indexnow -- --send`.** It submits the sitemap's
+  URLs to IndexNow (Bing, which feeds ChatGPT search and Copilot, plus Yandex, Seznam and Naver), so
+  they re-crawl within hours instead of on their own schedule. Without `--send` it is a dry run.
 - `public/google*.html` is the Google Search Console ownership token. It looks like a stray
   hash-named file; it is not. Deleting it un-verifies the property. Same for any future
   `BingSiteAuth.xml`.
