@@ -7,51 +7,35 @@
  * Changelog: 2026-09-12 - Category kicker replaces the running index number (Switchboard restyle).
  *            2026-10-31 - Title leads; categories and the featured mark moved under it. No outline,
  *            shadow or top bar: the card is a white surface on the grey section.
+ *            2026-11-29 - Plain <article>: no scroll reveal, no hover lift, no hover arrow, no "→"
+ *            after the inner links, and categories joined with commas instead of middle dots.
  */
-import { forwardRef } from 'react'
-import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Github, ArrowUpRight, Star } from 'lucide-react'
+import { Github, Star } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 
 /**
- * Project card. Wrapped in forwardRef so it can be a direct child of <AnimatePresence>, which needs a
- * ref to track exit animations. The stretched-link overlay avoids invalid nested <a> elements.
+ * Project card. The stretched-link overlay makes the whole card clickable without invalid nested
+ * <a> elements.
  *
  * Input:  project - a project object from portfolio.js ({ slug, name, blurb, categories, highlights,
- *         tags, links, featured, note }); ref - forwarded to the root <article>;
+ *         tags, links, featured, note }).
  *         headingLevel - 2 where the card sits directly under the page's <h1> (/works), 3 where a
  *         section <h2> comes between (the home page). Mirrors Section's own `headingLevel` prop.
- *         delay - seconds to wait once in view, so a row of cards ripples (see Section's `stagger`).
  *         className - extra classes for the grid cell, e.g. a column span.
- * Output: <motion.article>.
+ * Output: <article>.
  * Changelog: 2026-10-24 - headingLevel added; /works went <h1> straight to <h3>, leaving a hole in
- *            the screen-reader outline. data-reveal added so the no-JS fallback can reach the card.
- *            2026-10-31 - Reveals when it scrolls into view instead of on mount: on /works every
- *            card used to fade in at load, below the fold included, so scrolling showed nothing
- *            arrive. `animate` became `whileInView`; exit and layout still drive the filter.
+ *            the screen-reader outline.
+ *            2026-11-29 - forwardRef, motion and `delay` removed with the scroll reveal.
  */
-const ProjectCard = forwardRef(function ProjectCard({ project, headingLevel = 3, delay = 0, className }, ref) {
+export default function ProjectCard({ project, headingLevel = 3, className }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const { slug, name, blurb, categories = [], highlights, tags, links = {}, featured, note, appPage, docsPage } =
     project
 
   return (
-    <motion.article
-      ref={ref}
-      data-reveal
-      layout
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      // Vertical inset only: see Reveal in Section.jsx for why a bare '-60px' hides things on phones.
-      viewport={{ once: true, margin: '-60px 0px' }}
-      // The lift lives here, not in a CSS hover class: framer writes an inline transform once the
-      // card has revealed, and that would silently beat `hover:-translate-y-1`. Its own timing,
-      // so a hover never waits out the reveal delay.
-      whileHover={{ y: -4, transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] } }}
-      exit={{ opacity: 0, y: 8 }}
-      transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay }}
+    <article
       className={cn(
         'group relative flex h-full flex-col overflow-hidden rounded-lg bg-card p-6 sm:p-8',
         className,
@@ -83,7 +67,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, headingLevel = 3,
       </div>
 
       <p className="mt-1.5 flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
-        {categories.join(' · ')}
+        {categories.join(', ')}
         {featured && (
           <span className="flex items-center gap-1 font-medium text-primary">
             <Star size={13} aria-hidden className="fill-primary text-primary" />
@@ -114,7 +98,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, headingLevel = 3,
                 to={l.to}
                 className="inline-block rounded-sm text-sm font-medium text-foreground underline decoration-primary underline-offset-[3px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                {l.label} →
+                {l.label}
               </Link>
             ))}
         </div>
@@ -144,13 +128,7 @@ const ProjectCard = forwardRef(function ProjectCard({ project, headingLevel = 3,
             +{tags.length - 5}
           </span>
         )}
-        <ArrowUpRight
-          size={18}
-          className="ml-auto flex-none text-muted-foreground opacity-0 transition-[opacity,transform,color] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-primary group-hover:opacity-100"
-        />
       </div>
-    </motion.article>
+    </article>
   )
-})
-
-export default ProjectCard
+}

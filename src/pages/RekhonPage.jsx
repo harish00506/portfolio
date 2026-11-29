@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ExternalLink, FileText, Github } from 'lucide-react'
 import ProseBlock from '../components/ProseBlock.jsx'
-import { Reveal, stagger, proseStagger } from '../components/Section.jsx'
 import { Button } from '@/components/ui/button'
 import { rekhon, rekhonBlocks, rekhonContents } from '../data/rekhon.js'
 import { publishedEntriesForProject } from '../data/journal.js'
@@ -17,6 +16,7 @@ import { publishedEntriesForProject } from '../data/journal.js'
  * Changelog: 2026-10-11 - Created.
  *            2026-10-31 - Scroll motion and the taste-skill restyle: the header rises in with CSS,
  *            every block below reveals as it scrolls in, staggered within its group.
+ *            2026-11-29 - Scroll reveals removed; every block renders in place.
  */
 export default function RekhonPage() {
   const entries = publishedEntriesForProject('rekhon')
@@ -57,34 +57,34 @@ export default function RekhonPage() {
 
         {/* Facts table: scannable for a reader, and the source of the structured data. */}
         <section aria-labelledby="facts-title" className="mt-14">
-          <Reveal as="h2" id="facts-title" className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+          <h2 id="facts-title" className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
             At a glance
-          </Reveal>
+          </h2>
           <dl className="mt-5 grid gap-2 sm:grid-cols-2">
             {rekhon.facts.map((f, i) => (
-              <Reveal key={f.label} delay={stagger(i)} className="bg-secondary p-5">
+              <div key={f.label} className="bg-secondary p-5">
                 <dt className="text-sm text-muted-foreground">
                   {f.label}
                 </dt>
                 <dd className="mt-1 font-semibold leading-snug text-foreground">
                   {f.value}
                 </dd>
-              </Reveal>
+              </div>
             ))}
           </dl>
         </section>
 
         <div className="mt-14 space-y-6">
           {rekhon.intro.map((p, i) => (
-            <Reveal as="p" key={p.slice(0, 40)} delay={stagger(i)} className="max-w-[68ch] text-lg leading-relaxed text-foreground">
+            <p key={p.slice(0, 40)} className="max-w-[68ch] text-lg leading-relaxed text-foreground">
               {p}
-            </Reveal>
+            </p>
           ))}
         </div>
 
         {/* On-page contents. A long page needs jump links, and they sometimes surface as sitelinks. */}
         {rekhonContents.length > 0 && (
-          <Reveal as="nav" aria-label="On this page" className="mt-14 bg-secondary p-6">
+          <nav aria-label="On this page" className="mt-14 bg-secondary p-6">
             <h2 className="display text-xl font-bold text-foreground">On this page</h2>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
               {rekhonContents.map((c) => (
@@ -98,20 +98,20 @@ export default function RekhonPage() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </nav>
         )}
 
         <div>
           {rekhonBlocks.map((block, i) => (
-            <Reveal key={i} delay={proseStagger(rekhonBlocks, i)}>
+            <div key={i}>
               <ProseBlock block={block} />
-            </Reveal>
+            </div>
           ))}
         </div>
 
         {/* The documents are the project's least visible asset and the thing a reviewer asks for
             first, so they get a callout rather than only a header button. */}
-        <Reveal as="section" aria-labelledby="docs-title" className="mt-20 bg-secondary p-6 sm:p-8">
+        <section aria-labelledby="docs-title" className="mt-20 bg-secondary p-6 sm:p-8">
           <h2
             id="docs-title"
             className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl"
@@ -135,7 +135,7 @@ export default function RekhonPage() {
               <Link to="/rekhon/design">Three redesigns of it</Link>
             </Button>
           </div>
-        </Reveal>
+        </section>
 
         {/* FAQ: visible answers, and the FAQPage structured data is generated from the same data. */}
         <section aria-labelledby="faq-title" className="mt-20">
@@ -147,10 +147,10 @@ export default function RekhonPage() {
           </h2>
           <dl className="mt-10 space-y-8">
             {rekhon.faq.map((item, i) => (
-              <Reveal key={item.q} delay={stagger(i)} className="max-w-[72ch]">
+              <div key={item.q} className="max-w-[72ch]">
                 <dt className="text-lg font-semibold leading-snug text-foreground">{item.q}</dt>
                 <dd className="mt-2 leading-relaxed text-foreground">{item.a}</dd>
-              </Reveal>
+              </div>
             ))}
           </dl>
         </section>
@@ -168,7 +168,7 @@ export default function RekhonPage() {
             </p>
             <ul className="mt-8">
               {entries.map((entry, i) => (
-                <Reveal as="li" key={entry.slug} delay={stagger(i)}>
+                <li key={entry.slug}>
                   <Link
                     to={`/journal/${entry.slug}`}
                     className="group flex flex-col gap-1.5 py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-baseline sm:gap-6"
@@ -188,7 +188,7 @@ export default function RekhonPage() {
                       </span>
                     </span>
                   </Link>
-                </Reveal>
+                </li>
               ))}
             </ul>
             <div className="mt-7 flex flex-wrap gap-6">

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import Section, { Reveal, stagger } from '../components/Section.jsx'
+import Section from '../components/Section.jsx'
 import { Badge } from '@/components/ui/badge'
 import { journalMeta, publishedEntries, plannedEntries } from '../data/journal.js'
 
@@ -14,6 +14,7 @@ import { journalMeta, publishedEntries, plannedEntries } from '../data/journal.j
  *            2026-10-31 - Scroll motion: the intro, each section heading and each entry's
  *            parts reveal in sequence. Restyle: real h2s, planned entries on a tone step instead
  *            of a dashed rule, full-ink summaries.
+ *            2026-11-29 - Scroll reveals removed.
  */
 
 /** Renders an ISO day as e.g. "25 Jul 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
@@ -41,10 +42,10 @@ function PublishedRow({ entry }) {
           to={`/journal/${slug}`}
           className="group block rounded-sm py-7 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <Reveal as="h3" className="display max-w-[30ch] text-balance text-2xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary sm:text-3xl">
+          <h3 className="display max-w-[30ch] text-balance text-2xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary sm:text-3xl">
             {title}
-          </Reveal>
-          <Reveal delay={0.07} className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+          </h3>
+          <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <time
               dateTime={date}
               className="text-sm font-medium text-muted-foreground"
@@ -56,17 +57,17 @@ function PublishedRow({ entry }) {
                 Compiled
               </span>
             )}
-          </Reveal>
-          <Reveal as="p" delay={0.14} className="mt-3 max-w-[68ch] leading-relaxed text-foreground">
+          </div>
+          <p className="mt-3 max-w-[68ch] leading-relaxed text-foreground">
             {summary}
-          </Reveal>
+          </p>
 
           {tags.length > 0 && (
             <div className="mt-5 flex flex-wrap gap-2">
               {tags.map((t, i) => (
-                <Reveal as="span" key={t} delay={0.21 + stagger(i, 0.04, 0.3)} className="inline-flex">
+                <span key={t} className="inline-flex">
                   <Badge variant="secondary">{t}</Badge>
-                </Reveal>
+                </span>
               ))}
             </div>
           )}
@@ -78,13 +79,13 @@ function PublishedRow({ entry }) {
 /**
  * One planned entry — a date and a scope, deliberately not a link.
  *
- * Input:  entry - a journal entry with status 'planned'; index - its position, for the stagger.
+ * Input:  entry - a journal entry with status 'planned'.
  * Output: <li>.
  */
-function PlannedRow({ entry, index }) {
+function PlannedRow({ entry }) {
   const { title, date, scope, source } = entry
   return (
-    <Reveal as="li" delay={stagger(index)} className="flex flex-col gap-1.5 bg-secondary p-5 sm:flex-row sm:gap-6 sm:p-6">
+    <li className="flex flex-col gap-1.5 bg-secondary p-5 sm:flex-row sm:gap-6 sm:p-6">
       <time
         dateTime={date}
         className="min-w-[8.5rem] flex-none text-sm font-medium text-muted-foreground"
@@ -105,7 +106,7 @@ function PlannedRow({ entry, index }) {
           </a>
         )}
       </div>
-    </Reveal>
+    </li>
   )
 }
 
@@ -118,22 +119,22 @@ export default function JournalPage() {
       headingLevel={1}
     >
       <div className="max-w-[72ch]">
-        <Reveal as="p" delay={0.07} className="text-xl leading-relaxed text-foreground">
+        <p className="text-xl leading-relaxed text-foreground">
           {journalMeta.intro}
-        </Reveal>
-        <Reveal as="p" delay={0.14} className="mt-5 text-sm leading-relaxed text-muted-foreground">
+        </p>
+        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
           {journalMeta.provenanceNote}
-        </Reveal>
+        </p>
       </div>
 
       {publishedEntries.length > 0 && (
         <>
-          <Reveal className="mt-16 flex flex-wrap items-baseline justify-between gap-4">
+          <div className="mt-16 flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="display text-2xl font-bold leading-tight text-foreground sm:text-3xl">Published</h2>
             <span className="text-sm font-medium text-muted-foreground">
               {publishedEntries.length} entries
             </span>
-          </Reveal>
+          </div>
           <ul>
             {publishedEntries.map((entry) => (
               <PublishedRow key={entry.slug} entry={entry} />
@@ -144,19 +145,19 @@ export default function JournalPage() {
 
       {plannedEntries.length > 0 && (
         <div className="mt-20">
-          <Reveal className="flex flex-wrap items-baseline justify-between gap-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-4">
             <h2 className="display text-2xl font-bold leading-tight text-foreground sm:text-3xl">Planned</h2>
             <span className="text-sm font-medium text-muted-foreground">
               {journalMeta.cadenceLabel}
             </span>
-          </Reveal>
-          <Reveal as="p" delay={0.07} className="mt-6 max-w-[68ch] leading-relaxed text-foreground">
+          </div>
+          <p className="mt-6 max-w-[68ch] leading-relaxed text-foreground">
             These are scheduled topics, each tied to a decision already recorded in the repository.
             They are not drafts being withheld, and nothing below has been written yet.
-          </Reveal>
+          </p>
           <ul className="mt-9 space-y-3">
             {plannedEntries.map((entry, i) => (
-              <PlannedRow key={entry.slug} entry={entry} index={i} />
+              <PlannedRow key={entry.slug} entry={entry} />
             ))}
           </ul>
         </div>
