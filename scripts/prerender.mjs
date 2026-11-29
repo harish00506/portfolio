@@ -8,6 +8,7 @@
 // and emits dist/404.html (noindex, no canonical, no structured data).
 //
 // Changelog:
+//   2026-11-29 - Writes the journal RSS feed (scripts/seo/feed.mjs) and links it from every page head.
 //   2026-11-29 - og:type per route (article / website / profile) with article:* tags on posts and
 //                case studies; a journal post's <lastmod> is its own date.
 //   2026-11-29 - JSON-LD builders moved to scripts/seo/structuredData.mjs (output unchanged).
@@ -23,6 +24,7 @@ import { execFileSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
 import { StructuredData } from './seo/structuredData.mjs'
+import { JournalFeed } from './seo/feed.mjs'
 
 const root = path.resolve(fileURLToPath(import.meta.url), '../..')
 const distDir = path.join(root, 'dist')
@@ -218,9 +220,11 @@ function buildHtml(route, appHtml) {
   if (!html.includes('<div id="root"></div>')) {
     throw new Error('prerender: could not find empty <div id="root"></div> in template')
   }
+  // Feed auto-discovery on every page, so a reader or tool pointed at any URL finds the journal feed.
+  const feedLink = `<link rel="alternate" type="application/rss+xml" title="${escapeAttr(`${journalMeta.title} | ${profile.name}`)}" href="${JournalFeed.PATH}" />`
   html = html
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
-    .replace('</head>', `    ${jsonLd}\n  </head>`)
+    .replace('</head>', `    ${feedLink}\n    ${jsonLd}\n  </head>`)
   return html
 }
 
@@ -415,6 +419,10 @@ if (undescribed.length || phantom.length) {
 }
 
 await writeFile(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8')
+
+// The journal's RSS feed, from the same published entries the pages render.
+const feed = new JournalFeed({ site, profile, journalMeta, entries: publishedEntries }).render()
+await writeFile(path.join(distDir, JournalFeed.PATH), feed, 'utf8')
 
 // `rekhonCounted` is the structured copy of figures that are also prose inside portfolio.js, which
 // by §2 imports nothing and so cannot read them. This is what keeps the two in step: recount one
