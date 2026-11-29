@@ -62,7 +62,7 @@ export const rekhon = {
 
   // The H1 is not the brand name on its own: nobody searches a word they have not heard.
   h1: 'An offline, open-source personal finance app for India',
-  kicker: 'Open source · AGPL-3.0 · Android',
+  kicker: 'Open source, AGPL-3.0, Android',
 
   tagline:
     'A full-time CFO for your money, that runs entirely on your phone — and shows the working behind every figure.',
@@ -178,7 +178,7 @@ val scrollFraction: Double  // passes                — floating point, but not
         { type: 'h2', id: 'wealth', text: 'Credit cards, loans and investments, done properly' },
         {
           type: 'p',
-          text: 'A credit card carries its real billing cycle, utilisation and due date rather than a balance. A loan’s EMI is split into principal and interest and amortised to the rupee. Investment holdings carry dated lots and a money-weighted return, because a SIP’s cost-to-value ratio understates its return by roughly half — it ignores when each instalment went in.',
+          text: 'A credit card carries its billing cycle, utilisation and due date rather than a balance. A loan’s EMI is split into principal and interest and amortised to the rupee. Investment holdings carry dated lots and a money-weighted return, because a SIP’s cost-to-value ratio understates its return by roughly half — it ignores when each instalment went in.',
         },
         {
           type: 'p',

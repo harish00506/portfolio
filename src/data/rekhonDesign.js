@@ -24,7 +24,7 @@ export const designMeta = {
     'Three ways to redraw the same Android money app: one answer per screen, a queue of decisions, or an instrument panel. All 25 screens, argued and drawn.',
 
   h1: 'Three ways to redraw the same app',
-  kicker: 'Rekhon · design proposals · none adopted',
+  kicker: 'Rekhon design proposals, none adopted',
 
   tagline:
     'The same 25 screens, drawn three times, each version arguing with the ones before it. No application code was changed to make any of them.',
@@ -40,7 +40,7 @@ export const designMeta = {
     { label: 'What it is', hint: 'the proposal in one or two plain sentences' },
     { label: 'Why I wrote it', hint: 'the question it was trying to answer' },
     { label: 'Like this', hint: 'an everyday thing it resembles' },
-    { label: 'What\u2019s inside', hint: 'the real counts, read off the document itself' },
+    { label: 'What\u2019s inside', hint: 'the counts, read off the document itself' },
   ],
 }
 
@@ -54,7 +54,7 @@ export const designMeta = {
 export const designDocs = [
     {
       slug: 'design-v2',
-      title: 'Idea one · one answer per screen',
+      title: 'Idea one: one answer per screen',
       href: '/docs/rekhon-design-v2.pdf',
       pages: 34,
       size: '4.7 MB',
@@ -67,7 +67,7 @@ export const designDocs = [
     },
     {
       slug: 'design-v3',
-      title: 'Idea two · one queue of decisions',
+      title: 'Idea two: one queue of decisions',
       href: '/docs/rekhon-design-v3.pdf',
       pages: 45,
       size: '7.9 MB',
@@ -80,7 +80,7 @@ export const designDocs = [
     },
     {
       slug: 'design-v4',
-      title: 'Idea three · the instrument panel',
+      title: 'Idea three: the instrument panel',
       href: '/docs/rekhon-design-v4.pdf',
       pages: 47,
       size: '10.6 MB',
@@ -99,7 +99,7 @@ export const designDocs = [
       size: '3.3 MB',
       source: 'docs/design/AI_Personal_CFO_v4_flow.pdf',
       what: 'The zoo map again, drawn for the third idea — a version of the app that does not exist yet.',
-      why: 'A pile of mockups can look finished and still not join up anywhere. Asking the proposal the same question I had asked the real app was the cheapest way to find the holes.',
+      why: 'A pile of mockups can look finished and still not join up anywhere. Asking the proposal the same question I had asked the shipped app was the cheapest way to find the holes.',
       like: 'Checking a new bus timetable actually gets you home before you buy the ticket.',
       inside:
         'Five tabs, 54 arrows and ten journeys — and which of those arrows a mockup actually draws, as opposed to which are still only lines on a diagram.',
