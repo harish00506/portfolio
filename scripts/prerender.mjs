@@ -8,6 +8,7 @@
 // and emits dist/404.html (noindex, no canonical, no structured data).
 //
 // Changelog:
+//   2026-11-29 - JSON-LD builders moved to scripts/seo/structuredData.mjs (output unchanged).
 //   2026-10-24 - llms.txt is generated here instead of being hand-maintained in public/, and the
 //                build fails if a route it builds is not described (see the llms.txt gate below).
 //   2026-09-12 - Meta patterns tolerate wrapped tags; the build fails if a description is not rewritten.
@@ -19,6 +20,7 @@ import { existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
+import { StructuredData } from './seo/structuredData.mjs'
 
 const root = path.resolve(fileURLToPath(import.meta.url), '../..')
 const distDir = path.join(root, 'dist')
@@ -62,191 +64,10 @@ const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 const abs = (route) => `${site.url}${route === '/' ? '/' : route}`
 
 // --- shared JSON-LD builders ----------------------------------------------
-const [locality, country] = profile.location.split(',').map((s) => s.trim())
-const sameAs = Object.values(profile.socials).filter(
-  (u) => u && !u.endsWith('github.com/') && !u.endsWith('linkedin.com/'),
-)
-
-const personLd = {
-  '@type': 'Person',
-  name: profile.name,
-  jobTitle: profile.title,
-  description: profile.metaDescription,
-  email: `mailto:${profile.email}`,
-  telephone: profile.phone,
-  url: site.url,
-  image: `${site.url}${site.ogImage}`,
-  address: { '@type': 'PostalAddress', addressLocality: locality, addressCountry: country },
-  knowsAbout: skills.flatMap((g) => g.items),
-  alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
-  ...(experience[0] && { worksFor: { '@type': 'Organization', name: experience[0].company } }),
-  ...(sameAs.length && { sameAs }),
-}
-
-const websiteLd = { '@type': 'WebSite', name: `${profile.name} | Portfolio`, url: site.url }
-
-const projectLd = (p) => ({
-  '@type': 'SoftwareSourceCode',
-  ...(p.roadmap?.asOf && { dateModified: p.roadmap.asOf }),
-  name: p.name,
-  description: p.metaDescription ?? p.blurb,
-  keywords: p.tags.join(', '),
-  url: abs(`/works/${p.slug}`),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
+// The schema.org builders live in scripts/seo/structuredData.mjs.
+const sd = new StructuredData({
+  site, profile, skills, projects, experience, education, journalMeta, rekhon, docsMeta, allDocs, designMeta, designDocs,
 })
-
-// Breadcrumbs let Google show "Home › Work › Project" in place of a bare URL.
-const breadcrumbLd = (p) => ({
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: 'Work', item: abs('/works') },
-    { '@type': 'ListItem', position: 3, name: p.name, item: abs(`/works/${p.slug}`) },
-  ],
-})
-
-const itemListLd = {
-  '@type': 'ItemList',
-  name: `Projects by ${profile.name}`,
-  itemListElement: projects.map((p, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    url: abs(`/works/${p.slug}`),
-    item: projectLd(p),
-  })),
-}
-
-// A journal entry is a BlogPosting; the index is the Blog that holds them. `datePublished` is the
-// entry's own date (the day the decision landed), which is the only date a reader can check against
-// the repository.
-const blogLd = {
-  '@type': 'Blog',
-  name: `${journalMeta.title} — ${profile.name}`,
-  url: abs('/journal'),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-}
-
-const entryLd = (e) => ({
-  '@type': 'BlogPosting',
-  dateModified: e.date,
-  headline: e.title,
-  description: e.metaDescription ?? e.summary,
-  datePublished: e.date,
-  url: abs(`/journal/${e.slug}`),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-  ...(e.tags?.length && { keywords: e.tags.join(', ') }),
-  isPartOf: { '@type': 'Blog', name: journalMeta.title, url: abs('/journal') },
-  ...(e.source?.href && { citation: e.source.href }),
-})
-
-const entryBreadcrumbLd = (e) => ({
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: journalMeta.title, item: abs('/journal') },
-    { '@type': 'ListItem', position: 3, name: e.title, item: abs(`/journal/${e.slug}`) },
-  ],
-})
-
-// /rekhon describes the app itself, so it gets MobileApplication rather than SoftwareSourceCode
-// (which is what the case study about building it carries). `offers` at price 0 is the honest
-// statement for an app whose source is public and which is not sold; `installUrl` is deliberately
-// absent, because it is not published to any store.
-const appLd = {
-  '@type': 'MobileApplication',
-  name: rekhon.name,
-  alternateName: 'Rekhon personal finance',
-  description: rekhon.metaDescription,
-  applicationCategory: 'FinanceApplication',
-  applicationSubCategory: 'Personal finance',
-  operatingSystem: 'Android',
-  softwareVersion: '0.13.9',
-  url: abs('/rekhon'),
-  codeRepository: rekhon.repo,
-  programmingLanguage: 'Kotlin',
-  license: 'https://www.gnu.org/licenses/agpl-3.0.html',
-  isAccessibleForFree: true,
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-  featureList: rekhon.facts.map((f) => `${f.label}: ${f.value}`),
-  dateModified: rekhon.updated,
-}
-
-// FAQPage from the same data the page renders, so the markup can never claim an answer the page
-// does not show — Google treats that as a violation, and it would be a lie besides.
-const faqLd = {
-  '@type': 'FAQPage',
-  mainEntity: rekhon.faq.map((item) => ({
-    '@type': 'Question',
-    name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a },
-  })),
-}
-
-const rekhonBreadcrumbLd = {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: rekhon.name, item: abs('/rekhon') },
-  ],
-}
-
-// /rekhon/docs hands over eleven downloadable PDFs, so it is a CollectionPage whose parts are
-// DigitalDocuments. `contentUrl` is the file the page actually serves, which is what makes the
-// markup checkable: a crawler can fetch every one of them.
-const docsCollectionLd = {
-  '@type': 'CollectionPage',
-  name: docsMeta.h1,
-  description: docsMeta.metaDescription,
-  url: abs('/rekhon/docs'),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-  about: { '@type': 'MobileApplication', name: rekhon.name, url: abs('/rekhon') },
-  hasPart: allDocs.map((d) => ({
-    '@type': 'DigitalDocument',
-    name: d.title,
-    description: d.what,
-    url: abs('/rekhon/docs'),
-    contentUrl: `${site.url}${d.href}`,
-    encodingFormat: 'application/pdf',
-    author: { '@type': 'Person', name: profile.name, url: site.url },
-  })),
-}
-
-const designCollectionLd = {
-  '@type': 'CollectionPage',
-  name: designMeta.h1,
-  description: designMeta.metaDescription,
-  url: abs('/rekhon/design'),
-  author: { '@type': 'Person', name: profile.name, url: site.url },
-  about: { '@type': 'MobileApplication', name: rekhon.name, url: abs('/rekhon') },
-  hasPart: designDocs.map((d) => ({
-    '@type': 'DigitalDocument',
-    name: d.title,
-    description: d.what,
-    url: abs('/rekhon/design'),
-    contentUrl: `${site.url}${d.href}`,
-    encodingFormat: 'application/pdf',
-    author: { '@type': 'Person', name: profile.name, url: site.url },
-  })),
-}
-
-const designBreadcrumbLd = {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: rekhon.name, item: abs('/rekhon') },
-    { '@type': 'ListItem', position: 3, name: 'Design', item: abs('/rekhon/design') },
-  ],
-}
-
-const docsBreadcrumbLd = {
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: abs('/') },
-    { '@type': 'ListItem', position: 2, name: rekhon.name, item: abs('/rekhon') },
-    { '@type': 'ListItem', position: 3, name: 'Documents', item: abs('/rekhon/docs') },
-  ],
-}
 
 // --- per-route metadata + structured data ---------------------------------
 function metaFor(route) {
@@ -254,7 +75,7 @@ function metaFor(route) {
     return {
       title: `${profile.name} | ${profile.title}`,
       description: profile.metaDescription,
-      ld: { '@context': 'https://schema.org', '@graph': [personLd, websiteLd, itemListLd] },
+      ld: { '@context': 'https://schema.org', '@graph': [sd.person(), sd.website(), sd.projectList()] },
     }
   }
   if (route === '/works') {
@@ -262,35 +83,35 @@ function metaFor(route) {
     return {
       title: `Projects by ${profile.name} | ${profile.title}`,
       description: `Case studies by ${profile.name} across ${areas}: each with its architecture, real code and results.`,
-      ld: { '@context': 'https://schema.org', ...itemListLd },
+      ld: { '@context': 'https://schema.org', ...sd.projectList() },
     }
   }
   if (route === '/about') {
     return {
       title: `About ${profile.name} | ${profile.title}`,
-      description: `${profile.name}, ${profile.title} in ${locality}: skills, experience at ${experience[0].company} and education.`,
-      ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs('/about'), mainEntity: personLd },
+      description: `${profile.name}, ${profile.title} in ${sd.locality}: skills, experience at ${experience[0].company} and education.`,
+      ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs('/about'), mainEntity: sd.person() },
     }
   }
   if (route === '/rekhon') {
     return {
       title: `${rekhon.metaTitle} | ${profile.name}`,
       description: rekhon.metaDescription,
-      ld: { '@context': 'https://schema.org', '@graph': [appLd, faqLd, rekhonBreadcrumbLd] },
+      ld: { '@context': 'https://schema.org', '@graph': [sd.app(), sd.faq(), sd.rekhonBreadcrumb()] },
     }
   }
   if (route === '/rekhon/docs') {
     return {
       title: `${docsMeta.metaTitle} | ${profile.name}`,
       description: docsMeta.metaDescription,
-      ld: { '@context': 'https://schema.org', '@graph': [docsCollectionLd, docsBreadcrumbLd] },
+      ld: { '@context': 'https://schema.org', '@graph': [sd.docsCollection(), sd.rekhonChildBreadcrumb('Documents', '/rekhon/docs')] },
     }
   }
   if (route === '/rekhon/design') {
     return {
       title: `${designMeta.metaTitle} | ${profile.name}`,
       description: designMeta.metaDescription,
-      ld: { '@context': 'https://schema.org', '@graph': [designCollectionLd, designBreadcrumbLd] },
+      ld: { '@context': 'https://schema.org', '@graph': [sd.designCollection(), sd.rekhonChildBreadcrumb('Design', '/rekhon/design')] },
     }
   }
   if (route === '/journal') {
@@ -299,7 +120,7 @@ function metaFor(route) {
       description: `Dated notes from building Rekhon: the decisions, the trade-offs and the records behind them. ${journalMeta.cadenceLabel}.`,
       ld: {
         '@context': 'https://schema.org',
-        '@graph': [{ ...blogLd, blogPost: publishedEntries.map(entryLd) }],
+        '@graph': [{ ...sd.blog(), blogPost: publishedEntries.map((e) => sd.entry(e)) }],
       },
     }
   }
@@ -309,7 +130,7 @@ function metaFor(route) {
     return {
       title: `${e.title} | ${profile.name}`,
       description: e.metaDescription ?? e.summary,
-      ld: { '@context': 'https://schema.org', '@graph': [entryLd(e), entryBreadcrumbLd(e)] },
+      ld: { '@context': 'https://schema.org', '@graph': [sd.entry(e), sd.entryBreadcrumb(e)] },
     }
   }
   // /works/:slug
@@ -318,7 +139,7 @@ function metaFor(route) {
   return {
     title: `${p.metaTitle ?? p.name} | ${profile.name}`,
     description: p.metaDescription ?? p.blurb,
-    ld: { '@context': 'https://schema.org', '@graph': [projectLd(p), breadcrumbLd(p)] },
+    ld: { '@context': 'https://schema.org', '@graph': [sd.project(p), sd.projectBreadcrumb(p)] },
   }
 }
 
