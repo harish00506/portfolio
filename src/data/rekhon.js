@@ -146,7 +146,7 @@ export const rekhon = {
         {
           type: 'code',
           filename: 'what the money lint rule does and does not flag',
-          language: 'kotlin',
+          language: 'Kotlin',
           code: `val amountMinor: Double     // ./gradlew lint FAILS  — monetary name, floating-point type
 val amountMinor: Long       // passes                — the representation the codebase wants
 val scrollFraction: Double  // passes                — floating point, but not money`,

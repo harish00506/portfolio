@@ -297,7 +297,7 @@ export const projects = [
         samples: [
           {
             filename: 'domain/engines/investment/.../Xirr.kt',
-            language: 'kotlin',
+            language: 'Kotlin',
             code: `// XIRR is normally NPV(r) = Σ cf · (1+r)^(−d/365), solved by Newton-Raphson from a guess.
 // Both halves are hostile to exactness: the fractional exponent has no exact decimal form,
 // so an implementation reaches for Double; and Newton's answer depends on the starting guess.
@@ -402,7 +402,7 @@ private fun bisect(
         samples: [
           {
             filename: 'voice-agent-core-engine/backend/src/gemini_live/client.py',
-            language: 'python',
+            language: 'Python',
             code: `# One Gemini Live session per phone call: audio in, audio out, text alongside.
 while True:
     config = self._live_config(include_language_code=include_language_code)
@@ -545,7 +545,7 @@ while True:
         samples: [
           {
             filename: 'backend-python/app/services/language_registry_service.py',
-            language: 'python',
+            language: 'Python',
             code: `# JSON defaults + MongoDB admin overrides, merged into one alias index.
 # Adding a language is a config row, not a deploy.
 for raw in config.get("languages") or []:
@@ -681,7 +681,7 @@ for raw in config.get("languages") or []:
         samples: [
           {
             filename: 'backend/src/services/vector.service.js',
-            language: 'javascript',
+            language: 'JavaScript',
             code: `// Embed the question, find similar items in pgvector, then enrich each hit from Neo4j.
 async function semanticSearch(query, contentType = null, limit = 5) {
   const queryEmbedding = await generateEmbedding(query);

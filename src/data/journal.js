@@ -100,7 +100,7 @@ export const journal = [
       {
         type: 'code',
         filename: 'what the detector does and does not flag',
-        language: 'kotlin',
+        language: 'Kotlin',
         code: `val amountMinor: Double     // ./gradlew lint FAILS  — monetary name, floating-point type
 val amountMinor: Long       // passes                — the representation the codebase wants
 val scrollFraction: Double  // passes                — floating point, but not money`,
@@ -158,7 +158,7 @@ val scrollFraction: Double  // passes                — floating point, but not
       {
         type: 'code',
         filename: 'the shape the substitution leaves behind',
-        language: 'kotlin',
+        language: 'Kotlin',
         code: `// F(x) = Σ cf_i · x^(dMax − d_i)      — integer exponents only
 private fun bisect(signAtLow: Int, values: List<Long>, exponents: List<Int>): BigDecimal {
     var low = X_LOW
