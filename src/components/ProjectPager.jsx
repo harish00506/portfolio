@@ -4,9 +4,9 @@
  * What: Previous / next navigation at the bottom of a project page.
  * Result: Two large links naming the neighbouring projects.
  * Changelog: 2026-09-12 - Created for the Switchboard case-study layout.
+ *            2026-11-29 - Dropped the arrow icons; the words Previous and Next already say it.
  */
 import { Link } from 'react-router-dom'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 const cardClass =
   'group bg-secondary p-6 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-8'
@@ -27,7 +27,6 @@ export default function ProjectPager({ prev, next }) {
     >
       <Link to={`/works/${prev.slug}`} className={cardClass}>
         <span className={directionClass}>
-          <ArrowLeft size={14} aria-hidden className="transition-transform group-hover:-translate-x-1" />
           Previous
         </span>
         <span className={nameClass}>{prev.name}</span>
@@ -36,7 +35,6 @@ export default function ProjectPager({ prev, next }) {
       <Link to={`/works/${next.slug}`} className={`${cardClass} sm:text-right`}>
         <span className={`${directionClass} sm:justify-end`}>
           Next
-          <ArrowRight size={14} aria-hidden className="transition-transform group-hover:translate-x-1" />
         </span>
         <span className={nameClass}>{next.name}</span>
       </Link>

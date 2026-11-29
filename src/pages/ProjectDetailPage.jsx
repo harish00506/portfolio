@@ -7,9 +7,10 @@
  * Changelog: 2026-09-12 - Rebuilt for the Switchboard layout: details block, architecture flow,
  *            reflection and previous/next links. The body no longer waits on an animation to be visible,
  *            so the prerendered HTML reads correctly before (and without) JavaScript.
+ *            2026-11-29 - No arrow on the back link, commas for the category line, and no eyebrow over the chapter or journal headings.
  */
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, ExternalLink, Github } from 'lucide-react'
+import { ExternalLink, Github } from 'lucide-react'
 import { projects, getProjectBySlug } from '../data/portfolio.js'
 import { publishedEntriesForProject } from '../data/journal.js'
 import ArchitectureDiagram from '../components/ArchitectureDiagram.jsx'
@@ -32,16 +33,17 @@ import NotFoundPage from './NotFoundPage.jsx'
  */
 function Chapter({ label, heading, text, media }) {
   if (!text && !media) return null
-  // With a `heading`, the STAR label demotes to a kicker and the descriptive line becomes the h2 —
-  // "Situation" is a structure label, not something anyone searches for. Without one, the label
-  // stays the h2 so the older case studies keep their heading outline unchanged.
-  const Label = heading ? 'p' : 'h2'
+  // With a `heading`, the descriptive line is the h2 and the STAR label is not shown: a small
+  // coloured "Situation" over the real heading was an eyebrow, and nobody searches for it. Without
+  // one, the label stays the h2 so the older case studies keep their heading outline unchanged.
   return (
     <section className="pt-10">
       <div className="grid gap-4 md:grid-cols-[12rem_1fr] md:gap-12">
-        <Label className="text-sm font-medium text-primary md:pt-1.5">
-          {label}
-        </Label>
+        {heading ? (
+          <span aria-hidden className="hidden md:block" />
+        ) : (
+          <h2 className="text-sm font-medium text-primary md:pt-1.5">{label}</h2>
+        )}
         <div>
           {heading && (
             <h2 className="display max-w-[30ch] text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
@@ -123,7 +125,6 @@ export default function ProjectDetailPage() {
           to="/works"
           className="group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <ArrowLeft size={14} aria-hidden className="transition-transform group-hover:-translate-x-1" />
           All work
         </Link>
 
@@ -132,7 +133,7 @@ export default function ProjectDetailPage() {
             {name}
           </h1>
           <p className="kicker mt-4">
-            {[...categories, 'Case study'].join(' · ')}
+            {[...categories, 'Case study'].join(', ')}
             {note && <span className="text-brand-accent">{note}</span>}
           </p>
           <p className="mt-6 max-w-3xl text-xl leading-relaxed text-foreground">{blurb}</p>
@@ -204,10 +205,9 @@ export default function ProjectDetailPage() {
 
         {entries.length > 0 && (
           <section aria-labelledby="journal-title" className="mt-20">
-            <p className="kicker">Build journal</p>
             <h2
               id="journal-title"
-              className="display mt-3 text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
+              className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
             >
               How the thinking moved
             </h2>

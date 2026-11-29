@@ -7,8 +7,9 @@
  * Changelog: 2026-10-31 - Taste-skill restyle: removed the glow blobs, the pinging "open to roles"
  *            eyebrow, the corner ticks and the frosted caption; the photo is larger, square-cornered
  *            and captioned in plain text; availability moved into the contact row.
+ *            2026-11-29 - No arrow icon on the primary button.
  */
-import { ArrowDownRight, FileText, Github, Linkedin, Mail } from 'lucide-react'
+import { FileText, Github, Linkedin, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { profile, experience } from '../data/portfolio.js'
 
@@ -55,7 +56,6 @@ export default function Hero() {
               <Button size="lg" className="w-full sm:w-auto" asChild>
                 <a href="#projects">
                   View selected work
-                  <ArrowDownRight />
                 </a>
               </Button>
               <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>

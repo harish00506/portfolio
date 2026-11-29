@@ -38,7 +38,7 @@ export const docGroups = [
   {
     id: 'start-here',
     title: 'Start here',
-    blurb: 'Two short ones. Between them they cover the whole project without any code in sight.',
+    blurb: 'Two short documents. Between them they cover the whole project without any code in sight.',
     docs: [
       {
         slug: 'blueprint-summary',
@@ -62,7 +62,7 @@ export const docGroups = [
         source: 'docs/AI_Personal_CFO_story.pdf',
         what: 'The story of the app: the problem I started with, how I went about it, and what I would say to each kind of person who asks.',
         why: 'Code does not explain itself. Somebody opening the repository can see what I built and still have no idea what I was trying to fix.',
-        like: 'Show-and-tell. Here is the thing I made, and here is why I made it.',
+        like: 'Show-and-tell: here is the thing I made, and here is why I made it.',
         inside:
           'The pitch, the method, the build story, a page written for each kind of reader, and the decisions I still have not made.',
         note: 'The oldest document here, and its counts were true the day it was printed. The current ones are in the short version above.',
@@ -118,10 +118,10 @@ export const docGroups = [
         size: '8.2 MB',
         source: 'docs/screens/SCREENS.pdf',
         what: 'A picture of every single screen in the app, with what each screen is for underneath it.',
-        why: 'There was no way to see this app without building it first. Now there is. And these pictures cannot quietly go stale: the pictures are the test suite’s own output, so if a screen changes and its picture does not, the build goes red.',
+        why: 'Until this, the only way to see the app was to build it. These pictures cannot go stale either: the pictures are the test suite’s own output, so if a screen changes and its picture does not, the build goes red.',
         like: 'A photo album that refuses to keep an old photo. Change your hair and it makes you take a new one.',
         inside:
-          '25 screens and the component gallery, 115 pictures in all. Every screen in light, in dark, and at double-size text, with the dashboard also in Hindi, Kannada and Tamil. Every figure in every picture was computed by the real engine, not typed in to look plausible.',
+          '25 screens and the component gallery, 115 pictures in all. Every screen in light, in dark, and at double-size text, with the dashboard also in Hindi, Kannada and Tamil. Every figure in every picture was computed by the app’s own engine, not typed in to look plausible.',
       },
       {
         slug: 'user-flow',
@@ -135,7 +135,7 @@ export const docGroups = [
         like: 'The map at the zoo. You are here, the lions are that way, two turns and you are back at the gate.',
         inside:
           '25 screens and twelve journeys followed end to end. The dashboard is the middle of everything: twelve of the other twenty-four hang straight off it, and nothing is more than three taps from where the app opens.',
-        note: 'Every arrow is read off the app’s own navigation code and every tap label is quoted from the text the user really sees, so the map cannot drift from the app. It also lists the six things that reading the whole graph turned up — including that tapping a notification opens the app rather than the screen it was about.',
+        note: 'Every arrow is read off the app’s own navigation code and every tap label is quoted from the text the user sees, so the map cannot drift from the app. It also lists the six things that reading the whole graph turned up — including that tapping a notification opens the app rather than the screen it was about.',
       },
       {
         slug: 'screen-guide',
@@ -148,7 +148,7 @@ export const docGroups = [
         why: 'Showing a screen is not explaining it. For each figure on the page I wanted to point at the exact rule that made it, by name and version, so the answer can be reproduced rather than taken on trust.',
         like: 'A museum guide who stops at every painting and tells you who painted it.',
         inside:
-          '51 pages: each screen, what it is for, and the engine and rule behind each figure. Captured on a real phone in airplane mode on the app’s own demo data, so nothing in it belongs to a real person.',
+          '51 pages: each screen, what it is for, and the engine and rule behind each figure. Captured on a physical phone in airplane mode on the app’s own demo data, so nothing in it belongs to anyone.',
         note: 'Taken by hand from a device, which is exactly why the picture book replaced it. Still the best document for understanding where a number came from.',
       },
     ],
@@ -225,7 +225,7 @@ export const docsMeta = {
   metaDescription: `How an offline money app actually works, explained in plain words with no jargon. Then the ${docTotals.documents} documents behind it, ${docTotals.pages} pages, free to download.`,
 
   h1: 'An offline money app, explained in plain words',
-  kicker: `Rekhon · a short read · ${docTotals.documents} documents to take away`,
+  kicker: `Rekhon: a short read, and ${docTotals.documents} documents to take away`,
 
   tagline:
     'What an offline money app does, and why it is built the way it is. Five minutes, no jargon, no prior knowledge assumed.',
@@ -241,6 +241,6 @@ export const docsMeta = {
     { label: 'What it is', hint: 'the document in one or two plain sentences' },
     { label: 'Why I wrote it', hint: 'the problem it solves, not the process that made it' },
     { label: 'Like this', hint: 'an everyday thing it resembles' },
-    { label: 'What’s inside', hint: 'the real counts, read off the document itself' },
+    { label: 'What’s inside', hint: 'the counts, read off the document itself' },
   ],
 }

@@ -100,7 +100,7 @@ export const journal = [
       {
         type: 'code',
         filename: 'what the detector does and does not flag',
-        language: 'kotlin',
+        language: 'Kotlin',
         code: `val amountMinor: Double     // ./gradlew lint FAILS  — monetary name, floating-point type
 val amountMinor: Long       // passes                — the representation the codebase wants
 val scrollFraction: Double  // passes                — floating point, but not money`,
@@ -148,7 +148,7 @@ val scrollFraction: Double  // passes                — floating point, but not
       },
       {
         type: 'p',
-        text: 'XIRR is normally stated as NPV(r) = Σ cf·(1+r)^(−d/365) = 0 and solved with Newton-Raphson from a guess. The fractional exponent has no exact decimal form, so an implementation reaches for Double and inherits its drift. And Newton’s answer depends on where it started, can diverge on a series with one large early outflow, and stops on a tolerance test. That is three separate places where an innocent refactor quietly changes what the app said last year about a holding nobody touched.',
+        text: 'XIRR is normally stated as NPV(r) = Σ cf·(1+r)^(−d/365) = 0 and solved with Newton-Raphson from a guess. The fractional exponent has no exact decimal form, so an implementation reaches for Double and inherits its drift. And Newton’s answer depends on where it started, can diverge on a series with one large early outflow, and stops on a tolerance test. That is three separate places where an innocent refactor changes what the app said last year about a holding nobody touched.',
       },
       { type: 'h2', text: 'A substitution, and then the slow method on purpose' },
       {
@@ -158,7 +158,7 @@ val scrollFraction: Double  // passes                — floating point, but not
       {
         type: 'code',
         filename: 'the shape the substitution leaves behind',
-        language: 'kotlin',
+        language: 'Kotlin',
         code: `// F(x) = Σ cf_i · x^(dMax − d_i)      — integer exponents only
 private fun bisect(signAtLow: Int, values: List<Long>, exponents: List<Int>): BigDecimal {
     var low = X_LOW
@@ -403,7 +403,7 @@ private fun bisect(signAtLow: Int, values: List<Long>, exponents: List<Int>): Bi
       href: `${REKHON_ADR}/main/docs/adr/0001-custom-lint-module-and-money-heuristic.md`,
     },
     body: [
-      { type: 'p', text: "0.1 + 0.2 does not equal 0.3 in binary floating point. That is a party trick until the number is a rupee balance, and then it is a bug that ships quietly. In Rekhon, money is a Long count of paise inside a Money value class. This entry is about the part that is easy to skip: deciding exactly what the build should refuse." },
+      { type: 'p', text: "0.1 + 0.2 does not equal 0.3 in binary floating point. That is a party trick until the number is a rupee balance, and then it is a bug that ships unnoticed. In Rekhon, money is a Long count of paise inside a Money value class. This entry is about the part that is easy to skip: deciding exactly what the build should refuse." },
       { type: 'h2', text: "A rule nobody enforced" },
       { type: 'p', text: "The ban on Double for money was already written in the project's CLAUDE.md, next to three others: no wall-clock reads in domain code, no GlobalScope, no hardcoded user-visible strings. A governance audit on 25 July 2026 found that none of them was enforced by anything. There was no lint.xml and no custom lint module, and lintDebug ran with the Android Gradle Plugin's defaults, which know nothing about this project." },
       { type: 'p', text: "The audit called that its systemic finding. A rule documented as a gate but implemented as nothing gives false confidence to human reviewers and to AI agents alike, because both treat CLAUDE.md as ground truth." },
@@ -427,7 +427,7 @@ private fun bisect(signAtLow: Int, values: List<Long>, exponents: List<Int>): Bi
       { type: 'h2', text: "Making sure it actually runs" },
       { type: 'p', text: "Two details decide whether the rule fires at all. Lint does not run on a pure-Kotlin module unless com.android.lint is applied to it, and :core:model, where Money itself lives, is one of those. Without that one line it would have been the only module the money rule never checked." },
       { type: 'p', text: "The other is version drift. lintVersion in the catalog has to move in lockstep with the Android Gradle Plugin, lint version being the AGP version plus 23, or the detectors compile against a different API from the one that runs them." },
-      { type: 'p', text: "The proof that it worked was never the detector file existing. Each rule was checked by seeding a real violation in a real module and watching ./gradlew lint go red." },
+      { type: 'p', text: "The proof that it worked was never the detector file existing. Each rule was checked by seeding a violation in a production module and watching ./gradlew lint go red." },
     ],
   },
   {
@@ -464,14 +464,14 @@ private fun bisect(signAtLow: Int, values: List<Long>, exponents: List<Int>): Bi
   {
     slug: 'a-real-llm-on-the-phone-with-no-numbers',
     project: 'rekhon',
-    title: 'I put a real LLM on the phone and gave it no numbers',
+    title: 'I put an LLM on the phone and gave it no numbers',
     date: '2026-11-17',
     status: 'planned',
     summary:
       'There is a language model inside the app, and it has never been given a figure to compute.',
     tags: ['On-device', 'AI'],
     scope:
-      'A real model running on the phone, handed figures already rendered and no arithmetic to do. The decision record publishes with the work.',
+      'A model running on the phone itself, handed figures already rendered and no arithmetic to do. The decision record publishes with the work.',
   },
   {
     slug: 'a-check-stricter-than-the-gate-it-guarded',

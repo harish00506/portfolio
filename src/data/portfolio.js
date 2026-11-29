@@ -128,7 +128,7 @@ export const projects = [
     metaDescription:
       'Android personal-finance app that shows its working: every figure cites the rule that produced it. Fully offline, encrypted on device, exact paise maths.',
     categories: ['Mobile', 'AI'],
-    note: 'Open source · dual-licensed',
+    note: 'Open source, dual-licensed',
     blurb:
       'Android personal-finance app that shows its working — every figure cites the rule and version that produced it. Fully offline and encrypted on the device, with no account and no server. Rupees are integer paise end to end, and a custom lint rule fails the build if a floating-point type ever holds an amount.',
     highlights: [
@@ -252,7 +252,7 @@ export const projects = [
               title: 'Account Aggregator integration',
               detail:
                 'The design landed and one reserved source value shipped with it, because the enum had to be right before data existed. The integration itself is not built.',
-              ref: 'ADR-0074 · v0.13.5',
+              ref: 'ADR-0074, v0.13.5',
               href: 'https://github.com/harish00506/Rekhon/blob/main/docs/adr/0074-aa-is-designed-and-the-reserved-source-value-had-to-ship-now.md',
             },
           ],
@@ -265,7 +265,7 @@ export const projects = [
               title: 'iOS through Kotlin Multiplatform',
               detail:
                 '“Android-free” turned out not to mean “KMP-portable”. Money is the blocker: the exact-paise type is the part that does not port, which makes this a rewrite of the one thing that must not change.',
-              ref: 'ADR-0075 · v0.13.6',
+              ref: 'ADR-0075, v0.13.6',
               href: 'https://github.com/harish00506/Rekhon/blob/main/docs/adr/0075-android-free-is-not-kmp-portable-and-money-is-the-blocker.md',
             },
           ],
@@ -297,7 +297,7 @@ export const projects = [
         samples: [
           {
             filename: 'domain/engines/investment/.../Xirr.kt',
-            language: 'kotlin',
+            language: 'Kotlin',
             code: `// XIRR is normally NPV(r) = Σ cf · (1+r)^(−d/365), solved by Newton-Raphson from a guess.
 // Both halves are hostile to exactness: the fractional exponent has no exact decimal form,
 // so an implementation reaches for Double; and Newton's answer depends on the starting guess.
@@ -330,7 +330,7 @@ private fun bisect(
       },
       result: {
         narrative:
-          'Fourteen epics are built and verified — foundation, onboarding and security, capture, categorisation and budgets, dashboard and export, wealth, goals, backup, the AI core engines, the advisor and chat, privacy hardening, release quality and expansion — at v0.13.9, with the most recent committed work dated 10 October 2026. Eleven account types roll up into a daily net-worth snapshot; credit cards carry their real billing cycle and utilisation; loans amortise to the rupee; holdings carry dated lots and a money-weighted return. The source is public on purpose — the central claim is that nothing about your money leaves your device, and that is not something a store listing can prove.',
+          'Fourteen epics are built and verified — foundation, onboarding and security, capture, categorisation and budgets, dashboard and export, wealth, goals, backup, the AI core engines, the advisor and chat, privacy hardening, release quality and expansion — at v0.13.9, with the most recent committed work dated 10 October 2026. Eleven account types roll up into a daily net-worth snapshot; credit cards carry their billing cycle and utilisation; loans amortise to the rupee; holdings carry dated lots and a money-weighted return. The source is public on purpose — the central claim is that nothing about your money leaves your device, and that is not something a store listing can prove.',
         metrics: [
           { value: '349', label: 'of 350 commits authored' },
           { value: '3,822', label: 'tests across 355 files' },
@@ -350,7 +350,7 @@ private fun bisect(
     blurb:
       'Production platform for building and running Gemini Live phone agents. It gives you a dashboard to configure them, Twilio and Plivo call handling, RAG document grounding, saved transcripts, and an external REST API so other products can drive calls.',
     highlights: [
-      'Gemini Live agents over real telephony (Twilio + Plivo) and a browser test channel',
+      'Gemini Live agents on phone lines (Twilio + Plivo) and a browser test channel',
       'Per-agent RAG document upload, search and prompt generation',
       'External REST API, so other products (CRMs, dialers) run calls through it',
     ],
@@ -398,11 +398,11 @@ private fun bisect(
         'Build one platform where an agent is configuration rather than code: created from a dashboard or an API, grounded in uploaded documents, reachable over more than one telephony provider, and drivable by external systems.',
       action: {
         narrative:
-          'I built a FastAPI + React platform where each agent is a JSON config plus a folder of RAG documents. A prompt generator turns that config into the full system prompt and the inbound/outbound greetings. Calls stream over a WebSocket to Gemini Live, with separate Twilio and Plivo handlers behind one interface and a browser channel for testing without burning call minutes; transcripts are written back into each agent’s conversation store. An external REST API exposes agent creation and call placement, so other products consume the platform instead of forking it. Most of the real work was production reliability: fixing outbound-call routing, adding reconnect handling for Gemini 1006 socket drops, tightening goodbye detection so calls end cleanly, and tracing a Docker TLS failure to NAT hairpinning on a self-hosted domain.',
+          'I built a FastAPI + React platform where each agent is a JSON config plus a folder of RAG documents. A prompt generator turns that config into the full system prompt and the inbound/outbound greetings. Calls stream over a WebSocket to Gemini Live, with separate Twilio and Plivo handlers behind one interface and a browser channel for testing without burning call minutes; transcripts are written back into each agent’s conversation store. An external REST API exposes agent creation and call placement, so other products consume the platform instead of forking it. Most of the work was production reliability: fixing outbound-call routing, adding reconnect handling for Gemini 1006 socket drops, tightening goodbye detection so calls end cleanly, and tracing a Docker TLS failure to NAT hairpinning on a self-hosted domain.',
         samples: [
           {
             filename: 'voice-agent-core-engine/backend/src/gemini_live/client.py',
-            language: 'python',
+            language: 'Python',
             code: `# One Gemini Live session per phone call: audio in, audio out, text alongside.
 while True:
     config = self._live_config(include_language_code=include_language_code)
@@ -545,7 +545,7 @@ while True:
         samples: [
           {
             filename: 'backend-python/app/services/language_registry_service.py',
-            language: 'python',
+            language: 'Python',
             code: `# JSON defaults + MongoDB admin overrides, merged into one alias index.
 # Adding a language is a config row, not a deploy.
 for raw in config.get("languages") or []:
@@ -681,7 +681,7 @@ for raw in config.get("languages") or []:
         samples: [
           {
             filename: 'backend/src/services/vector.service.js',
-            language: 'javascript',
+            language: 'JavaScript',
             code: `// Embed the question, find similar items in pgvector, then enrich each hit from Neo4j.
 async function semanticSearch(query, contentType = null, limit = 5) {
   const queryEmbedding = await generateEmbedding(query);
@@ -916,7 +916,7 @@ export const education = {
   degree: 'B.E. in Information Science & Engineering',
   school: 'Vivekananda Institute of Technology, Bangalore',
   achievements: [
-    'Built and deployed AI-powered and full-stack applications with real-user testing.',
+    'Built and deployed AI-powered and full-stack applications, tested with users.',
     'Strong experience in backend optimisation, debugging and scalable system design.',
     'Practise a disciplined delivery workflow: feature branches, conventional commits, and automated tests in CI as the merge gate.',
   ],

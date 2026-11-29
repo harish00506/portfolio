@@ -27,7 +27,7 @@ export default function ProjectDetails({ details = {}, stack = [] }) {
     label,
     value: details[key],
   }))
-  if (stack.length) rows.push({ label: 'Stack', value: stack.join(' · ') })
+  if (stack.length) rows.push({ label: 'Stack', value: stack.join(', ') })
   const responsibilities = details.responsibilities ?? []
 
   if (!rows.length && !responsibilities.length) return null

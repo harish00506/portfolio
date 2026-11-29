@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
-import { ArrowLeft, Github } from 'lucide-react'
+import { Github } from 'lucide-react'
 import DocCard from '../components/DocCard.jsx'
 import { Button } from '@/components/ui/button'
-import { Reveal, stagger } from '../components/Section.jsx'
 import { rekhon } from '../data/rekhon.js'
 import { designMeta, designDocs, designTotals } from '../data/rekhonDesign.js'
 
@@ -15,6 +14,7 @@ import { designMeta, designDocs, designTotals } from '../data/rekhonDesign.js'
  *         only about what shipped.
  * Changelog: 2026-10-24 - Created, splitting the proposals out of /rekhon/docs.
  *            2026-10-31 - Scroll motion: header rises in with CSS, the rest reveals as it scrolls in.
+ *            2026-11-29 - Scroll reveals removed, no arrow icon on the back button, commas in the totals heading.
  */
 export default function RekhonDesignPage() {
   return (
@@ -32,7 +32,6 @@ export default function RekhonDesignPage() {
           <div style={{ animationDelay: '0.18s' }} className="rise mt-8 flex flex-wrap items-center gap-3">
             <Button variant="outline" asChild>
               <Link to="/rekhon/docs">
-                <ArrowLeft />
                 The app as it is
               </Link>
             </Button>
@@ -47,40 +46,40 @@ export default function RekhonDesignPage() {
 
         <div className="mt-14 space-y-6">
           {designMeta.intro.map((p, i) => (
-            <Reveal as="p" key={p.slice(0, 40)} delay={stagger(i)} className="max-w-[68ch] text-lg leading-relaxed text-foreground">
+            <p key={p.slice(0, 40)} className="max-w-[68ch] text-lg leading-relaxed text-foreground">
               {p}
-            </Reveal>
+            </p>
           ))}
         </div>
 
         <section aria-labelledby="proposals-title" className="mt-16">
-          <Reveal as="h2" id="proposals-title" className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
-            {designTotals.documents} documents · {designTotals.pages} pages
-          </Reveal>
+          <h2 id="proposals-title" className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
+            {designTotals.documents} documents, {designTotals.pages} pages
+          </h2>
           <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            {designDocs.map((doc, i) => (
-              <Reveal key={doc.slug} delay={stagger(i)} className="h-full">
+            {designDocs.map((doc) => (
+              <div key={doc.slug} className="h-full">
                 <DocCard doc={doc} form={designMeta.form} />
-              </Reveal>
+              </div>
             ))}
           </div>
         </section>
 
         <section aria-labelledby="whats-next-title" className="mt-20">
-          <Reveal as="h2"
+          <h2
             id="whats-next-title"
             className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl"
           >
             What would have to happen to adopt one
-          </Reveal>
-          <Reveal as="p" delay={stagger(1)} className="mt-4 max-w-[68ch] text-lg leading-relaxed text-foreground">
+          </h2>
+          <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-foreground">
             More than redrawing. Every screen in the app is checked against a committed picture on
             each build, so changing the navigation means a written decision recording why, and
             every one of those pictures re-recorded in light, dark and at double-size text. That
             cost is the reason three proposals exist and none has been adopted: it is cheaper to
             argue on paper than to find out afterwards.
-          </Reveal>
-          <Reveal delay={stagger(2)} className="mt-8 flex flex-wrap gap-6">
+          </p>
+          <div className="mt-8 flex flex-wrap gap-6">
             <Link
               to="/rekhon/docs"
               className="inline-flex items-center gap-2 rounded-sm text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -99,7 +98,7 @@ export default function RekhonDesignPage() {
             >
               How it was built
             </Link>
-          </Reveal>
+          </div>
         </section>
       </div>
     </article>

@@ -77,9 +77,9 @@ export const articleSections = [
     id: 'robot-cannot-count',
     heading: 'The robot is not allowed to do sums',
     body: [
-      'There is an assistant you can ask questions. It is the same kind of thing that drafts your emails: good with words, and quietly, confidently terrible at arithmetic.',
+      'There is an assistant you can ask questions. It is the same kind of thing that drafts your emails: good with words, and confidently terrible at arithmetic.',
       'So it is banned from doing any. The app works every figure out first; the assistant only wraps figures it was handed in a sentence. Then another piece of code reads every digit in that sentence and checks it against what was actually worked out. A number the assistant made up never reaches you. Neither does a rounded one, because ₹34,600 softened into "about ₹35,000" is a different claim about your money.',
-      'Ask it something it cannot back up and it says so. One real answer from the app reads: I do not have enough recorded yet to answer that honestly. It would rather say nothing than say something it cannot stand behind.',
+      'Ask it something it cannot back up and it says so. One answer from the app, word for word: I do not have enough recorded yet to answer that honestly. It would rather say nothing than say something it cannot stand behind.',
     ],
     flow: {
       steps: [
@@ -125,7 +125,7 @@ export const articleSections = [
     heading: 'Every place you can go, on one page',
     body: [
       'There are 25 screens. The dashboard is the middle of everything — twelve of the other twenty-four hang straight off it, and nothing at all is more than three taps from where the app opens.',
-      'Nobody drew this map. Every box and arrow is read out of the app’s own navigation code, so it cannot quietly stop matching the app. Add a screen nobody can reach, or describe one the code never opens, and the document refuses to build.',
+      'Nobody drew this map. Every box and arrow is read out of the app’s own navigation code, so it cannot drift from the app. Add a screen nobody can reach, or describe one the code never opens, and the document refuses to build.',
     ],
     figure: {
       src: '/docs/img/map.svg',
