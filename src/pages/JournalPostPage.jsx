@@ -17,6 +17,7 @@ import { getProjectBySlug } from '../data/portfolio.js'
  *            reveals block by block (a heading leads its paragraphs), then the source and the
  *            neighbours. Restyle: sentence-case h1, full-ink summary, a real h2 for the source.
  *            2026-11-29 - Scroll reveals removed, and no arrows on the back and earlier/later links.
+ *            2026-11-29 - The "Build journal" back link is a 44 px tall tap target.
  */
 
 /** Renders an ISO day as e.g. "25 July 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
@@ -57,7 +58,7 @@ export default function JournalPostPage() {
       <div className="container-x">
         <Link
           to="/journal"
-          className="group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           Build journal
         </Link>

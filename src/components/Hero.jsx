@@ -8,6 +8,8 @@
  *            eyebrow, the corner ticks and the frosted caption; the photo is larger, square-cornered
  *            and captioned in plain text; availability moved into the contact row.
  *            2026-11-29 - No arrow icon on the primary button.
+ *            2026-11-29 - Contact icons give a 44 px hit area (was 36) and sit 24 px apart, so the
+ *            larger areas do not overlap.
  */
 import { FileText, Github, Linkedin, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -66,7 +68,7 @@ export default function Hero() {
               </Button>
             </div>
 
-            <div {...riseDelay(0.32)} className="rise mt-9 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <div {...riseDelay(0.32)} className="rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
               <p className="mr-2 basis-full text-base text-muted-foreground sm:basis-auto">{profile.availability}</p>
               {contactLinks.map(({ href, icon: Icon, label }) => (
                 <a
@@ -75,7 +77,7 @@ export default function Hero() {
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel={href.startsWith('http') ? 'noreferrer' : undefined}
                   aria-label={label}
-                  className="-m-2 rounded-sm p-2 text-foreground transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="-m-3 rounded-sm p-3 text-foreground transition-[color,transform] duration-200 hover:-translate-y-0.5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Icon size={20} />
                 </a>

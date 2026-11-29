@@ -5,6 +5,7 @@
  * Result: A navbar that turns solid once the page scrolls, highlights the current page after hydration,
  *         and puts the theme toggle beside the menu button on small screens.
  * Changelog: 2026-09-12 - Added ThemeToggle on desktop and mobile for the Switchboard dark mode.
+ *            2026-11-29 - The logo link gives a 44 px hit area (the HG mark alone was 32 px).
  */
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -66,7 +67,7 @@ export default function Navbar() {
         {/* No aria-label here: one that did not repeat the visible "HG" / "harish.g" made the
             accessible name disagree with the label a speech-input user would say (WCAG 2.5.3).
             The mark names the link; the hidden word supplies the destination. */}
-        <Link to="/" className="group flex items-center gap-2.5">
+        <Link to="/" className="group -m-1.5 flex items-center gap-2.5 rounded-md p-1.5">
           <span className="grid h-8 w-8 place-items-center rounded-md bg-foreground font-display text-sm font-bold text-background transition-colors group-hover:bg-primary">
             HG
           </span>

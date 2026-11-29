@@ -8,6 +8,7 @@
  *            reflection and previous/next links. The body no longer waits on an animation to be visible,
  *            so the prerendered HTML reads correctly before (and without) JavaScript.
  *            2026-11-29 - No arrow on the back link, commas for the category line, and no eyebrow over the chapter or journal headings.
+ *            2026-11-29 - "All work" and "All entries" are 44 px tall tap targets.
  */
 import { Link, useParams } from 'react-router-dom'
 import { ExternalLink, Github } from 'lucide-react'
@@ -123,7 +124,7 @@ export default function ProjectDetailPage() {
       <div className="container-x">
         <Link
           to="/works"
-          className="group inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           All work
         </Link>
@@ -242,7 +243,7 @@ export default function ProjectDetailPage() {
             </ul>
             <Link
               to="/journal"
-              className="mt-7 inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               All entries
             </Link>
