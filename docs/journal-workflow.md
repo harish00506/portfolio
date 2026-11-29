@@ -6,6 +6,7 @@
   Result: A reader of this file can publish the next entry without rereading the components.
   Changelog:
     2026-10-11 — Created alongside src/data/journal.js.
+    2026-11-29 — Records only on `dev` are cited by pinned commit; cadence corrected to weekly.
 -->
 
 # Publishing a journal entry
@@ -28,6 +29,12 @@ As of 11 Oct 2026, `main` and `dev` are level at **v0.13.9** (ADRs up to 0078), 
 at `main` — the stable branch, which will not move under a link the way `dev` does. Anything newer
 than the ceiling, including uncommitted work in the tree, belongs in a `planned` entry until it is
 pushed.
+
+When `main` and `dev` are not level, a record that is only on `dev` is still a pushed public commit.
+Cite it by **commit, not branch** (`REKHON_DEV_PIN` in `journal.js`), so the link cannot move under the
+reader. As of 29 Nov 2026 `main` is at v0.13.9 (ADRs to 0078) and `dev` at v0.13.10 (ADRs to 0081);
+ADR-0079 and ADR-0080 are cited at commit `9c815e6`. Records that exist only in a local working tree
+are not public and cannot be cited at all.
 
 ---
 
@@ -78,15 +85,15 @@ pushed.
    The new route appears in the prerender list and in `dist/sitemap.xml`. There is no test suite in
    this repo; the build *is* the gate, and it enforces the SEO limits above.
 
-8. **Queue the next one.** Add a fresh `planned` entry two weeks after the last planned date, so
+8. **Queue the next one.** Add a fresh `planned` entry a week after the last planned date, so
    the schedule never runs dry.
 
 ---
 
 ## The cadence
 
-`journalMeta.cadence` is `biweekly`, and `journalMeta.cadenceLabel` is the sentence the index
-prints. Planned entries are spaced 14 days apart by hand — nothing publishes on a timer, and
+`journalMeta.cadence` is `weekly`, and `journalMeta.cadenceLabel` is the sentence the index
+prints. Planned entries are spaced 7 days apart by hand — nothing publishes on a timer, and
 nothing is generated.
 
 That is deliberate. A scheduler would eventually publish an empty or half-true entry on a day when
