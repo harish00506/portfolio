@@ -10,6 +10,7 @@
  *            2026-11-29 - No arrow on the back link, commas for the category line, and no eyebrow over the chapter or journal headings.
  *            2026-11-29 - "All work" and "All entries" are 44 px tall tap targets.
  *            2026-11-29 - A project spanning several pages shows ProjectSubNav under "All work"; its app, documents and design buttons left the header.
+ *            2026-11-29 - The result figures moved from the Result chapter to just under the header.
  */
 import { Link, useParams } from 'react-router-dom'
 import { ExternalLink, Github } from 'lucide-react'
@@ -111,12 +112,14 @@ export default function ProjectDetailPage() {
       </div>
     ) : null
 
-  const resultMedia = metrics.length ? (
-    <div className="grid gap-2 sm:grid-cols-3">
+  // The result figures lead the page, under the header: the Laws of UX audit (Serial Position
+  // Effect) found the outcome sat 6.5 screens into a 13-screen case study on a phone.
+  const resultFigures = metrics.length ? (
+    <section aria-label="Results" className="mt-12 grid gap-2 sm:grid-cols-3">
       {metrics.map((m) => (
         <MetricStat key={m.label} metric={m} />
       ))}
-    </div>
+    </section>
   ) : null
 
   return (
@@ -163,6 +166,8 @@ export default function ProjectDetailPage() {
           )}
         </header>
 
+        {resultFigures}
+
         <div className="mt-14">
           <ProjectDetails details={details} stack={tags} />
         </div>
@@ -177,12 +182,7 @@ export default function ProjectDetailPage() {
           <Chapter label="Situation" heading={headings.situation} text={star.situation} />
           <Chapter label="Task" heading={headings.task} text={star.task} />
           <Chapter label="Action" heading={headings.action} text={action.narrative} media={actionMedia} />
-          <Chapter
-            label="Result"
-            heading={headings.result}
-            text={star.result?.narrative}
-            media={resultMedia}
-          />
+          <Chapter label="Result" heading={headings.result} text={star.result?.narrative} />
         </div>
 
         {roadmap && (
