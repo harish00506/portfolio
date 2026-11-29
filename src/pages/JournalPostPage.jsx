@@ -1,8 +1,11 @@
 import { Link, useParams } from 'react-router-dom'
 import { ExternalLink } from 'lucide-react'
 import ProseBlock from '../components/ProseBlock.jsx'
+import OnThisPage from '../components/OnThisPage.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
 import { Badge } from '@/components/ui/badge'
+import { countWords, readingMinutes, contentsWorthShowing } from '@/lib/readingTime'
+import { uniqueHeadingId } from '@/lib/headingId'
 import { getEntryBySlug, publishedEntries } from '../data/journal.js'
 import { getProjectBySlug } from '../data/portfolio.js'
 
@@ -18,6 +21,7 @@ import { getProjectBySlug } from '../data/portfolio.js'
  *            neighbours. Restyle: sentence-case h1, full-ink summary, a real h2 for the source.
  *            2026-11-29 - Scroll reveals removed, and no arrows on the back and earlier/later links.
  *            2026-11-29 - The "Build journal" back link is a 44 px tall tap target.
+ *            2026-11-29 - Reading time in the date line, and an "On this page" list for posts long enough to need one.
  */
 
 /** Renders an ISO day as e.g. "25 July 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
@@ -53,6 +57,12 @@ export default function JournalPostPage() {
   const { prev, next } = neighbours(slug)
   const parent = project ? getProjectBySlug(project) : undefined
 
+  // Journal h2 blocks carry no id in the data, so each gets one from its text for the contents list.
+  const usedIds = new Set()
+  const blocks = body.map((b) => (b.type === 'h2' && !b.id ? { ...b, id: uniqueHeadingId(b.text, usedIds) } : b))
+  const contents = blocks.filter((b) => b.type === 'h2').map((b) => ({ id: b.id, label: b.text }))
+  const minutes = readingMinutes(countWords([summary, body]))
+
   return (
     <article className="pb-24 pt-28 sm:pt-32">
       <div className="container-x">
@@ -82,6 +92,10 @@ export default function JournalPostPage() {
                 </Link>
               </>
             )}
+            <span aria-hidden className="text-muted-foreground">
+              /
+            </span>
+            <span>{minutes} min read</span>
           </p>
           <p style={{ animationDelay: '0.12s' }} className="rise mt-6 max-w-3xl text-xl leading-relaxed text-foreground">{summary}</p>
 
@@ -104,9 +118,10 @@ export default function JournalPostPage() {
           )}
         </header>
 
+        {contentsWorthShowing(contents.length, minutes) && <OnThisPage items={contents} className="mt-12" />}
 
         <div className="mt-2">
-          {body.map((block, i) => (
+          {blocks.map((block, i) => (
             <div key={i}>
               <ProseBlock block={block} />
             </div>

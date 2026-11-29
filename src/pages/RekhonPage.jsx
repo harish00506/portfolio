@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { FileText, Github } from 'lucide-react'
 import ProseBlock from '../components/ProseBlock.jsx'
 import ProjectSubNav from '../components/ProjectSubNav.jsx'
+import OnThisPage from '../components/OnThisPage.jsx'
 import { Button } from '@/components/ui/button'
 import { rekhon, rekhonBlocks, rekhonContents } from '../data/rekhon.js'
 import { publishedEntriesForProject } from '../data/journal.js'
@@ -20,6 +21,7 @@ import { getProjectBySlug, projectPages } from '../data/portfolio.js'
  *            every block below reveals as it scrolls in, staggered within its group.
  *            2026-11-29 - Scroll reveals removed; every block renders in place.
  *            2026-11-29 - ProjectSubNav at the top replaces the "How it was built" and "The documents" buttons.
+ *            2026-11-29 - The contents box is the shared OnThisPage component.
  */
 export default function RekhonPage() {
   const entries = publishedEntriesForProject('rekhon')
@@ -77,23 +79,7 @@ export default function RekhonPage() {
         </div>
 
         {/* On-page contents. A long page needs jump links, and they sometimes surface as sitelinks. */}
-        {rekhonContents.length > 0 && (
-          <nav aria-label="On this page" className="mt-14 bg-secondary p-6">
-            <h2 className="display text-xl font-bold text-foreground">On this page</h2>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-              {rekhonContents.map((c) => (
-                <li key={c.id}>
-                  <a
-                    href={`#${c.id}`}
-                    className="rounded-sm leading-relaxed text-foreground underline decoration-primary/60 underline-offset-[4px] transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {c.text}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        )}
+        <OnThisPage items={rekhonContents.map((c) => ({ id: c.id, label: c.text }))} />
 
         <div>
           {rekhonBlocks.map((block, i) => (
