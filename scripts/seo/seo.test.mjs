@@ -1,13 +1,20 @@
 // Why:    The SEO modules write files no one reads by eye (feed.xml, JSON-LD); a wrong date or an
 //         unescaped ampersand would ship silently. These pin their behaviour.
-// What:   node:test suite for scripts/seo/feed.mjs and scripts/seo/structuredData.mjs.
+// What:   node:test suite for the scripts/seo modules and make-share-cards.mjs.
 // Result: `npm test` passes.
 // Changelog:
 //   2026-11-29 - Created.
+//   2026-11-29 - Share cards, sitemap and card renderer covered.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { JournalFeed, escapeXml, rfc822 } from './feed.mjs'
 import { StructuredData } from './structuredData.mjs'
+import { ShareCards, ShareCardLinker, CARD_DESIGN_VERSION } from './shareCards.mjs'
+import { Sitemap } from './sitemap.mjs'
+import { titleSize, escapeHtml } from '../make-share-cards.mjs'
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
 
 const site = { url: 'https://example.com', ogImage: '/og.png' }
 const profile = {
@@ -95,4 +102,51 @@ test('project carries codeRepository only when it has one', () => {
 test('abs builds URLs without a trailing slash except the root', () => {
   assert.equal(sd.abs('/'), 'https://example.com/')
   assert.equal(sd.abs('/works'), 'https://example.com/works')
+})
+
+// --- share cards, sitemap, card renderer -------------------------------------------------------
+
+test('card key flattens the route, hash is stable and follows the text', () => {
+  assert.equal(ShareCards.keyFor('/works/rekhon'), 'works-rekhon')
+  assert.equal(ShareCards.keyFor('/journal'), 'journal')
+  const h = ShareCards.hashFor('T', 'L')
+  assert.match(h, /^[0-9a-f]{8}$/)
+  assert.equal(ShareCards.hashFor('T', 'L'), h)
+  assert.notEqual(ShareCards.hashFor('T2', 'L'), h)
+  assert.notEqual(ShareCards.hashFor('T', 'L2'), h)
+  assert.equal(typeof CARD_DESIGN_VERSION, 'number')
+  assert.equal(ShareCards.cardFor('/works/p', { title: 'T', label: 'L' }).file, `/og/works-p-${h}.png`)
+})
+
+test('linker falls back to the site card until the file exists, and records both cases', () => {
+  const dist = mkdtempSync(path.join(os.tmpdir(), 'cards-'))
+  const linker = new ShareCardLinker({ distDir: dist, site, profile })
+  assert.deepEqual(linker.image('/', undefined), linker.defaultImage)
+  const card = { title: 'Post', label: 'Journal' }
+  assert.equal(linker.image('/journal/a', card).url, 'https://example.com/og.png')
+  assert.deepEqual(linker.missing, ['/journal/a'])
+  const { file } = ShareCards.cardFor('/journal/a', card)
+  mkdirSync(path.join(dist, 'og'), { recursive: true })
+  writeFileSync(path.join(dist, file), '')
+  assert.deepEqual(linker.image('/journal/a', card), { url: `https://example.com${file}`, alt: 'Post' })
+  assert.equal(linker.cards.length, 2)
+})
+
+test('sitemap dates a journal post by its own date and lists every route once', () => {
+  const sm = new Sitemap({ root: '/nonexistent', abs: (r) => `https://example.com${r === '/' ? '/' : r}`, publishedEntries: entries })
+  assert.equal(sm.lastmodFor('/journal/older'), '2026-07-17')
+  assert.match(sm.lastCommitDate(['x']), /^\d{4}-\d{2}-\d{2}$/)
+  const xml = sm.render(['/', '/journal/newer'])
+  assert.equal((xml.match(/<url>/g) ?? []).length, 2)
+  assert.match(xml, /<loc>https:\/\/example.com\/<\/loc>[\s\S]*?<priority>1.0<\/priority>/)
+  assert.match(xml, /<loc>https:\/\/example.com\/journal\/newer<\/loc>\n    <lastmod>2026-08-24<\/lastmod>/)
+})
+
+test('card title size steps down with length; HTML is escaped', () => {
+  assert.equal(titleSize('Short'), 76)
+  assert.equal(titleSize('x'.repeat(32)), 76)
+  assert.equal(titleSize('x'.repeat(33)), 66)
+  assert.equal(titleSize('x'.repeat(60)), 58)
+  assert.equal(titleSize('x'.repeat(90)), 52)
+  assert.equal(escapeHtml('<a href="x">&</a>'), '&lt;a href=&quot;x&quot;&gt;&amp;&lt;/a&gt;')
 })
