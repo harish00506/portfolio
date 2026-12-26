@@ -17,6 +17,7 @@ import { designMeta, designDocs, designTotals } from '../data/rekhonDesign.js'
  * Changelog: 2026-10-24 - Created, splitting the proposals out of /rekhon/docs.
  *            2026-10-31 - Scroll motion: header rises in with CSS, the rest reveals as it scrolls in.
  *            2026-11-29 - Scroll reveals removed, no arrow icon on the back button, commas in the totals heading.
+ *            2026-12-26 - The closing section says what was adopted, read from the data file.
  *            2026-11-29 - ProjectSubNav at the top replaces the "The app as it is" button.
  */
 export default function RekhonDesignPage() {
@@ -66,20 +67,18 @@ export default function RekhonDesignPage() {
           </div>
         </section>
 
-        <section aria-labelledby="whats-next-title" className="mt-20">
+        <section aria-labelledby="adopted-title" className="mt-20">
           <h2
-            id="whats-next-title"
+            id="adopted-title"
             className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl"
           >
-            What would have to happen to adopt one
+            {designMeta.adopted.title}
           </h2>
-          <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-foreground">
-            More than redrawing. Every screen in the app is checked against a committed picture on
-            each build, so changing the navigation means a written decision recording why, and
-            every one of those pictures re-recorded in light, dark and at double-size text. That
-            cost is the reason three proposals exist and none has been adopted: it is cheaper to
-            argue on paper than to find out afterwards.
-          </p>
+          {designMeta.adopted.paragraphs.map((p) => (
+            <p key={p.slice(0, 40)} className="mt-4 max-w-[68ch] text-lg leading-relaxed text-foreground">
+              {p}
+            </p>
+          ))}
           <div className="mt-8 flex flex-wrap gap-6">
             <Link
               to="/rekhon/docs"

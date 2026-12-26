@@ -22,6 +22,8 @@
 //   design v2/v3/v4      docs/design/README.md, and each PDF's own first page
 //
 // Changelog:
+//   2026-12-26 — Screens book rebuilt from the app as redesigned (29 screens, 180 pictures). The map and
+//                the guided walk are labelled as older than the redesign.
 //   2026-10-24 — Created. Documents copied at AI_personal_cfo v0.13.10 (2026-10-23).
 
 /**
@@ -108,20 +110,20 @@ export const docGroups = [
     id: 'the-app-as-it-is',
     title: 'The app as it actually is',
     blurb:
-      'What the thing looks like and how you move around it. The first two cannot go out of date, which is most of their point.',
+      'What the thing looks like and how you move around it. The picture book shows it today, after the November redesign. The map and the walk are older, and each says so.',
     docs: [
       {
         slug: 'screens',
         title: 'The picture book',
         href: '/docs/rekhon-screens.pdf',
-        pages: 31,
-        size: '8.2 MB',
+        pages: 35,
+        size: '10.3 MB',
         source: 'docs/screens/SCREENS.pdf',
         what: 'A picture of every single screen in the app, with what each screen is for underneath it.',
         why: 'Until this, the only way to see the app was to build it. These pictures cannot go stale either: the pictures are the test suite’s own output, so if a screen changes and its picture does not, the build goes red.',
         like: 'A photo album that refuses to keep an old photo. Change your hair and it makes you take a new one.',
         inside:
-          '25 screens and the component gallery, 115 pictures in all. Every screen in light, in dark, and at double-size text, with the dashboard also in Hindi, Kannada and Tamil. Every figure in every picture was computed by the app’s own engine, not typed in to look plausible.',
+          '29 screens and the component gallery, 180 pictures in all. Every screen in light, in dark, and at double-size text, with the dashboard also in Hindi, Kannada and Tamil. Every figure in every picture was computed by the app’s own engine, not typed in to look plausible.',
       },
       {
         slug: 'user-flow',
@@ -135,7 +137,7 @@ export const docGroups = [
         like: 'The map at the zoo. You are here, the lions are that way, two turns and you are back at the gate.',
         inside:
           '25 screens and twelve journeys followed end to end. The dashboard is the middle of everything: twelve of the other twenty-four hang straight off it, and nothing is more than three taps from where the app opens.',
-        note: 'Every arrow is read off the app’s own navigation code and every tap label is quoted from the text the user sees, so the map cannot drift from the app. It also lists the six things that reading the whole graph turned up — including that tapping a notification opens the app rather than the screen it was about.',
+        note: 'Every arrow is read off the app’s own navigation code and every tap label is quoted from the text the user sees, so it was exact on the day it was drawn. That was October, before the redesign gave the app a bottom bar and four more screens, so read it as the app’s earlier shape. It also lists the six things that reading the whole graph turned up — including that tapping a notification opens the app rather than the screen it was about.',
       },
       {
         slug: 'screen-guide',
@@ -149,7 +151,7 @@ export const docGroups = [
         like: 'A museum guide who stops at every painting and tells you who painted it.',
         inside:
           '51 pages: each screen, what it is for, and the engine and rule behind each figure. Captured on a physical phone in airplane mode on the app’s own demo data, so nothing in it belongs to anyone.',
-        note: 'Taken by hand from a device, which is exactly why the picture book replaced it. Still the best document for understanding where a number came from.',
+        note: 'Taken by hand from a device in September, before the redesign, so the screens no longer look like this. That is exactly why the picture book replaced it. Still the best document for understanding where a number came from.',
       },
     ],
   },
@@ -197,15 +199,18 @@ export const docTotals = {
  *       moved — both read off `docs/blueprint-summary.md` §6 "By the numbers" in that version.
  * Result: one place to edit when the documents are refreshed.
  * Changelog: 2026-10-24 — Created, from the figures that were prose in RekhonDocsPage.jsx.
+ *            2026-12-26 — `screensAsOf` added: the screens book is newer than the rest of the set.
  *
  * Input:  none - this is data.
- * Output: { repo, version, copiedOn, tests, adrs }. `tests` is formatted for printing; `adrs` is a
+ * Output: { repo, version, copiedOn, screensAsOf, tests, adrs }. `screensAsOf` is the commit date of the
+ *         app the screens book was rebuilt from. `tests` is formatted for printing; `adrs` is a
  *         count. Compare with `rekhonCounted` in rekhon.js, which holds the public branch's.
  */
 export const docsSource = {
   repo: 'AI_personal_cfo',
   version: '0.13.10',
   copiedOn: '2026-10-23',
+  screensAsOf: '2026-12-25',
   tests: '3,986',
   adrs: 82,
 }
@@ -232,7 +237,7 @@ export const docsMeta = {
 
   intro: [
     'Below are six short pieces about an Android money app called Rekhon, written for somebody who has never written a line of code. No screenshots: the app is dense and small pictures of it explain nothing. Where a picture genuinely helps, there is one.',
-    'The documents come after. You will not need them to follow any of this, which is rather the point. Three proposals for redesigning the app used to sit down there too; they are their own thing and now have their own page.',
+    'The documents come after. You will not need them to follow any of this, which is rather the point. Three proposals for redesigning the app have their own page, along with the redesign that was adopted.',
   ],
 
   // The four labels every entry repeats, explained once at the top so the shape of a card is

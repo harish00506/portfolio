@@ -7,12 +7,14 @@
 // What: the three design proposals, the map of the third, and the framing they need.
 // Result: one page that is clearly about ideas rather than record.
 //
-// NONE OF THESE HAS CHANGED A LINE OF APPLICATION CODE, and the page says so more than once,
-// because a reader who mistakes a proposal for the shipped app has been misled by the layout.
+// NONE OF THESE THREE IS THE SHIPPED DESIGN, and the page says so, because a reader who mistakes a
+// proposal for the app has been misled. What shipped is the "Rekhon" design: `designMeta.adopted`, from
+// docs/adr/0083 and docs/design/uxpilot-rekhon/README.md in the AI_personal_cfo repository.
 // Page counts came from `pdfinfo`; the premises and screen counts are each PDF's own first page
 // and docs/design/README.md in the AI_personal_cfo repository.
 //
 // Changelog:
+//   2026-12-26 — Says which design was adopted (ADR-0083). The v4 map refreshed: 66 arrows, not 54.
 //   2026-10-24 — Split out of rekhonDocs.js, unchanged except for this framing.
 
 /** Page copy and search metadata. */
@@ -24,16 +26,27 @@ export const designMeta = {
     'Three ways to redraw the same Android money app: one answer per screen, a queue of decisions, or an instrument panel. All 25 screens, argued and drawn.',
 
   h1: 'Three ways to redraw the same app',
-  kicker: 'Rekhon design proposals, none adopted',
+  kicker: 'Rekhon design proposals, and the design adopted instead',
 
   tagline:
-    'The same 25 screens, drawn three times, each version arguing with the ones before it. No application code was changed to make any of them.',
+    'The same 25 screens, drawn three times, each version arguing with the ones before it. The app then shipped a fourth design, and this page says what it took.',
 
   intro: [
-    'Everything on the documents page describes the app as it is. These do the opposite. They are three answers to one question — what should this app feel like to use? — and each is drawn against the ones before it, screen by screen, so the comparison is about shape rather than taste.',
+    'These are not pictures of the app. They are three answers from October to one question — what should this app feel like to use? — and each is drawn against the ones before it, screen by screen, so the comparison is about shape rather than taste.',
     'They use the same colours, down to the hex, on purpose. If two versions look different it is because they ask something different of you, not because one got a nicer palette.',
-    'None of them has been adopted, and none has changed a line of application code. Adopting any would need a written decision about the navigation and a re-recording of every screenshot the build checks. They exist to be argued with.',
+    'None of the three was adopted, and none changed a line of application code. They were made to be argued with, and the argument ended somewhere else.',
   ],
+
+  // What shipped instead. Source: ADR-0083 (accepted 2026-11-25), and SCREENS.md for today's count.
+  adopted: {
+    title: 'What was adopted instead',
+    paragraphs: [
+      'In November the app took a fourth design, called Rekhon like the app: 40 screens I made in UXPilot, in mint and slate with rounded cards and a bottom bar. The written decision is dated 25 November 2026.',
+      'Only part of it was built. 25 of the 40 screens matched a screen the app already had, and those were restyled. The other 15 had no calculation behind them, and several showed made-up figures. The app may not show a number that no calculation produced, so those were left out.',
+      'The design’s own mint was too pale to read as text on white. So the app works out a darker, readable version of whatever accent colour is chosen, and anyone can type their own colour code in settings.',
+      'Adopting it meant recording 116 of the build’s check pictures again. The app has 29 screens today, and the gallery on the home page shows eight of them.',
+    ],
+  },
 
   // Repeated from the documents page so a card has the same shape wherever a reader meets it.
   form: [
@@ -98,11 +111,11 @@ export const designDocs = [
       pages: 23,
       size: '3.3 MB',
       source: 'docs/design/AI_Personal_CFO_v4_flow.pdf',
-      what: 'The zoo map again, drawn for the third idea — a version of the app that does not exist yet.',
+      what: 'The zoo map again, drawn for the third idea — a version of the app that was never built.',
       why: 'A pile of mockups can look finished and still not join up anywhere. Asking the proposal the same question I had asked the shipped app was the cheapest way to find the holes.',
       like: 'Checking a new bus timetable actually gets you home before you buy the ticket.',
       inside:
-        'Five tabs, 54 arrows and ten journeys — and which of those arrows a mockup actually draws, as opposed to which are still only lines on a diagram.',
+        'Five tabs, 66 arrows and ten journeys — and which of those arrows a mockup actually draws, as opposed to which are still only lines on a diagram.',
     },
 ]
 
