@@ -1,7 +1,7 @@
 /*
  * Why: Every colour, radius and type style on the site has to come from one place (CLAUDE.md §4), and
  *      both themes have to be designed rather than inverted.
- * What: Global stylesheet: the Switchboard design tokens for light and dark, base element styles, and
+ * What: Global stylesheet: the Pine Switchroom design tokens for light and dark, base element styles, and
  *       the few shared component classes (container, section rhythm, display type, kicker, link underline).
  * Result: Components style themselves with semantic Tailwind utilities that resolve to these tokens. The
  *         `dark` class on <html> (set before paint by index.html, then by ThemeToggle) swaps the palette.
@@ -11,6 +11,8 @@
  *            underline is a real text-decoration instead of a background gradient, and Martian Mono
  *            is kept for code only.
  *            2026-11-29 - Removed the scroll-reveal fallback rules: there are no scroll reveals left.
+ *            2026-12-26 - Pine Switchroom (docs/DESIGN.md): pine accent on green-tempered neutrals, the
+ *            `.band` block, Bricolage Grotesque for display, larger headings, 12 px radius.
  */
 /* ---- Self-hosted type ------------------------------------------------------
  * The three families used to come from fonts.googleapis.com, which cost a
@@ -19,7 +21,7 @@
  * The woff2 files in public/fonts are the same faces, served same-origin.
  * Regenerate by re-fetching this URL with a modern browser User-Agent and
  * downloading the latin and latin-ext woff2 it names:
- *   https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400&family=Martian+Mono:wght@400..500&family=Schibsted+Grotesk:wght@500..800&display=swap
+ *   https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400..700;1,400&family=Martian+Mono:wght@400..500&family=Bricolage+Grotesque:opsz,wght@96,500..800&display=swap
  * font-display: swap keeps text visible while a face loads; unicode-range means
  * latin-ext is only fetched when a page actually uses those characters.
  * ------------------------------------------------------------------------- */
@@ -72,19 +74,19 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Schibsted Grotesk';
+  font-family: 'Bricolage Grotesque';
   font-style: normal;
   font-weight: 500 800;
   font-display: swap;
-  src: url('/fonts/schibsted-grotesk-normal-latin-ext.woff2') format('woff2');
+  src: url('/fonts/bricolage-grotesque-normal-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: 'Schibsted Grotesk';
+  font-family: 'Bricolage Grotesque';
   font-style: normal;
   font-weight: 500 800;
   font-display: swap;
-  src: url('/fonts/schibsted-grotesk-normal-latin.woff2') format('woff2');
+  src: url('/fonts/bricolage-grotesque-normal-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
@@ -138,68 +140,88 @@
 }
 
 @layer base {
-  /* ---- Switchboard tokens (shadcn/ui convention: HSL channels, so Tailwind can apply opacity) ---- */
+  /* ---- Pine Switchroom tokens (docs/DESIGN.md). HSL channels, so Tailwind can apply opacity. ---- */
   :root {
-    --background: 240 20% 99%; /* #fcfcfd near-white */
-    --foreground: 216 12% 8%; /* #121417 ink */
-
-    --card: 0 0% 100%; /* #ffffff */
-    --card-foreground: 216 12% 8%;
+    --background: 150 20% 98%;
+    --foreground: 162 24% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 162 24% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 216 12% 8%;
-
-    --primary: 350 68% 42%; /* #b3223a carmine */
+    --popover-foreground: 162 24% 8%;
+    --primary: 163 75% 21%;
     --primary-foreground: 0 0% 100%;
-
-    --secondary: 220 14% 96%; /* #f3f4f6 */
-    --secondary-foreground: 216 12% 8%;
-
-    --muted: 220 14% 96%;
-    --muted-foreground: 226 10% 40%; /* #5b6070 */
-
-    --accent: 220 14% 96%; /* subtle hover surface (NOT brand) */
-    --accent-foreground: 216 12% 8%;
-
-    --destructive: 0 74% 45%;
+    --secondary: 150 14% 94%;
+    --secondary-foreground: 162 24% 8%;
+    --muted: 150 14% 94%;
+    --muted-foreground: 160 8% 35%;
+    --accent: 150 14% 94%;
+    --accent-foreground: 162 24% 8%;
+    --destructive: 0 74% 42%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 223 14% 90%; /* #e3e5ea */
-    --input: 223 14% 90%;
-    --ring: 350 68% 42%;
-
-    /* Brand accents */
-    --brand: 350 68% 42%; /* carmine */
+    --border: 150 10% 86%;
+    --input: 150 10% 86%;
+    --ring: 163 75% 21%;
+    --brand: 163 75% 21%;
     --brand-foreground: 0 0% 100%;
-    --brand-accent: 218 42% 40%; /* #3b5b92 slate blue: code strings, notes */
+    --brand-accent: 26 75% 32%;
 
-    --radius: 0.375rem;
+    --radius: 0.75rem;
 
     color-scheme: light;
   }
 
   .dark {
-    --background: 225 13% 6%; /* #0d0e11 graphite */
-    --foreground: 220 19% 94%; /* #eceef2 */
-    --card: 220 12% 9%; /* #15171b */
-    --card-foreground: 220 19% 94%;
-    --popover: 220 12% 9%;
-    --popover-foreground: 220 19% 94%;
-    --primary: 351 100% 71%; /* #ff6b81 */
-    --primary-foreground: 225 13% 6%; /* ink on carmine keeps 7:1 */
-    --secondary: 220 13% 13%; /* #1d2026 */
-    --secondary-foreground: 220 19% 94%;
-    --muted: 220 13% 13%;
-    --muted-foreground: 221 10% 64%; /* #9aa0ad */
-    --accent: 220 13% 13%;
-    --accent-foreground: 220 19% 94%;
-    --destructive: 358 75% 59%;
-    --destructive-foreground: 225 13% 6%;
-    --border: 218 13% 17%; /* #262a31 */
-    --input: 218 13% 17%;
-    --ring: 351 100% 71%;
-    --brand: 351 100% 71%;
-    --brand-foreground: 225 13% 6%;
-    --brand-accent: 218 66% 74%; /* #8fb0e8 */
+    --background: 165 18% 6%;
+    --foreground: 150 14% 94%;
+    --card: 163 15% 9%;
+    --card-foreground: 150 14% 94%;
+    --popover: 163 15% 9%;
+    --popover-foreground: 150 14% 94%;
+    --primary: 155 56% 62%;
+    --primary-foreground: 165 35% 6%;
+    --secondary: 162 13% 13%;
+    --secondary-foreground: 150 14% 94%;
+    --muted: 162 13% 13%;
+    --muted-foreground: 155 8% 66%;
+    --accent: 162 13% 13%;
+    --accent-foreground: 150 14% 94%;
+    --destructive: 2 80% 68%;
+    --destructive-foreground: 165 35% 6%;
+    --border: 160 11% 20%;
+    --input: 160 11% 20%;
+    --ring: 155 56% 62%;
+    --brand: 155 56% 62%;
+    --brand-foreground: 165 35% 6%;
+    --brand-accent: 32 75% 68%;
+
+    color-scheme: dark;
+  }
+
+  /* A dark pine block: the gallery and the footer. It redefines the tokens rather than the components,
+     so a button, link or focus ring inside it needs no special case. The same in both themes. */
+  .band {
+    --background: 166 56% 10%;
+    --foreground: 150 24% 95%;
+    --card: 165 46% 13%;
+    --card-foreground: 150 24% 95%;
+    --popover: 165 46% 13%;
+    --popover-foreground: 150 24% 95%;
+    --primary: 155 60% 66%;
+    --primary-foreground: 166 56% 8%;
+    --secondary: 164 38% 17%;
+    --secondary-foreground: 150 24% 95%;
+    --muted: 164 38% 17%;
+    --muted-foreground: 155 16% 73%;
+    --accent: 164 38% 17%;
+    --accent-foreground: 150 24% 95%;
+    --destructive: 2 80% 72%;
+    --destructive-foreground: 166 56% 8%;
+    --border: 162 28% 27%;
+    --input: 162 28% 27%;
+    --ring: 155 60% 66%;
+    --brand: 155 60% 66%;
+    --brand-foreground: 166 56% 8%;
+    --brand-accent: 32 78% 70%;
 
     color-scheme: dark;
   }
@@ -231,13 +253,13 @@
     @apply relative py-16 sm:py-24 lg:py-28;
   }
 
-  /* Display type: a sturdy grotesque, set tight. */
+  /* Display type: a characterful grotesque, set tight. Size carries the hierarchy, not decoration. */
   .display {
-    @apply font-display tracking-[-0.02em];
+    @apply font-display tracking-[-0.01em];
   }
 
   .section-title {
-    @apply display text-4xl font-bold leading-[1.02] text-foreground sm:text-5xl lg:text-6xl;
+    @apply display text-[clamp(2.75rem,8vw,6rem)] font-bold leading-[0.94] tracking-[-0.035em] text-foreground;
   }
 
   /* A short context line (category, date) in sentence case. It sits beside or below a heading,
@@ -246,19 +268,6 @@
     @apply inline-flex items-center gap-2 text-sm font-semibold text-brand;
   }
 
-  /* Underline that fades in on hover and stays on the current page's link. */
-  .link-underline {
-    text-decoration-line: underline;
-    text-decoration-thickness: 2px;
-    text-decoration-color: transparent;
-    text-underline-offset: 6px;
-    transition: text-decoration-color 0.2s ease-out;
-  }
-
-  .link-underline:hover,
-  [aria-current='page'] > .link-underline {
-    text-decoration-color: hsl(var(--primary));
-  }
 }
 
 /* Respect reduced motion preferences */

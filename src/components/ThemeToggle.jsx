@@ -1,7 +1,7 @@
 /**
  * Why: Dark mode is not optional on this site (CLAUDE.md §4), and a visitor's choice should outrank their
  *      system setting and survive a reload.
- * What: Icon button that switches between the light and dark Switchboard themes.
+ * What: Icon button that switches between the light and dark themes.
  * Result: Toggles the `dark` class on <html> and stores the choice under localStorage "theme". The inline
  *         script in index.html reads the same key before first paint, so a reload never flashes light.
  * Changelog: 2026-09-12 - Created with the Switchboard redesign.

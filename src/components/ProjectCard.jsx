@@ -13,6 +13,7 @@
  *            (were 20 px tall) now give a 44 px hit area; Lighthouse's target-size audit failed them.
  *            2026-12-26 - The tag badges no longer sit above the card's link: clicking one did nothing.
  *            Pointer light and label, scroll reveal, and a title that travels to the case study.
+ *            2026-12-26 - `layout`: a wide lead card and a compact one for the home page.
  */
 import { Link } from 'react-router-dom'
 import { Github, Star } from 'lucide-react'
@@ -27,15 +28,18 @@ import { cn } from '@/lib/utils'
  *         tags, links, featured, note }).
  *         headingLevel - 2 where the card sits directly under the page's <h1> (/works), 3 where a
  *         section <h2> comes between (the home page). Mirrors Section's own `headingLevel` prop.
+ *         layout - 'full' (/works), 'lead' (wide, two columns: the home page's first project) or
+ *         'compact' (no highlights, so the home page can be scanned; the case study has them).
  *         className - extra classes for the grid cell, e.g. a column span.
  * Output: <article>.
  * Changelog: 2026-10-24 - headingLevel added; /works went <h1> straight to <h3>, leaving a hole in
  *            the screen-reader outline.
  *            2026-11-29 - forwardRef, motion and `delay` removed with the scroll reveal.
  */
-export default function ProjectCard({ project, headingLevel = 3, className }) {
+export default function ProjectCard({ project, headingLevel = 3, layout = 'full', className }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
-  const { slug, name, blurb, categories = [], highlights, tags, links = {}, featured, note, appPage, docsPage } =
+  const lead = layout === 'lead'
+  const { slug, name, blurb, categories = [], highlights, tags, links = {}, featured, note, appPage, docsPage, cover } =
     project
 
   return (
@@ -44,6 +48,8 @@ export default function ProjectCard({ project, headingLevel = 3, className }) {
       style={{ '--card-name': `card-${slug}` }}
       className={cn(
         'reveal spotlight press filter-card group relative flex h-full flex-col overflow-hidden rounded-lg bg-card p-6 sm:p-8',
+        lead && 'lg:p-12',
+        lead && cover && 'lg:pr-[25rem]',
         className,
       )}
     >
@@ -55,9 +61,31 @@ export default function ProjectCard({ project, headingLevel = 3, className }) {
         className="absolute inset-0 z-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       />
 
+      {/* A screen of the project, cut off by the card's lower edge. Decorative: the gallery below shows
+          it in full with a caption. */}
+      {lead && cover && (
+        <img
+          src={cover.src}
+          alt=""
+          width={cover.width}
+          height={cover.height}
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none absolute right-12 top-12 hidden w-72 rounded-lg ring-1 ring-border transition-transform duration-500 group-hover:-translate-y-3 motion-reduce:transition-none lg:block"
+        />
+      )}
+
       {/* Title first; the categories and the featured mark sit under it as one plain line. */}
       <div className="flex items-start justify-between gap-4">
-        <Heading data-morph={`/works/${slug}`} className="display text-[1.75rem] font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
+        <Heading
+          data-morph={`/works/${slug}`}
+          className={cn(
+            'display font-bold text-foreground transition-colors group-hover:text-primary',
+            lead
+              ? 'text-[clamp(3rem,8vw,6.5rem)] leading-[0.9] tracking-[-0.04em]'
+              : 'text-[2rem] leading-[1.02] tracking-[-0.025em] sm:text-[2.25rem]',
+          )}
+        >
           {name}
         </Heading>
         {links.github && (
@@ -73,7 +101,7 @@ export default function ProjectCard({ project, headingLevel = 3, className }) {
         )}
       </div>
 
-      <p className="mt-1.5 flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground">
         {categories.join(', ')}
         {featured && (
           <span className="flex items-center gap-1 font-medium text-primary">
@@ -111,10 +139,10 @@ export default function ProjectCard({ project, headingLevel = 3, className }) {
         </div>
       )}
 
-      <p className="mt-3 leading-relaxed text-foreground">{blurb}</p>
+      <p className={cn('mt-4 max-w-[62ch] leading-relaxed text-foreground', lead && 'text-lg')}>{blurb}</p>
 
-      {highlights?.length > 0 && (
-        <ul className="mt-5 space-y-2">
+      {layout !== 'compact' && highlights?.length > 0 && (
+        <ul className={cn('mt-5 space-y-2', lead && 'max-w-[62ch]')}>
           {highlights.map((h, i) => (
             <li key={i} className="flex gap-2.5 text-sm text-muted-foreground">
               <span className="mt-1.5 h-1 w-1 flex-none rounded-full bg-primary" />

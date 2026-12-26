@@ -8,7 +8,7 @@
  * Changelog: 2026-09-12 - Created; replaces Contact.jsx and Footer.jsx.
  *            2026-11-29 - Dropped the arrow icons after the email address and "Back to top".
  *            2026-11-29 - "Back to top" and the email link are 44 px tall targets (were 20 and 28 px).
- *            2026-12-26 - Copy email button; the row's buttons are 44 px tall (were 40).
+ *            2026-12-26 - Copy email button; the row's buttons are 44 px tall (were 40). The footer is a dark pine band.
  */
 import { FileText, Github, Linkedin } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -30,14 +30,14 @@ export default function SayHello({ profile }) {
   ]
 
   return (
-    <footer id="contact" className="section-surface bg-secondary">
+    <footer id="contact" className="band section-surface bg-background text-foreground">
       <div className="container-x py-20 sm:py-28">
-        <h2 className="footer-headline display text-[clamp(3.5rem,14vw,10rem)] font-extrabold leading-[0.88] text-foreground">
+        <h2 className="footer-headline display text-[clamp(4rem,18vw,15rem)] font-bold leading-[0.84] tracking-[-0.045em] text-foreground">
           Say hello<span className="text-primary">.</span>
         </h2>
 
         {contactNote && (
-          <p className="mt-8 max-w-2xl text-lg leading-relaxed text-foreground sm:text-xl">{contactNote}</p>
+          <p className="mt-12 max-w-2xl text-lg leading-relaxed text-foreground sm:text-xl">{contactNote}</p>
         )}
 
         <a

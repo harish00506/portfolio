@@ -113,7 +113,7 @@ export default function JournalPostPage() {
           )}
 
           {compiled && (
-            <p style={{ animationDelay: '0.24s' }} className="rise mt-8 max-w-[68ch] bg-secondary p-4 text-sm leading-relaxed text-foreground">
+            <p style={{ animationDelay: '0.24s' }} className="rise mt-8 max-w-[68ch] rounded-lg bg-secondary p-4 text-sm leading-relaxed text-foreground">
               Compiled from the repository’s decision records and changelog rather than written as a
               first-person account. The reasoning is the project’s; the summarising is editorial.
               {source && ' The record itself is linked at the end.'}
@@ -132,7 +132,7 @@ export default function JournalPostPage() {
         </div>
 
         {source && (
-          <aside className="mt-16 bg-secondary p-6 sm:p-7">
+          <aside className="mt-16 rounded-lg bg-secondary p-6 sm:p-7">
             <h2 className="display text-xl font-bold text-foreground">Source</h2>
             <a
               href={source.href}

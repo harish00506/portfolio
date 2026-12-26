@@ -86,7 +86,7 @@ function PublishedRow({ entry }) {
 function PlannedRow({ entry }) {
   const { title, date, scope, source } = entry
   return (
-    <li className="flex flex-col gap-1.5 bg-secondary p-5 sm:flex-row sm:gap-6 sm:p-6">
+    <li className="flex flex-col gap-1.5 rounded-lg bg-secondary p-5 sm:flex-row sm:gap-6 sm:p-6">
       <time
         dateTime={date}
         className="min-w-[8.5rem] flex-none text-sm font-medium text-muted-foreground"

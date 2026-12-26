@@ -151,7 +151,7 @@ export function FlowDiagram({ flow }) {
 
   return (
     <figure className="mt-8">
-      <div className="bg-secondary p-5 sm:p-6">
+      <div className="rounded-lg bg-secondary p-5 sm:p-6">
         <ol className="flex flex-col gap-2 sm:flex-row sm:items-stretch sm:gap-0">
           {flow.steps.map((step, i) => (
             <li
@@ -183,10 +183,10 @@ export function FlowDiagram({ flow }) {
           {flow.outcomes.map((o, i) => (
             <li
               key={o.label}
-              // Pass is the solid surface; fail is the carmine field, so the branch reads by
+              // Pass is the solid surface; fail is the red field, so the branch reads by
               // colour and by icon, never by colour alone.
               className={`px-4 py-3 ${
-                o.tone === 'pass' ? 'bg-background text-foreground' : 'bg-primary text-primary-foreground'
+                o.tone === 'pass' ? 'bg-background text-foreground' : 'bg-destructive text-destructive-foreground'
               }`}
             >
               <p className="flex items-center gap-2 font-semibold leading-snug">
@@ -229,7 +229,7 @@ export default function ArticleFigure({ figure }) {
 
   return (
     <figure className="mt-10">
-      <div className="overflow-hidden bg-secondary p-3 sm:p-5">
+      <div className="overflow-hidden rounded-lg bg-secondary p-3 sm:p-5">
         <img
           src={figure.src}
           alt={figure.alt}

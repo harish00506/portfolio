@@ -130,7 +130,7 @@ export default function RekhonDocsPage() {
           </h2>
           <ol className="mt-5 grid gap-2 sm:grid-cols-2">
             {docsMeta.form.map((field, i) => (
-              <li key={field.label} className="bg-secondary p-5">
+              <li key={field.label} className="rounded-lg bg-secondary p-5">
                 <p className="font-semibold text-foreground">{field.label}</p>
                 <p className="mt-1 leading-snug text-muted-foreground">{field.hint}</p>
               </li>
@@ -165,7 +165,7 @@ export default function RekhonDocsPage() {
 
         {/* The proposals moved to their own page. A reader at the bottom of this one is exactly
             the reader who might want them, so the pointer goes here rather than only in the nav. */}
-        <section aria-labelledby="design-title" className="mt-20 bg-secondary p-6 sm:p-8">
+        <section aria-labelledby="design-title" className="mt-20 rounded-lg bg-secondary p-6 sm:p-8">
           <h2
             id="design-title"
             className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl"

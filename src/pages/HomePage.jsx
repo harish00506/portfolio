@@ -29,8 +29,9 @@ export default function HomePage() {
             <ProjectCard
               key={project.slug}
               project={project}
-              // An odd last card spans the row so it never leaves half the grid empty.
-              className={i === featuredProjects.length - 1 && i % 2 === 0 ? 'sm:col-span-2' : ''}
+              // One project leads at full width (Von Restorff); the rest pair up beneath it.
+              layout={i === 0 ? 'lead' : 'compact'}
+              className={i === 0 ? 'sm:col-span-2' : ''}
             />
           ))}
         </div>
@@ -44,15 +45,15 @@ export default function HomePage() {
       </Section>
 
       {/* Proof straight after the claims: what one of those projects looks like in use. */}
-      <Section id="on-screen" title={showcase.title}>
+      <Section id="on-screen" title={showcase.title} band>
         <MediaShowcase showcase={showcase} />
       </Section>
 
       {/* Snapshot: skills and about teaser, secondary content */}
-      <Section id="snapshot" title="About me" alt>
+      <Section id="snapshot" title="About me">
         <div className="reveal grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
           <div>
-            <p className="display text-2xl font-medium leading-snug text-foreground sm:text-[1.7rem]">
+            <p className="text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-relaxed">
               {profile.about[0]}
             </p>
             <Link

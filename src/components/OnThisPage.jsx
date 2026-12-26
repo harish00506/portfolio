@@ -21,7 +21,7 @@ export default function OnThisPage({ items, title = 'On this page', ordered = fa
   if (!items?.length) return null
   const List = ordered ? 'ol' : 'ul'
   return (
-    <nav aria-label={title} className={`${className} bg-secondary p-6`}>
+    <nav aria-label={title} className={`${className} rounded-lg bg-secondary p-6`}>
       <h2 className="display text-xl font-bold text-foreground">{title}</h2>
       <List className="mt-4 grid gap-2 sm:grid-cols-2">
         {items.map((item) => (
