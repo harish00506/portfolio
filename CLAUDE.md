@@ -121,6 +121,10 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   Only the project's own code on sample data: no customer data, and no CortexCraft product screens (voice
   agent, LeadCall, KisanVoice) without the company's permission. Never show StockSense's accuracy screen:
   that code scores the model on its own training rows.
+- **The flow on a case study reads top to bottom, one row per step.** Each step in `diagram.steps` has a
+  `label`, a `does` sentence in plain words and a `detail` (the source). Write `does` from the project's code,
+  in the order the code runs. A flow not yet
+  checked against the code shows names and sources only.
 - **Home page figures come from `homeProof` in `portfolio.js`,** which points at metrics the case studies
   already state. Never type a figure into `Hero.jsx`.
 - **A figure is something the work does or has, with a number.** No commit counts and no technology names in
