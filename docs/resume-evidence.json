@@ -1,17 +1,18 @@
 {
-  "generated": "2026-11-18",
+  "generated": "2026-12-26",
   "profile": {
     "name": "Harish G",
     "title": "Agentic AI & Automation Engineer",
     "tagline": "I build voice agents, RAG pipelines and the Java, Python and JavaScript backends they run on.",
     "availability": "Open to AI, backend and full-stack roles.",
+    "clientPrompt": "Need an app built?",
     "location": "Bengaluru, India",
     "metaDescription": "Harish G is an Agentic AI & Automation Engineer in Bengaluru building Gemini Live voice agents, tool-calling systems and RAG with Python, FastAPI and Java.",
     "email": "harishgreddy.work@gmail.com",
     "phone": "+91 7892855850",
     "resumeUrl": "/resume.pdf",
     "photo": "/profile.jpg",
-    "contactNote": "I am looking for AI engineering, backend or full-stack work. If you are hiring for one of those, or want to compare notes on voice agents or RAG, email me.",
+    "contactNote": "Hiring for AI, backend or full-stack work, or need an app or an automation built? Email me and tell me what you are working on.",
     "socials": {
       "github": "https://github.com/harish00506/",
       "linkedin": "https://www.linkedin.com/in/harishgreddy/"
@@ -131,7 +132,7 @@
     "degree": "B.E. in Information Science & Engineering",
     "school": "Vivekananda Institute of Technology, Bangalore",
     "achievements": [
-      "Built and deployed AI-powered and full-stack applications with real-user testing.",
+      "Built and deployed AI-powered and full-stack applications, tested with users.",
       "Strong experience in backend optimisation, debugging and scalable system design.",
       "Practise a disciplined delivery workflow: feature branches, conventional commits, and automated tests in CI as the merge gate."
     ]
@@ -165,10 +166,10 @@
         "Receipt OCR and bank-SMS parsing run on the device, behind per-feature consent that is off by default and revocable",
         "Android personal-finance app that shows its working — every figure cites the rule and version that produced it. Fully offline and encrypted on the device, with no account and no server. Rupees are integer paise end to end, and a custom lint rule fails the build if a floating-point type ever holds an amount.",
         "The app is 60 Gradle modules on a one-way dependency rule (feature → domain → data/core), with the engines as pure Kotlin that cannot import Android — so the money maths is unit-testable without a device, and 355 test files holding 3,822 tests run on the JVM. Money is integer paise end to end: a custom Android Lint module flags any floating-point declaration with a monetary name and fails the build, because binary floating point cannot represent 0.10 and the error is too small to notice until a reconciliation disagrees. Room sits on SQLCipher under a key held in the Android Keystore. ML Kit reads receipts and, with explicit consent that is off by default and revocable, bank SMS is parsed into proposed entries — neither leaves the phone. Financial thresholds are versioned JSON rows in ai/rules rather than constants in code, and every insight cites the rule id and version that produced it. 77 ADRs record why each of these is the way it is. The wealth maths is where the determinism requirement bites hardest, and XIRR is the clearest case.",
-        "Fourteen epics are built and verified — foundation, onboarding and security, capture, categorisation and budgets, dashboard and export, wealth, goals, backup, the AI core engines, the advisor and chat, privacy hardening, release quality and expansion — at v0.13.9, with the most recent committed work dated 10 October 2026. Eleven account types roll up into a daily net-worth snapshot; credit cards carry their real billing cycle and utilisation; loans amortise to the rupee; holdings carry dated lots and a money-weighted return. The source is public on purpose — the central claim is that nothing about your money leaves your device, and that is not something a store listing can prove.",
-        "349 of 350 commits authored",
+        "Fourteen epics are built and verified — foundation, onboarding and security, capture, categorisation and budgets, dashboard and export, wealth, goals, backup, the AI core engines, the advisor and chat, privacy hardening, release quality and expansion — at v0.13.9, with the most recent committed work dated 10 October 2026. Eleven account types roll up into a daily net-worth snapshot; credit cards carry their billing cycle and utilisation; loans amortise to the rupee; holdings carry dated lots and a money-weighted return. The source is public on purpose — the central claim is that nothing about your money leaves your device, and that is not something a store listing can prove.",
         "3,822 tests across 355 files",
-        "60 modules one-way dependency graph",
+        "11 account types in one net worth",
+        "60 modules, one-way dependencies",
         "Module graph: 60 Gradle modules on a one-way feature → domain → data/core dependency rule",
         "Deterministic wealth engines: amortisation, XIRR, allocation and concentration",
         "On-device encryption: SQLCipher keyed from the Android Keystore",
@@ -200,15 +201,15 @@
         "Redis"
       ],
       "claims": [
-        "Gemini Live agents over real telephony (Twilio + Plivo) and a browser test channel",
+        "Gemini Live agents on phone lines (Twilio + Plivo) and a browser test channel",
         "Per-agent RAG document upload, search and prompt generation",
         "External REST API, so other products (CRMs, dialers) run calls through it",
         "Production platform for building and running Gemini Live phone agents. It gives you a dashboard to configure them, Twilio and Plivo call handling, RAG document grounding, saved transcripts, and an external REST API so other products can drive calls.",
-        "I built a FastAPI + React platform where each agent is a JSON config plus a folder of RAG documents. A prompt generator turns that config into the full system prompt and the inbound/outbound greetings. Calls stream over a WebSocket to Gemini Live, with separate Twilio and Plivo handlers behind one interface and a browser channel for testing without burning call minutes; transcripts are written back into each agent’s conversation store. An external REST API exposes agent creation and call placement, so other products consume the platform instead of forking it. Most of the real work was production reliability: fixing outbound-call routing, adding reconnect handling for Gemini 1006 socket drops, tightening goodbye detection so calls end cleanly, and tracing a Docker TLS failure to NAT hairpinning on a self-hosted domain.",
+        "I built a FastAPI + React platform where each agent is a JSON config plus a folder of RAG documents. A prompt generator turns that config into the full system prompt and the inbound/outbound greetings. Calls stream over a WebSocket to Gemini Live, with separate Twilio and Plivo handlers behind one interface and a browser channel for testing without burning call minutes; transcripts are written back into each agent’s conversation store. An external REST API exposes agent creation and call placement, so other products consume the platform instead of forking it. Most of the work was production reliability: fixing outbound-call routing, adding reconnect handling for Gemini 1006 socket drops, tightening goodbye detection so calls end cleanly, and tracing a Docker TLS failure to NAT hairpinning on a self-hosted domain.",
         "One platform now backs several shipped products instead of several codebases. The multi-tenant lead dialer, KisanVoice’s phone surveys and client-specific agents all run on it, so a fix to the call pipeline reaches every one of them at once.",
-        "589 commits authored",
+        "Live phone agents in client deployments",
         "1 API drives every product",
-        "Live in client deployments",
+        "132 pytest files gate each merge",
         "Campaign runner and outbound call dispatch",
         "Gemini Live session handling in the core engine",
         "Post-call transcript extraction and customer webhooks",
@@ -246,9 +247,6 @@
         "Multi-tenant outbound-calling SaaS built on the voice-agent platform. Upload a lead list and a pitch document, and Celery workers dial through the platform API, sync transcripts back and keep each tenant’s leads and credentials apart.",
         "LeadCall AI is FastAPI + PostgreSQL with Alembic migrations and a React dashboard. It does not run its own telephony: it dials through the CortexCraft voice-agent platform’s external API, and each tenant stores its own platform URL and an encrypted API key. Celery workers handle dialing and webhook callbacks, leads arrive by Excel import, and pitch documents are cleared and re-indexed for RAG so the agent’s script matches what the client sells. Transcripts sync back per call, and the call log exports for the client.",
         "A lead list and a pitch document become a running campaign with per-call transcripts and an exportable call log, without the client operating any telephony of their own.",
-        "Multi-tenant encrypted per-tenant keys",
-        "Celery dial + callback workers",
-        "Excel lead import + log export",
         "Asynchronous integration workload: Celery dial and callback workers behind Redis dial locks, per-tenant telephony credentials encrypted at rest, Excel lead import, and an append-only audit log of every operator action.",
         "Queued the slow work instead of blocking on it: Celery dial and callback workers behind Redis dial locks, per-tenant credentials encrypted at rest, bulk Excel import and call-log export, and an append-only audit log of every operator action.",
         "Multi-tenant outbound-calling SaaS where the slow work is queued, not blocking: Celery dial and callback workers behind Redis dial locks, pitch documents cleared and re-indexed for retrieval, and transcripts synced back per call.",
@@ -265,7 +263,7 @@
       "aliases": [
         "KisanVoice AI: Multilingual Voice & Messaging Platform",
         "KisanVoice AI, multilingual survey platform",
-        "KisanVoice AI: Multilingual WhatsApp Voice Survey Platform"
+        "KisanVoice AI: Multilingual Phone and WhatsApp Survey Platform"
       ],
       "tags": [
         "Python",
@@ -290,12 +288,12 @@
         "24 locales from a config-driven registry, 10 of them Indian, with no redeploy to add one",
         "Migrated the platform off a Node backend and off Sarvam onto FastAPI + Google STT/TTS",
         "172 of the repo’s 192 commits; Jenkins CI, Docker Compose deploys",
-        "WhatsApp survey platform that lets farmers answer by voice in their own language. A config-driven language registry covers 24 locales (10 Indian) over Google STT/TTS, with WhatsApp Flows for long option sets, phone-call surveys through the voice-agent platform, and a real-time admin dashboard.",
-        "I built the system on the WhatsApp Business API: inbound voice notes are transcribed, auto-translated, and run through conditional survey logic that picks the next question, with the reply synthesised back in the farmer’s language. Long option sets go out as WhatsApp Flows with pagination rather than unusable text menus, and option matching survives imperfect speech through fuzzy and semantic fallback matching. A React dashboard with an audio QC workflow and Excel export receives live call events over Socket.io. Two migrations did the most for the platform: I replaced the Node backend with FastAPI so Python is the single backend, and moved STT/TTS from Sarvam to Google Cloud behind a config-driven language registry — adding a locale is now a config row, not a deploy. Phone surveys route through the CortexCraft voice-agent platform, and Jenkins drives the build.",
-        "A deployed multilingual survey platform that removes the literacy barrier. Farmers answer by voice in their own language and administrators verify responses as they arrive. 172 of the repository’s 192 commits are mine, across a backend migration and an STT/TTS provider swap done without losing the running surveys.",
-        "24 locales configured",
-        "172 commits authored",
-        "Node → FastAPI backend migrated",
+        "Survey platform that reaches farmers on WhatsApp and lets them answer in their own language: by voice on a phone call run by the voice-agent platform, or by text, buttons and forms in the chat. A config-driven language registry covers 24 locales (10 Indian), and admins follow calls on a real-time dashboard.",
+        "I built the system on the WhatsApp Business API. A farmer picks a language in the chat, then chooses how to answer. On a phone call, the CortexCraft voice-agent platform asks the questions aloud, and Gemini extracts the answers from the transcript. In the chat, they type, tap buttons or fill in WhatsApp Flows, which page through long option sets instead of sending unusable text menus. Conditional survey logic picks the next chat question, and typed answers are matched to the options even when the wording differs. A React dashboard with an audio QC workflow and Excel export receives live call events over Socket.io. Two migrations did the most for the platform: I replaced the Node backend with FastAPI so Python is the single backend, and moved STT/TTS from Sarvam to Google Cloud behind a config-driven language registry — adding a locale is now a config row, not a deploy. Jenkins drives the build.",
+        "A deployed multilingual survey platform that does not depend on farmers filling in a form. Farmers can speak their answers on a phone call or reply on WhatsApp, and administrators can review the responses. 172 of the repository’s 192 commits are mine, across a backend migration and an STT/TTS provider swap done without losing the running surveys.",
+        "24 locales set up for voice surveys",
+        "10 of them Indian",
+        "1 row of config to add another",
         "FastAPI backend that replaced the Node.js one",
         "Google speech-to-text and text-to-speech services",
         "Config-driven language registry (24 locales)",
@@ -318,7 +316,7 @@
         "172 of 192 commits. Multilingual voice surveys across 24 locales, with programmatic WhatsApp Flow form generation, bulk CSV invite jobs and Excel round-trip, over an append-only audit log with TTL retention and ownership guards.",
         "172 of 192 commits. WhatsApp survey platform: FastAPI backend, MongoDB storage, and a React admin dashboard with an audio QC workflow and Excel export that receives live call events over Socket.io.",
         "Migrated the platform off its Node.js backend onto FastAPI without interrupting live surveys; 24 locales come from a config-driven registry, so adding one is a config row rather than a deploy.",
-        "172 of 192 commits. Mobile-first survey platform reaching users through WhatsApp rather than an installed app: voice answers in 24 configured locales (10 Indian), with WhatsApp Flows standing in for long option sets that would be unusable as a text menu.",
+        "172 of 192 commits. Mobile-first survey platform reaching users through WhatsApp rather than an installed app: text, buttons and forms in the chat or voice on a phone call, in 24 configured locales (10 Indian), with WhatsApp Flows standing in for long option sets that would be unusable as a text menu.",
         "172 of 192 commits. Voice surveys in 24 configured locales (10 Indian) from a JSON-plus-database language registry merged into one alias index, so adding a language is a config row rather than a deploy.",
         "Option matching survives imperfect speech through fuzzy and semantic fallback; long option sets go out as paginated WhatsApp Flows instead of unusable text menus.",
         "172 of 192 commits. Operations built in rather than added later: every request carries an X-Request-ID that is forwarded or generated and echoed back, every log line is a single JSON object carrying that ID, each response is logged with its status and duration in milliseconds, and a Prometheus instrumentator exposes /metrics.",
@@ -327,7 +325,7 @@
         "Migrated it off its Node.js backend onto FastAPI without interrupting live surveys, and built the operations in rather than after: an X-Request-ID forwarded or generated per request, one JSON object per log line carrying that ID, a Prometheus /metrics endpoint, and a runbook with a rollback procedure.",
         "172 of 192 commits. Swapped the speech provider for Google Cloud STT/TTS and replaced the Node backend with FastAPI without interrupting live surveys; 24 locales (10 Indian) now come from a config-driven registry, so adding one is a config row rather than a deploy.",
         "Measured it rather than assumed it: every request carries an X-Request-ID echoed back, every log line is one JSON object carrying that ID, each response is logged with its status and duration in milliseconds, and a Prometheus instrumentator exposes /metrics.",
-        "Voice and text surveys in 24 configured locales (10 Indian) from a config-driven language registry, so adding one is a config row rather than a deploy; WhatsApp Flows for long option sets.",
+        "Voice surveys by phone and text surveys on WhatsApp, in 24 configured locales (10 Indian) from a config-driven language registry, so adding one is a config row rather than a deploy; WhatsApp Flows for long option sets.",
         "Migrated the platform off its Node backend onto FastAPI and off Sarvam onto Google STT/TTS without interrupting live surveys; Jenkins CI, Docker Compose. 172 of 192 commits authored."
       ],
       "commits": "172 of 192",
@@ -356,9 +354,6 @@
         "ML-powered demand-forecasting and stock-optimisation platform: safety stock, reorder points, ABC classification and EOQ optimisation with interactive dashboards.",
         "I built a forecasting service with LightGBM and Prophet for item-level time-series prediction, then layered classic inventory science on top: safety stock, reorder points, EOQ and ABC classification. A FastAPI backend serves the models and a React + Streamlit dashboard lets users explore forecasts and optimisation output interactively. The stack is Dockerised for deployment.",
         "A decision-support platform that converts raw sales history into actionable stocking policy, surfaced through interactive dashboards.",
-        "2 models LightGBM + Prophet",
-        "EOQ / ABC optimisation",
-        "Interactive forecast dashboards",
         "Item-level demand forecasting behind a FastAPI service, turned into stocking policy (safety stock, reorder points, EOQ and ABC classes) and explored through React and Streamlit dashboards.",
         "Item-level demand forecasting with LightGBM and Prophet, turned into inventory policy: safety stock, reorder points, EOQ and ABC classification, explored through interactive dashboards."
       ],
@@ -392,9 +387,6 @@
         "Banking assistant over a Neo4j relationship graph. pgvector semantic search finds the relevant customers, loans and chats, Neo4j enriches every match with its relationships, and Groq writes the answer. JWT + bcrypt authentication guards the admin and audit APIs.",
         "I modelled users, loans and chats as a Neo4j graph and mirrored their text into Supabase pgvector with MiniLM embeddings from Hugging Face. A question is embedded, matched by similarity above a threshold, and every match is enriched with a Cypher query for its relationships (a loan’s borrower, a user’s loans and chats) before Groq writes the answer. Authentication is JWT with bcrypt-hashed passwords stored in Neo4j, and the admin and audit APIs require the ADMIN role.",
         "A banking assistant whose answers carry the relationships behind them, not just the closest matching text.",
-        "Graph + Vector hybrid retrieval",
-        "Neo4j relationship enrichment",
-        "JWT + bcrypt authentication",
         "Built a banking assistant over a Neo4j relationship graph with pgvector retrieval, plus query classification and workflow orchestration.",
         "Enforced security end-to-end: JWT auth (bcrypt), role-based access control (admin / manager / customer) applied before retrieval, and append-only audit logging of every query.",
         "Demonstrates compliance-aware patterns for regulated banking: least-privilege access, auditability and safe failure modes.",
@@ -434,9 +426,6 @@
         "Agent that picks up a Jira ticket, makes the change in the repository and opens a pull request against it. One branch per ticket, with human review still the merge gate.",
         "I built an agent that reads a Jira/SCRUM ticket, locates the files it describes, applies the change, and opens a pull request from a dedicated `ai/scrum-<id>` branch whose commit message cites the ticket. The repository history is the proof, because every change arrived as a reviewed PR from its own ticket branch. The design point is the boundary: the agent proposes and a human merges, so a wrong edit costs a rejected PR rather than a broken main branch.",
         "Small tickets close as reviewable pull requests without a context switch, and every automated change is traceable to the issue that asked for it.",
-        "Ticket → PR fully automated",
-        "1 branch per ticket",
-        "Human stays the merge gate",
         "Turns a Jira ticket into a branch, a code change and a pull request, one ai/scrum-<id> branch per ticket. The agent proposes and a human merges, so a wrong edit costs a rejected PR rather than a broken main branch.",
         "Reads a Jira ticket, locates the files it describes, applies the change, and opens a pull request from a dedicated ai/scrum-<id> branch whose commit message cites the ticket. Nobody context-switches to do any of it.",
         "The boundary is the design point. The agent proposes and a human merges, so a wrong edit costs a rejected PR rather than a broken main branch, and every automated change is traceable to the issue that asked for it.",
@@ -475,9 +464,6 @@
         "FRIDAY-inspired Windows desktop assistant enabling voice commands and gesture-based control, with local LLM execution for privacy-focused automation.",
         "I built a Windows assistant that runs an LLM locally through Ollama, uses Whisper for on-device STT and intent recognition, and adds hands-free gesture control via MediaPipe with fallback pipelines for reliability. A WebSocket dashboard provides real-time monitoring, and the components are containerised with Docker.",
         "A fully local voice-and-gesture assistant that keeps data on-device while automating desktop tasks.",
-        "Local LLM privacy-first (Ollama)",
-        "Voice + Gesture dual control",
-        "Real-time monitoring dashboard",
         "LLM-based intent recognition (Ollama) with a modular tool / execution engine and fallback pipelines for reliability.",
         "Local LLM deployment via Docker for privacy-focused, on-device automation.",
         "12 of 16 commits. Desktop automation driven by voice and gesture, with the LLM running locally through Ollama so no command leaves the machine, and fallback pipelines when a recogniser fails.",
@@ -508,9 +494,6 @@
         "Full-stack productivity app: Spring Boot REST APIs with a DTO-based architecture over PostgreSQL, and a Vite + TypeScript front end.",
         "I designed a Spring Boot backend around DTOs, so the API contract stays separate from the persistence model, backed by PostgreSQL, with a Vite + TypeScript front end for prioritising and tracking tasks.",
         "A maintainable full-stack productivity app with a clean split between persistence and API contracts.",
-        "Spring Boot REST API",
-        "DTO-based clean architecture",
-        "PostgreSQL persistent tracking",
         "8 of 9 commits. Spring Boot REST API designed around DTOs, so the published contract stays separate from the persistence model and the entity graph can change without breaking clients.",
         "PostgreSQL persistence behind the service, with a Vite and TypeScript front end for task prioritisation and tracking."
       ],
@@ -535,9 +518,6 @@
         "Android grocery-list app built with Kotlin and Jetpack Compose, with Firebase Authentication and Realtime Database behind an MVVM architecture.",
         "I built the app in Kotlin with Jetpack Compose for a declarative UI and an MVVM structure, with ViewModels holding screen state. Firebase Authentication handles sign-in and the Realtime Database stores the lists.",
         "A working Compose + Firebase grocery app, and the project where I learned MVVM on Android.",
-        "Compose declarative UI",
-        "Firebase auth + realtime DB",
-        "MVVM architecture",
         "4 of 4 commits. Android grocery-list app with a Jetpack Compose UI and ViewModel-held screen state on an MVVM structure, backed by Firebase Authentication and Realtime Database.",
         "Final project of my Internshala Android development training, and where I learned MVVM on Android."
       ],
@@ -758,19 +738,19 @@
     }
   ],
   "numbers": {
+    "355": [
+      "Rekhon"
+    ],
     "822": [
-      "Rekhon"
-    ],
-    "0.10": [
-      "Rekhon"
-    ],
-    "77": [
       "Rekhon"
     ],
     "60": [
       "Rekhon"
     ],
-    "355": [
+    "77": [
+      "Rekhon"
+    ],
+    "0.10": [
       "Rekhon"
     ],
     "0.13": [
@@ -780,23 +760,28 @@
       "Rekhon",
       "KisanVoice AI"
     ],
+    "11": [
+      "Rekhon"
+    ],
     "349": [
-      "Rekhon",
       "Rekhon (commits)"
     ],
     "350": [
-      "Rekhon",
       "Rekhon (commits)"
     ],
     "1006": [
       "CortexCraft Voice Agent"
     ],
-    "589": [
+    "132": [
+      "CortexCraft Voice Agent",
+      "profile.about"
+    ],
+    "626": [
       "CortexCraft Voice Agent",
       "CortexCraft Voice Agent (commits)",
       "Software Developer at CortexCraft.ai"
     ],
-    "626": [
+    "589": [
       "CortexCraft Voice Agent",
       "CortexCraft Voice Agent (commits)",
       "Software Developer at CortexCraft.ai"
@@ -813,12 +798,12 @@
       "KisanVoice AI",
       "Software Developer at CortexCraft.ai"
     ],
-    "172": [
+    "192": [
       "KisanVoice AI",
       "KisanVoice AI (commits)",
       "Software Developer at CortexCraft.ai"
     ],
-    "192": [
+    "172": [
       "KisanVoice AI",
       "KisanVoice AI (commits)",
       "Software Developer at CortexCraft.ai"
@@ -841,31 +826,31 @@
     "34": [
       "AI Personal CFO and Talo"
     ],
-    "800": [
+    "004": [
       "Dental Clinic AI Assistant"
     ],
     "100": [
       "Dental Clinic AI Assistant"
     ],
-    "004": [
+    "800": [
       "Dental Clinic AI Assistant"
     ],
     "19": [
       "Dental Clinic AI Assistant"
     ],
-    "3.5": [
+    "21": [
       "Lendly, lending platform backend"
     ],
-    "21": [
+    "3.5": [
       "Lendly, lending platform backend"
     ],
     "36": [
       "Demand Forecasting System"
     ],
-    "150": [
+    "500": [
       "Demand Forecasting System"
     ],
-    "500": [
+    "150": [
       "Demand Forecasting System"
     ],
     "48": [
@@ -880,14 +865,11 @@
     "10%": [
       "Demand Forecasting System"
     ],
-    "14": [
-      "Inventory & Sales Prediction"
-    ],
     "28": [
       "Inventory & Sales Prediction"
     ],
-    "132": [
-      "profile.about"
+    "14": [
+      "Inventory & Sales Prediction"
     ]
   },
   "do_not_claim": [
