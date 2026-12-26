@@ -247,6 +247,10 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   file in `AI_personal_cfo` it was copied from, and the page prints that path under the download.
   **Refreshing a PDF means re-copying it and re-reading `pages` from `pdfinfo`** — the page count,
   the file size and the figures in the prose are all stated, and all of them move.
+- **The screens book is rebuilt, not copied.** The app repository's own `SCREENS.pdf` lags its `SCREENS.md`,
+  so run `docs/screens/build_screens_pdf.py` on a scratch copy and set `docsSource.screensAsOf`. The
+  navigation map (`USER_FLOW.pdf`, `img/map.svg`) still predates the November 2026 redesign and is labelled
+  so; its source text needs rewriting in that repository before a rebuild is worth copying.
 - **Do not hand-type the totals.** `docTotals` sums the page counts and the kicker and tagline read
   from it. The first draft said 336 pages against a real 536, which is exactly the bug this guards.
 - **The article leads, and it has no app screenshots.** Two earlier versions of this page failed

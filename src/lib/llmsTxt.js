@@ -181,7 +181,7 @@ export class LlmsTxt {
     }
     if (route === '/rekhon/docs') {
       const { documents, pages } = d.docTotals
-      return `${documents} ${this.#plural(documents, 'document')}, ${pages} pages, each downloadable as a PDF. Copied from the repository at v${d.docsSource.version} on ${d.docsSource.copiedOn}.`
+      return `${documents} ${this.#plural(documents, 'document')}, ${pages} pages, each downloadable as a PDF. Copied from the repository at v${d.docsSource.version} on ${d.docsSource.copiedOn}; the screens book was rebuilt from the app as of ${d.docsSource.screensAsOf}.`
     }
     if (route === '/rekhon/design') {
       const { documents, pages } = d.designTotals

@@ -170,12 +170,12 @@ export default function RekhonDocsPage() {
             id="design-title"
             className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl"
           >
-            And three ideas for what it could look like instead
+            Three ideas for redrawing it, and what was adopted
           </h2>
           <p className="mt-4 max-w-[66ch] leading-relaxed text-foreground">
-            Everything above describes the app that exists. Three separate proposals redraw all 25
-            screens three different ways, each arguing with the one before it. None has been
-            adopted and none changed a line of code, so they live on their own page.
+            In October, three separate proposals redrew all 25 screens three different ways, each
+            arguing with the one before it. The app took a fourth route in November. The proposals
+            and the decision live on their own page.
           </p>
           <div className="mt-7">
             <Button asChild>
@@ -197,7 +197,8 @@ export default function RekhonDocsPage() {
           <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-foreground">
             All {docTotals.documents} are copies of files in the app&rsquo;s own repository, taken
             at version {docsSource.version} on {formatDay(docsSource.copiedOn)} — the path under
-            each download button is where the original lives. They are written and rebuilt
+            each download button is where the original lives. The picture book is the exception: it
+            was rebuilt from the app as of {formatDay(docsSource.screensAsOf)}. They are written and rebuilt
             alongside the code, not assembled for this page, which is the only reason the figures in
             them are worth anything.
           </p>

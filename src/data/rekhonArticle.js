@@ -124,14 +124,14 @@ export const articleSections = [
     id: 'the-map',
     heading: 'Every place you can go, on one page',
     body: [
-      'There are 25 screens. The dashboard is the middle of everything — twelve of the other twenty-four hang straight off it, and nothing at all is more than three taps from where the app opens.',
-      'Nobody drew this map. Every box and arrow is read out of the app’s own navigation code, so it cannot drift from the app. Add a screen nobody can reach, or describe one the code never opens, and the document refuses to build.',
+      'This is the app as it stood in October, with 25 screens. The dashboard was the middle of everything: twelve of the other twenty-four hung straight off it, and nothing at all was more than three taps from where the app opened. A redesign in November added a bottom bar, and there are 29 screens now.',
+      'Nobody drew this map. Every box and arrow is read out of the app’s own navigation code, so it was exact on the day it was drawn. Add a screen nobody can reach, or describe one the code never opens, and the document refuses to build.',
     ],
     figure: {
       src: '/docs/img/map.svg',
       alt: 'A map of the app. Along the top: open the app, app lock, onboarding, dashboard. Below, the dashboard sits above twelve destinations each one tap away, with the add-transaction button floating over every screen.',
       caption:
-        'Drawn from the navigation code, so the picture cannot disagree with the app. Its footer mentions a table that follows — that is in the PDF, where this picture comes from.',
+        'Drawn from the navigation code in October, before the redesign. Its footer mentions a table that follows — that is in the PDF, where this picture comes from.',
     },
   },
   {

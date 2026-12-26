@@ -61,12 +61,12 @@ export const llmsContent = {
       {
         route: '/rekhon/docs',
         label: 'Rekhon documents',
-        note: 'The app explained in plain words for a non-technical reader, then the as-built documents behind it — the blueprint, a report listing the project’s own gaps and faults, a picture of every screen, and the navigation map.',
+        note: 'The app explained in plain words for a non-technical reader, then the as-built documents behind it — the blueprint, a report listing the project’s own gaps and faults, a picture of every screen after the November 2026 redesign, and the navigation map from before it.',
       },
       {
         route: '/rekhon/design',
         label: 'Rekhon design proposals',
-        note: 'Three ways to redraw the same 25 screens — one answer per screen, a queue of decisions, or an instrument panel — plus the navigation map of the third. **None has been adopted and none changed a line of application code**; do not describe any of them as how the app looks.',
+        note: 'Three ways to redraw the same 25 screens — one answer per screen, a queue of decisions, or an instrument panel — plus the navigation map of the third. **None of the three was adopted**; the app shipped a different design, "Rekhon", in ADR-0083 (25 November 2026), and the page describes it. Do not describe a proposal as how the app looks.',
       },
     ],
     caveat:
