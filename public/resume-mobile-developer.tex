@@ -6,9 +6,10 @@
 %          the app as supporting evidence.
 %          Built from the resume-forge evidence ledger; every number traces to a
 %          repository.
-% Result:  A 34-module Compose codebase with 199 test files first, and honest
+% Result:  A 60-module Compose codebase with 355 test files first, and honest
 %          provenance on the training project that follows it.
 % Changed: 2026-09-27 -- created from assets/resume-template.tex.
+%          2026-12-26 -- leads with Rekhon alone, on figures recounted from its main branch.
 % Build:   bash ~/.claude/skills/resume-forge/scripts/build_resume.sh \
 %            public/resume-mobile-developer.tex
 % Check:   python3 ~/.claude/skills/resume-forge/scripts/evaluate_resume.py \
@@ -81,7 +82,7 @@
 
 \section{Profile}
 I build Android apps and the services behind them. That makes me the one who notices when the API
-contract and the screen disagree. My largest Compose codebase runs to 34 Gradle modules and 199 test
+contract and the screen disagree. My largest Compose codebase runs to 60 Gradle modules and 355 test
 files, and the calculation engines are pure Kotlin, so they test without an emulator. The backend
 half is streaming. It is the same reconnect problem a phone on a bad network has.
 
@@ -113,17 +114,17 @@ half is streaming. It is the same reconnect problem a phone on a bad network has
 \end{itemize}
 
 \section{Selected Projects}
-\textbf{AI Personal CFO and Talo} \textit{Kotlin, Jetpack Compose, Hilt, Room/SQLCipher, ML Kit, Gemini Live}
+\textbf{Rekhon} \textit{Kotlin, Jetpack Compose, Hilt, Room/SQLCipher, ML Kit, Coroutines/Flow}
 \begin{itemize}
-  \item Sole author, 159 commits, 34 Gradle modules, 199 test files. A one-way module graph keeps
+  \item Open-source, offline personal finance app. Sole author, 349 of 350 commits, 60 Gradle modules,
+        355 test files. A one-way module graph keeps
         feature modules independent of each other, and the calculation engines are pure Kotlin with
         no Android imports, so they are testable without an emulator.
   \item Compose UI over immutable state, Hilt constructor injection throughout, and Room on SQLCipher
         with the database key held in the Android Keystore. On-device ML Kit OCR extracts receipt
         fields, and the SMS parser is built to refuse, resolving every ambiguous case to null.
-  \item Twelve deterministic engines compute every figure and the model is only permitted to explain
-        them; an output guardrail rewrites any number absent from the tool result as
-        \texttt{[unverified]}.
+  \item Every figure comes from deterministic engines, split across 30 modules. A guardrail checks each number
+        in the model's text against those results, then passes it, asks for a rewrite or refuses it.
 \end{itemize}
 
 \vspace{1pt}
