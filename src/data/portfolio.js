@@ -112,8 +112,8 @@ export const experience = [
 export const projectCategories = ['All', 'AI', 'Full-Stack', 'ML', 'Mobile']
 
 // Each project carries a STAR case study (Situation · Task · Action · Result).
-// Flagship projects additionally include `action.samples`: real excerpts from each project's
-// repo, trimmed for length. Screenshots live in screenshots.js, keyed by slug.
+// Projects with public code can include `action.samples`: excerpts from the repo, trimmed for
+// length. Employer code is never shown. Screenshots live in screenshots.js, keyed by slug.
 export const projects = [
   {
     slug: 'rekhon',
@@ -168,13 +168,13 @@ export const projects = [
     diagram: {
       title: 'A receipt becomes a cited figure',
       steps: [
-        { label: 'Photo', does: 'You photograph a receipt.', detail: 'feature/transactions' },
-        { label: 'On-device OCR', does: 'ML Kit reads the text on the phone itself, with no network call.', detail: 'ml/ocr (ML Kit)' },
-        { label: 'Classification', does: 'Your own past choices, then built-in rules, suggest a category.', detail: 'domain/engines/classification' },
-        { label: 'Exact paise', does: 'The amount is kept as whole paise, never as a decimal.', detail: 'core/model/Money.kt' },
-        { label: 'Encrypted write', does: 'The transaction is saved to an encrypted database on the phone.', detail: 'core/database (Room + SQLCipher)' },
-        { label: 'Rule evaluation', does: 'Rules turn transactions into figures, and each figure names its rule.', detail: 'ai/rules + domain/engines/insight' },
-        { label: 'Dashboard + widget', does: 'You see the result in the app and on the home screen.', detail: 'feature/dashboard, widget' },
+        { label: 'Photo', does: 'You photograph a receipt.' },
+        { label: 'On-device OCR', does: 'ML Kit reads the text on the phone itself, with no network call.' },
+        { label: 'Classification', does: 'Your own past choices, then built-in rules, suggest a category.' },
+        { label: 'Exact paise', does: 'The amount is kept as whole paise, never as a decimal.' },
+        { label: 'Encrypted write', does: 'The transaction is saved to an encrypted database on the phone.' },
+        { label: 'Rule evaluation', does: 'Rules turn transactions into figures, and each figure names its rule.' },
+        { label: 'Dashboard + widget', does: 'You see the result in the app and on the home screen.' },
       ],
       stores: ['SQLCipher (Room)', 'Proto DataStore', 'Android Keystore'],
     },
@@ -371,13 +371,13 @@ private fun bisect(
     diagram: {
       title: 'An outbound call, end to end',
       steps: [
-        { label: 'Dashboard', does: 'A customer sets up a calling campaign: an agent and a list of contacts.', detail: 'frontend/app (Next.js)' },
-        { label: 'Campaign API', does: 'The campaign is saved, then scheduled to run now or later.', detail: 'campaigns/routes.py' },
-        { label: 'Worker tick', does: 'A timed job picks the next contacts to call, within the campaign’s limits.', detail: 'campaigns/runner_service.py' },
-        { label: 'Gemini Live call', does: 'Gemini Live listens and speaks as the agent.', detail: 'core engine: gemini_live/client.py' },
-        { label: 'Phone network', does: 'The call audio travels to and from the person’s phone.', detail: 'Twilio or Plivo' },
-        { label: 'Post-call extraction', does: 'Gemini reads the transcript and pulls out the answers needed.', detail: 'calls/extraction_service.py' },
-        { label: 'Customer webhook', does: 'Those answers are sent to the customer’s own system.', detail: 'webhooks/emit.py' },
+        { label: 'Dashboard', does: 'A customer sets up a calling campaign: an agent and a list of contacts.' },
+        { label: 'Campaign API', does: 'The campaign is saved, then scheduled to run now or later.' },
+        { label: 'Worker tick', does: 'A timed job picks the next contacts to call, within the campaign’s limits.' },
+        { label: 'Gemini Live call', does: 'Gemini Live listens and speaks as the agent.' },
+        { label: 'Phone network', does: 'Twilio or Plivo carries the call audio to and from the person’s phone.' },
+        { label: 'Post-call extraction', does: 'Gemini reads the transcript and pulls out the answers needed.' },
+        { label: 'Customer webhook', does: 'Those answers are sent to the customer’s own system.' },
       ],
       stores: ['PostgreSQL', 'Redis'],
     },
@@ -399,34 +399,6 @@ private fun bisect(
       action: {
         narrative:
           'I built a FastAPI + React platform where each agent is a JSON config plus a folder of RAG documents. A prompt generator turns that config into the full system prompt and the inbound/outbound greetings. Calls stream over a WebSocket to Gemini Live, with separate Twilio and Plivo handlers behind one interface and a browser channel for testing without burning call minutes; transcripts are written back into each agent’s conversation store. An external REST API exposes agent creation and call placement, so other products consume the platform instead of forking it. Most of the work was production reliability: fixing outbound-call routing, adding reconnect handling for Gemini 1006 socket drops, tightening goodbye detection so calls end cleanly, and tracing a Docker TLS failure to NAT hairpinning on a self-hosted domain.',
-        samples: [
-          {
-            filename: 'voice-agent-core-engine/backend/src/gemini_live/client.py',
-            language: 'Python',
-            code: `# One Gemini Live session per phone call: audio in, audio out, text alongside.
-while True:
-    config = self._live_config(include_language_code=include_language_code)
-    connected = False
-    try:
-        async with self.client.aio.live.connect(model=self.model, config=config) as session:
-            connected = True
-            await _maybe_call(session_open_callback)
-            event_queue: asyncio.Queue = asyncio.Queue()
-            tasks = [
-                asyncio.create_task(self._send_audio_loop(session, audio_input_queue, event_queue)),
-                asyncio.create_task(self._send_text_loop(session, text_input_queue, event_queue)),
-                asyncio.create_task(self._receive_loop(session, event_queue, audio_output_callback, audio_interrupt_callback)),
-            ]
-            # ... stream events until the call ends, then cancel the tasks
-    except Exception as exc:
-        if not connected and include_language_code and _language_code_rejected(exc):
-            # The 3.1 Live preview may refuse SpeechConfig.language_code:
-            # retry once without it so the PSTN call still connects.
-            include_language_code = False
-            continue
-        raise`,
-          },
-        ],
       },
       result: {
         narrative:
@@ -510,13 +482,13 @@ while True:
     diagram: {
       title: 'A voice answer on WhatsApp, end to end',
       steps: [
-        { label: 'WhatsApp webhook', detail: 'routes/whatsapp_routes.py' },
-        { label: 'Session controller', detail: 'controllers/whatsapp/whatsapp_controller.py' },
-        { label: 'Speech to text', detail: 'services/google_stt_service.py' },
-        { label: 'Answer matching', detail: 'services/gemini_llm_service.py' },
-        { label: 'Next question', detail: 'services/survey_engine.py' },
-        { label: 'Text to speech', detail: 'services/tts_service.py' },
-        { label: 'Reply on WhatsApp', detail: 'services/whatsapp_api_service.py' },
+        { label: 'WhatsApp webhook' },
+        { label: 'Session controller' },
+        { label: 'Speech to text' },
+        { label: 'Answer matching' },
+        { label: 'Next question' },
+        { label: 'Text to speech' },
+        { label: 'Reply on WhatsApp' },
       ],
       stores: ['MongoDB'],
     },
@@ -539,30 +511,6 @@ while True:
       action: {
         narrative:
           'I built the system on the WhatsApp Business API: inbound voice notes are transcribed, auto-translated, and run through conditional survey logic that picks the next question, with the reply synthesised back in the farmer\u2019s language. Long option sets go out as WhatsApp Flows with pagination rather than unusable text menus, and option matching survives imperfect speech through fuzzy and semantic fallback matching. A React dashboard with an audio QC workflow and Excel export receives live call events over Socket.io. Two migrations did the most for the platform: I replaced the Node backend with FastAPI so Python is the single backend, and moved STT/TTS from Sarvam to Google Cloud behind a config-driven language registry \u2014 adding a locale is now a config row, not a deploy. Phone surveys route through the CortexCraft voice-agent platform, and Jenkins drives the build.',
-        samples: [
-          {
-            filename: 'backend-python/app/services/language_registry_service.py',
-            language: 'Python',
-            code: `# JSON defaults + MongoDB admin overrides, merged into one alias index.
-# Adding a language is a config row, not a deploy.
-for raw in config.get("languages") or []:
-    code = str(raw.get("code") or "").strip().lower()
-    if not code:
-        continue
-    merged = _apply_env_tts_overrides(raw)
-    if code in override_by_code:
-        merged = _deep_merge(merged, override_by_code[code])
-        merged["code"] = code
-
-    canonical = str(merged.get("canonicalName") or code).strip().lower()
-    profiles_by_iso[code] = merged
-    profiles_by_canonical[canonical] = merged
-
-    for alias in (code, canonical, str(merged.get("locale") or "").lower()):
-        if alias:
-            alias_to_iso[alias] = code`
-          },
-        ],
       },
       result: {
         narrative:
@@ -642,13 +590,13 @@ for raw in config.get("languages") or []:
     diagram: {
       title: 'A question, end to end',
       steps: [
-        { label: 'Chat UI', does: 'Someone types a question about a customer or a loan.', detail: 'frontend/src/api/chat.api.js' },
-        { label: 'Chat route', does: 'The server receives the question and hands it to the chat service.', detail: 'api/routes/chat.routes.js' },
-        { label: 'Embed question', does: 'The question becomes a list of numbers that captures its meaning.', detail: 'services/embedding.service.js' },
-        { label: 'Vector search', does: 'pgvector finds up to five customers, loans or chats closest in meaning.', detail: 'db/supabase/driver.js' },
-        { label: 'Graph enrichment', does: 'Neo4j adds what each match is linked to, such as who holds a loan.', detail: 'services/vector.service.js' },
-        { label: 'Customer profile', does: 'If the question is about one customer, their details and loans are added.', detail: 'services/chat.service.js' },
-        { label: 'Groq answer', does: 'The model writes a reply from the data collected above.', detail: 'services/llm.service.js' },
+        { label: 'Chat UI', does: 'Someone types a question about a customer or a loan.' },
+        { label: 'Chat route', does: 'The server receives the question and hands it to the chat service.' },
+        { label: 'Embed question', does: 'The question becomes a list of numbers that captures its meaning.' },
+        { label: 'Vector search', does: 'pgvector finds up to five customers, loans or chats closest in meaning.' },
+        { label: 'Graph enrichment', does: 'Neo4j adds what each match is linked to, such as who holds a loan.' },
+        { label: 'Customer profile', does: 'If the question is about one customer, their details and loans are added.' },
+        { label: 'Groq answer', does: 'The model writes a reply from the data collected above.' },
       ],
       stores: ['Neo4j', 'Supabase pgvector'],
     },

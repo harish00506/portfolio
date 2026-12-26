@@ -122,9 +122,9 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   agent, LeadCall, KisanVoice) without the company's permission. Never show StockSense's accuracy screen:
   that code scores the model on its own training rows.
 - **The flow on a case study reads top to bottom, one row per step.** Each step in `diagram.steps` has a
-  `label`, a `does` sentence in plain words and a `detail` (the source). Write `does` from the project's code,
-  in the order the code runs. A flow not yet
-  checked against the code shows names and sources only.
+  `label` and a `does` sentence in plain words, written from the project's code in the order it runs. No file
+  names. A flow not yet checked against the code shows step names only.
+- **Code samples only for projects with a public repository.** Employer code is never shown.
 - **Home page figures come from `homeProof` in `portfolio.js`,** which points at metrics the case studies
   already state. Never type a figure into `Hero.jsx`.
 - **A figure is something the work does or has, with a number.** No commit counts and no technology names in
