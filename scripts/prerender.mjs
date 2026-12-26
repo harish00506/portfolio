@@ -22,10 +22,11 @@
 //   2026-09-12 - Search titles/descriptions come from portfolio.js (metaTitle / metaDescription) with a
 //                length gate, BreadcrumbList on case studies, ProfilePage on /about, and a noindex 404.
 import { showcase } from '../src/data/showcase.js'
-import { readFile, writeFile, rm, mkdir } from 'node:fs/promises'
+import { readFile, writeFile, readdir, rm, mkdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
+import { ColourWorld } from '../src/lib/colourWorld.js'
 import { StructuredData } from './seo/structuredData.mjs'
 import { JournalFeed } from './seo/feed.mjs'
 import { ShareCardLinker, MANIFEST } from './seo/shareCards.mjs'
@@ -37,7 +38,7 @@ const templatePath = path.join(distDir, 'index.html')
 const ssrEntry = path.join(root, 'dist-ssr', 'entry-server.js')
 
 const { render } = await import(pathToFileURL(ssrEntry).href)
-const { site, profile, skills, projects, projectCategories, experience, education } = await import(
+const { site, profile, skills, projects, projectCategories, experience, education, worldFor } = await import(
   pathToFileURL(path.join(root, 'src', 'data', 'portfolio.js')).href
 )
 const { journalMeta, publishedEntries, plannedEntries } = await import(
@@ -260,6 +261,8 @@ function buildHtml(route, appHtml) {
   // Feed auto-discovery on every page, so a reader or tool pointed at any URL finds the journal feed.
   const feedLink = `<link rel="alternate" type="application/rss+xml" title="${escapeAttr(`${journalMeta.title} | ${profile.name}`)}" href="${JournalFeed.PATH}" />`
   html = html
+    // In the HTML itself, so a Rekhon page is green from its first paint and without JavaScript.
+    .replace('<html lang', worldFor(route) ? `<html class="${ColourWorld.className(worldFor(route))}" lang` : '<html lang')
     .replace('<div id="root"></div>', `<div id="root">${appHtml}</div>`)
     .replace('</head>', `    ${feedLink}\n    ${jsonLd}\n  </head>`)
   return html
@@ -345,6 +348,16 @@ if (docsMeta.form.length !== 4) {
 }
 if (docProblems.length) {
   throw new Error(`prerender: /rekhon/docs data is broken:\n  - ${docProblems.join('\n  - ')}`)
+}
+
+// A colour world's class name is built from data, so a CSS purge can drop it without any error: the page
+// would then say it is in the world and look like the rest of the site.
+const cssFiles = (await readdir(path.join(distDir, 'assets'))).filter((f) => f.endsWith('.css'))
+const css = (await Promise.all(cssFiles.map((f) => readFile(path.join(distDir, 'assets', f), 'utf8')))).join('')
+for (const { world } of projects.filter((p) => p.world)) {
+  if (!css.includes(`.${ColourWorld.className(world)}{`)) {
+    throw new Error(`prerender: the built CSS has no colours for .${ColourWorld.className(world)}`)
+  }
 }
 
 // --- run ------------------------------------------------------------------

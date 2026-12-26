@@ -14,7 +14,7 @@ import { existsSync } from 'node:fs'
 import path from 'node:path'
 
 // Bump when the card design changes, so every card's hash changes and the generator redraws them.
-export const CARD_DESIGN_VERSION = 2
+export const CARD_DESIGN_VERSION = 3
 
 // Where the cards are served from, and the manifest the prerender leaves for the generator.
 export const CARD_DIR = '/og'

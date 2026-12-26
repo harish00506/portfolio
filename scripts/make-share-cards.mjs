@@ -8,6 +8,7 @@
 // Usage:  npm run build && node scripts/make-share-cards.mjs && npm run build
 //         Set CHROME_BIN if Chrome is not on the PATH as google-chrome / chromium.
 // Changelog:
+//   2026-12-26 - Rekhon's pages get green cards, the rest carmine.
 //   2026-11-29 - Created.
 import { readFile, writeFile, readdir, rm, mkdir, mkdtemp } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
@@ -21,7 +22,10 @@ const root = path.resolve(fileURLToPath(import.meta.url), '../..')
 
 // Light-theme tokens from src/index.css, as make-og-image.py mirrors them. A palette change means
 // updating these too (CLAUDE.md §3).
-const PALETTE = { paper: '#f9fbfa', ink: '#101916', muted: '#526059', accent: '#0d5e46' }
+const PALETTES = {
+  site: { paper: '#fcfcfd', ink: '#121417', muted: '#5b6070', accent: '#b3223a' },
+  rekhon: { paper: '#eef8f3', ink: '#101916', muted: '#465852', accent: '#0d5e46' },
+}
 
 /** Escapes text for HTML. Input: any value. Output: string. */
 export function escapeHtml(value) {
@@ -42,13 +46,14 @@ export function titleSize(title) {
 /**
  * Renders share cards with headless Chrome.
  *
- * Input (constructor): { root } - the repository root; { site, profile } - from portfolio.js.
+ * Input (constructor): { root } - the repository root; { site, profile, worldFor } - from portfolio.js.
  */
 export class ShareCardRenderer {
-  constructor({ root, site, profile }) {
+  constructor({ root, site, profile, worldFor }) {
     this.root = root
     this.site = site
     this.profile = profile
+    this.worldFor = worldFor
     this.outDir = path.join(root, 'public', CARD_DIR)
   }
 
@@ -68,9 +73,10 @@ export class ShareCardRenderer {
 
   /**
    * The card as a standalone HTML page.
-   * Input: card - { title, label }. Output: HTML string, fonts and photo loaded from public/.
+   * Input: card - { route, title, label }; the route picks the palette. Output: HTML string, fonts and photo loaded from public/.
    */
-  html({ title, label }) {
+  html({ route, title, label }) {
+    const palette = PALETTES[this.worldFor(route) ?? 'site']
     const asset = (p) => pathToFileURL(path.join(this.root, 'public', p)).href
     const domain = new URL(this.site.url).host.replace(/^www\./, '')
     return `<!doctype html><html><head><meta charset="utf-8"><style>
@@ -78,15 +84,15 @@ export class ShareCardRenderer {
 @font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 400 700; font-display: block; src: url('${asset('fonts/atkinson-hyperlegible-next-normal-latin.woff2')}') format('woff2'); }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
-body { background: ${PALETTE.paper}; color: ${PALETTE.ink}; padding: 72px 84px 64px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Atkinson Hyperlegible Next', sans-serif; }
+body { background: ${palette.paper}; color: ${palette.ink}; padding: 72px 84px 64px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Atkinson Hyperlegible Next', sans-serif; }
 h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: ${titleSize(title)}px; line-height: 1.04; letter-spacing: -0.02em; max-width: 1000px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.label { margin-top: 26px; font-size: 30px; font-weight: 700; color: ${PALETTE.accent}; }
+.label { margin-top: 26px; font-size: 30px; font-weight: 700; color: ${palette.accent}; }
 .foot { display: flex; align-items: center; justify-content: space-between; }
 .who { display: flex; align-items: center; gap: 22px; }
 .who img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; }
 .name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 30px; }
-.role { font-size: 24px; color: ${PALETTE.muted}; margin-top: 2px; }
-.domain { font-size: 26px; color: ${PALETTE.muted}; }
+.role { font-size: 24px; color: ${palette.muted}; margin-top: 2px; }
+.domain { font-size: 26px; color: ${palette.muted}; }
 </style></head><body>
 <div><h1>${escapeHtml(title)}</h1><p class="label">${escapeHtml(label)}</p></div>
 <div class="foot"><div class="who"><img src="${asset(this.profile.photo.replace(/^\//, ''))}" alt=""><div><p class="name">${escapeHtml(this.profile.name)}</p><p class="role">${escapeHtml(this.profile.title)}</p></div></div><p class="domain">${escapeHtml(domain)}</p></div>
@@ -141,8 +147,8 @@ async function main() {
   const manifestPath = path.join(root, 'dist', MANIFEST)
   if (!existsSync(manifestPath)) throw new Error('make-share-cards: dist/share-cards.json not found; run `npm run build` first')
   const cards = JSON.parse(await readFile(manifestPath, 'utf8'))
-  const { site, profile } = await import(pathToFileURL(path.join(root, 'src', 'data', 'portfolio.js')).href)
-  const { drawn, removed } = await new ShareCardRenderer({ root, site, profile }).sync(cards)
+  const { site, profile, worldFor } = await import(pathToFileURL(path.join(root, 'src', 'data', 'portfolio.js')).href)
+  const { drawn, removed } = await new ShareCardRenderer({ root, site, profile, worldFor }).sync(cards)
   console.log(`make-share-cards: ${drawn.length} drawn, ${removed.length} removed, ${cards.length - drawn.length} already current`)
   if (drawn.length || removed.length) console.log('Rebuild (npm run build) so the pages link the new cards, and commit public/og/.')
 }

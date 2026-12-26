@@ -21,11 +21,12 @@ const size = { width: 461, height: 1000 }
  * The gallery.
  *
  * Input:  none — this is data.
- * Output: { title, intro, link: { to, label }, items[] }. Each item is
+ * Output: { title, world, intro, link: { to, label }, items[] }. Each item is
  *         { src, width, height, title, caption }; `caption` also serves as the image's alt text.
  */
 export const showcase = {
   title: 'Rekhon on screen',
+  world: 'rekhon', // its colours, wherever the gallery is shown
   intro:
     'Rekhon is my offline money app for Android. These are its current screens, recorded by the app\u2019s own tests with sample figures.',
   link: { to: '/rekhon', label: 'What the app does' },

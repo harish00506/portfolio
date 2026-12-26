@@ -1,12 +1,14 @@
 /**
  * Why: The motion helpers fail silently: a missed cleanup leaves an element shifted or a page stuck
  *      mid-transition, and no build step notices.
- * What: Tests for ViewTransitions and PointerEffects against small fakes, without a browser.
+ * What: Tests for ViewTransitions, PointerEffects and ColourWorld against small fakes, without a browser.
  * Result: The guards, the clean-up and the geometry are pinned.
  * Changelog: 2026-12-26 - Created.
  */
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { worldFor } from '../data/portfolio.js'
+import { ColourWorld } from './colourWorld.js'
 import { PointerEffects } from './pointerEffects.js'
 import { ViewTransitions } from './viewTransition.js'
 
@@ -84,4 +86,52 @@ test('leaving a magnetic element puts it back, and a missing label target hides 
   assert.equal(button.style.translate, '')
   effects.moveLabel(null, { x: 0, y: 0 })
   assert.equal(label.dataset.visible, undefined)
+})
+
+test('only Rekhon pages belong to the Rekhon world, with or without a trailing slash', () => {
+  for (const page of ['/works/rekhon', '/rekhon', '/rekhon/', '/rekhon/docs', '/rekhon/design']) {
+    assert.equal(worldFor(page), 'rekhon', page)
+  }
+  for (const page of ['/', '/works', '/works/kisanvoice-ai', '/journal', '/rekhon-other']) {
+    assert.equal(worldFor(page), null, page)
+  }
+})
+
+test('crossing a colour world is its own transition; moving inside one is not', () => {
+  assert.equal(ColourWorld.kind(null, 'rekhon'), 'world-enter')
+  assert.equal(ColourWorld.kind('rekhon', null), 'world-leave')
+  assert.equal(ColourWorld.kind('rekhon', 'rekhon'), 'page')
+  assert.equal(ColourWorld.kind(null, null), 'page')
+  assert.equal(ColourWorld.className(null), '')
+})
+
+test('a world opens at the click, and Back closes it at the same point', () => {
+  const world = new ColourWorld({ innerWidth: 1000, innerHeight: 800 })
+  assert.deepEqual(world.origin('world-leave', true), { x: 500, y: 0 })
+  world.noteClick({ detail: 1, clientX: 300, clientY: 400 })
+  assert.deepEqual(world.origin('world-enter', false), { x: 300, y: 400 })
+  world.noteClick({ detail: 1, clientX: 5, clientY: 5 })
+  assert.deepEqual(world.origin('world-leave', true), { x: 300, y: 400 })
+})
+
+test('a keyboard click uses the middle of the focused element, kept inside the window', () => {
+  const world = new ColourWorld({ innerWidth: 1000, innerHeight: 800 })
+  const target = { getBoundingClientRect: () => ({ left: 100, top: 700, width: 200, height: 400 }) }
+  world.noteClick({ detail: 0, clientX: 0, clientY: 0, target })
+  assert.deepEqual(world.origin('world-enter', false), { x: 200, y: 800 })
+})
+
+test('applying a world replaces the last one, keeps the theme and colours the browser bar', () => {
+  const classes = new Set(['dark', 'world-old'])
+  const root = { classList: Object.assign(classes, { remove: (...n) => n.forEach((x) => classes.delete(x)) }) }
+  const meta = { content: '' }
+  const world = new ColourWorld({
+    document: { documentElement: root, body: {}, querySelectorAll: () => [meta] },
+    getComputedStyle: () => ({ backgroundColor: 'rgb(1, 2, 3)' }),
+  })
+  world.apply('rekhon')
+  assert.deepEqual([...classes], ['dark', 'world-rekhon'])
+  assert.equal(meta.content, 'rgb(1, 2, 3)')
+  world.apply(null)
+  assert.deepEqual([...classes], ['dark'])
 })

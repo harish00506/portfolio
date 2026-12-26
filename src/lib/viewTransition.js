@@ -3,7 +3,8 @@
  *      both need the same guards: browsers without it, reduced motion, and cleaning up afterwards.
  * What: `ViewTransitions`, a small wrapper with one public method, `run`.
  * Result: The DOM update always happens; the animation around it is an extra when it is possible.
- * Changelog: 2026-12-26 - Created. Hand-written because React Router v6 only offers view transitions
+ * Changelog: 2026-12-26 - `origin`, for transitions that grow from a click.
+ *            2026-12-26 - Created. Hand-written because React Router v6 only offers view transitions
  *            through its data router, and this site uses BrowserRouter with a custom prerender.
  */
 
@@ -43,11 +44,12 @@ export class ViewTransitions {
    * Applies a DOM update, animated where possible.
    *
    * Input:  update - synchronous function that changes the DOM.
+   *         origin - optional { x, y }: where a world transition starts, as --origin-x / --origin-y.
    *         kind - written to <html data-transition> while it runs, so index.css can style each kind.
    *         morphIds - optional `data-morph` values; an element found on both sides moves between them.
    * Output: none. Only one element is ever named, because duplicate names abort the transition.
    */
-  run(update, { kind, morphIds = [] }) {
+  run(update, { kind, morphIds = [], origin = null }) {
     if (!this.canAnimate()) {
       update()
       return
@@ -57,7 +59,11 @@ export class ViewTransitions {
     const before = this.findMorph(morphIds)
     let after = null
     root.dataset.transition = kind
-    if (kind === 'page') root.dataset.navigated = 'true'
+    if (origin) {
+      root.style.setProperty('--origin-x', `${origin.x}px`)
+      root.style.setProperty('--origin-y', `${origin.y}px`)
+    }
+    if (kind !== 'filter') root.dataset.navigated = 'true'
     if (before) before.style.viewTransitionName = MORPH
 
     const transition = this.doc.startViewTransition(() => {

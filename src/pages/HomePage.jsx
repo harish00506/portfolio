@@ -45,7 +45,7 @@ export default function HomePage() {
       </Section>
 
       {/* Proof straight after the claims: what one of those projects looks like in use. */}
-      <Section id="on-screen" title={showcase.title} band>
+      <Section id="on-screen" title={showcase.title} band world={showcase.world}>
         <MediaShowcase showcase={showcase} />
       </Section>
 

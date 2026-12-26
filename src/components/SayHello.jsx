@@ -8,7 +8,7 @@
  * Changelog: 2026-09-12 - Created; replaces Contact.jsx and Footer.jsx.
  *            2026-11-29 - Dropped the arrow icons after the email address and "Back to top".
  *            2026-11-29 - "Back to top" and the email link are 44 px tall targets (were 20 and 28 px).
- *            2026-12-26 - Copy email button; the row's buttons are 44 px tall (were 40). The footer is a dark pine band.
+ *            2026-12-26 - Copy email button; the row's buttons are 44 px tall (were 40). The footer is a dark band.
  */
 import { FileText, Github, Linkedin } from 'lucide-react'
 import { Button } from '@/components/ui/button'

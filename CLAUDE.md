@@ -60,7 +60,7 @@ Routes live in `src/App.jsx` and nowhere else.
 
 ## 3. Stack (pinned: a swap needs a note in this file)
 
-React 18, Vite 5, **react-router-dom 6**, Tailwind CSS 3 + shadcn/ui (Pine Switchroom tokens) and
+React 18, Vite 5, **react-router-dom 6**, Tailwind CSS 3 + shadcn/ui (Switchroom tokens) and
 lucide-react. Ship no new dependency for what a few lines of the existing stack does.
 
 > **2026-09-12:** Editorial Light → **Switchboard**: Schibsted Grotesk / Atkinson Hyperlegible Next /
@@ -86,6 +86,11 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
 > and `.band`, a dark pine block for the gallery and footer. A palette change means updating `src/index.css`,
 > `docs/DESIGN.md`, `index.html` (`theme-color`), `make-og-image.py` and `make-share-cards.mjs` (bump
 > `CARD_DESIGN_VERSION`, then redraw).
+>
+> **2026-12-26:** Carmine is the site's colour again, at the owner's request, and pine is kept for Rekhon.
+> A project's `world` field gives its pages, its card and its share cards their own palette
+> (`.world-rekhon` in `src/index.css`), and crossing over has its own transition (`src/lib/colourWorld.js`,
+> `world-open` in `src/motion.css`). **Green appears nowhere but Rekhon**; that is what makes it mean something.
 
 ## 4. Styling
 

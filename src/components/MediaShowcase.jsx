@@ -11,6 +11,7 @@ import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { ColourWorld } from '../lib/colourWorld.js'
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
 
 /**
@@ -126,7 +127,7 @@ export default function MediaShowcase({ showcase }) {
           onKeyDown={onKeyDown}
           // Radix returns focus to a DialogTrigger; eight buttons share this dialog, so it has none.
           onCloseAutoFocus={() => openerRef.current?.focus()}
-          className="max-h-[94dvh] max-w-[min(94vw,52rem)] overflow-y-auto rounded-lg border-0 sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-8"
+          className={`${ColourWorld.className(showcase.world)} text-foreground max-h-[94dvh] max-w-[min(94vw,52rem)] overflow-y-auto rounded-lg border-0 sm:grid-cols-[auto_1fr] sm:gap-8 sm:p-8`}
         >
           <img
             key={current.src}

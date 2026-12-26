@@ -13,12 +13,14 @@
  *            (were 20 px tall) now give a 44 px hit area; Lighthouse's target-size audit failed them.
  *            2026-12-26 - The tag badges no longer sit above the card's link: clicking one did nothing.
  *            Pointer light and label, scroll reveal, and a title that travels to the case study.
+ *            2026-12-26 - A project with a colour world wears it on its card.
  *            2026-12-26 - `layout`: a wide lead card and a compact one for the home page.
  */
 import { Link } from 'react-router-dom'
 import { Github, Star } from 'lucide-react'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
+import { ColourWorld } from '../lib/colourWorld.js'
 
 /**
  * Project card. The stretched-link overlay makes the whole card clickable without invalid nested
@@ -39,7 +41,7 @@ import { cn } from '@/lib/utils'
 export default function ProjectCard({ project, headingLevel = 3, layout = 'full', className }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const lead = layout === 'lead'
-  const { slug, name, blurb, categories = [], highlights, tags, links = {}, featured, note, appPage, docsPage, cover } =
+  const { slug, name, blurb, categories = [], highlights, tags, links = {}, featured, note, appPage, docsPage, cover, world } =
     project
 
   return (
@@ -48,6 +50,8 @@ export default function ProjectCard({ project, headingLevel = 3, layout = 'full'
       style={{ '--card-name': `card-${slug}` }}
       className={cn(
         'reveal spotlight press filter-card group relative flex h-full flex-col overflow-hidden rounded-lg bg-card p-6 sm:p-8',
+        // A project with its own colours shows them here first, so its pages are no surprise.
+        world && [ColourWorld.className(world), 'bg-background'],
         lead && 'lg:p-12',
         lead && cover && 'lg:pr-[25rem]',
         className,
