@@ -179,7 +179,7 @@
         "Rupees are integer paise end to end, and a custom lint rule fails the build if a floating-point type holds an amount. Data is encrypted on device with no server.",
         "Open-source, offline personal finance app. Sole author, 349 of 350 commits, 60 Gradle modules, 355 test files. A one-way module graph keeps feature modules independent of each other, and the calculation engines are pure Kotlin with no Android imports, so they are testable without an emulator.",
         "Compose UI over immutable state, Hilt constructor injection throughout, and Room on SQLCipher with the database key held in the Android Keystore. On-device ML Kit OCR extracts receipt fields, and the SMS parser is built to refuse, resolving every ambiguous case to null.",
-        "30 deterministic engine modules compute every figure. A guardrail checks each number in the model's text against those results, then passes it, asks for a rewrite or refuses it."
+        "Every figure comes from deterministic engines, split across 30 modules. A guardrail checks each number in the model's text against those results, then passes it, asks for a rewrite or refuses it."
       ],
       "commits": "349 of 350",
       "timeline": "July 2026 to present",
@@ -739,36 +739,36 @@
     }
   ],
   "numbers": {
-    "60": [
-      "Rekhon"
-    ],
-    "822": [
-      "Rekhon"
-    ],
     "0.10": [
       "Rekhon"
     ],
-    "77": [
+    "60": [
       "Rekhon"
     ],
     "355": [
       "Rekhon"
     ],
-    "0.13": [
+    "77": [
+      "Rekhon"
+    ],
+    "822": [
       "Rekhon"
     ],
     "10": [
       "Rekhon",
       "KisanVoice AI"
     ],
+    "0.13": [
+      "Rekhon"
+    ],
     "11": [
       "Rekhon"
     ],
-    "349": [
+    "350": [
       "Rekhon",
       "Rekhon (commits)"
     ],
-    "350": [
+    "349": [
       "Rekhon",
       "Rekhon (commits)"
     ],
@@ -782,21 +782,21 @@
       "CortexCraft Voice Agent",
       "profile.about"
     ],
-    "589": [
-      "CortexCraft Voice Agent",
-      "CortexCraft Voice Agent (commits)",
-      "Software Developer at CortexCraft.ai"
-    ],
     "626": [
       "CortexCraft Voice Agent",
       "CortexCraft Voice Agent (commits)",
       "Software Developer at CortexCraft.ai"
     ],
-    "75": [
+    "589": [
+      "CortexCraft Voice Agent",
       "CortexCraft Voice Agent (commits)",
       "Software Developer at CortexCraft.ai"
     ],
     "67": [
+      "CortexCraft Voice Agent (commits)",
+      "Software Developer at CortexCraft.ai"
+    ],
+    "75": [
       "CortexCraft Voice Agent (commits)",
       "Software Developer at CortexCraft.ai"
     ],
@@ -814,28 +814,28 @@
       "KisanVoice AI (commits)",
       "Software Developer at CortexCraft.ai"
     ],
-    "16": [
-      "Zentrax",
-      "Zentrax (commits)"
-    ],
     "12": [
       "Zentrax",
       "Zentrax (commits)",
       "Demand Forecasting System"
     ],
-    "159": [
-      "AI Personal CFO and Talo"
+    "16": [
+      "Zentrax",
+      "Zentrax (commits)"
     ],
-    "199": [
+    "159": [
       "AI Personal CFO and Talo"
     ],
     "34": [
       "AI Personal CFO and Talo"
     ],
-    "800": [
-      "Dental Clinic AI Assistant"
+    "199": [
+      "AI Personal CFO and Talo"
     ],
     "004": [
+      "Dental Clinic AI Assistant"
+    ],
+    "800": [
       "Dental Clinic AI Assistant"
     ],
     "100": [
@@ -850,16 +850,19 @@
     "21": [
       "Lendly, lending platform backend"
     ],
-    "500": [
+    "36": [
       "Demand Forecasting System"
     ],
     "150": [
       "Demand Forecasting System"
     ],
-    "36": [
+    "500": [
       "Demand Forecasting System"
     ],
     "48": [
+      "Demand Forecasting System"
+    ],
+    "10%": [
       "Demand Forecasting System"
     ],
     "16.6%": [
@@ -868,13 +871,10 @@
     "18.7%": [
       "Demand Forecasting System"
     ],
-    "10%": [
-      "Demand Forecasting System"
-    ],
-    "28": [
+    "14": [
       "Inventory & Sales Prediction"
     ],
-    "14": [
+    "28": [
       "Inventory & Sales Prediction"
     ]
   },
