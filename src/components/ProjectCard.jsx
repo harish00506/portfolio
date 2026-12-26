@@ -11,6 +11,8 @@
  *            after the inner links, and categories joined with commas instead of middle dots.
  *            2026-11-29 - Tap targets: the GitHub icon (was 18 x 18 px) and the two inner links
  *            (were 20 px tall) now give a 44 px hit area; Lighthouse's target-size audit failed them.
+ *            2026-12-26 - The tag badges no longer sit above the card's link: clicking one did nothing.
+ *            Pointer light and label, scroll reveal, and a title that travels to the case study.
  */
 import { Link } from 'react-router-dom'
 import { Github, Star } from 'lucide-react'
@@ -38,21 +40,24 @@ export default function ProjectCard({ project, headingLevel = 3, className }) {
 
   return (
     <article
+      data-spotlight
+      style={{ '--card-name': `card-${slug}` }}
       className={cn(
-        'group relative flex h-full flex-col overflow-hidden rounded-lg bg-card p-6 sm:p-8',
+        'reveal spotlight press filter-card group relative flex h-full flex-col overflow-hidden rounded-lg bg-card p-6 sm:p-8',
         className,
       )}
     >
       {/* Stretched link: makes the entire card clickable to the detail page. */}
       <Link
         to={`/works/${slug}`}
+        data-cursor="Read case study"
         aria-label={`${name}, view case study`}
         className="absolute inset-0 z-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       />
 
       {/* Title first; the categories and the featured mark sit under it as one plain line. */}
       <div className="flex items-start justify-between gap-4">
-        <Heading className="display text-[1.75rem] font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
+        <Heading data-morph={`/works/${slug}`} className="display text-[1.75rem] font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
           {name}
         </Heading>
         {links.github && (
@@ -121,7 +126,7 @@ export default function ProjectCard({ project, headingLevel = 3, className }) {
 
       <div className="mt-auto flex flex-wrap items-center gap-1.5 pt-6">
         {tags.slice(0, 5).map((t) => (
-          <Badge key={t} variant="tech" className="relative z-10">
+          <Badge key={t} variant="tech">
             {t}
           </Badge>
         ))}

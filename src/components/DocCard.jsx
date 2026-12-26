@@ -32,7 +32,7 @@ export default function DocCard({ doc, form }) {
   const hidden = [doc.why, doc.like, doc.inside]
 
   return (
-    <Card className="flex h-full flex-col border-0 bg-secondary p-6 transition-transform duration-300 hover:-translate-y-1 sm:p-7">
+    <Card className="reveal flex h-full flex-col border-0 bg-secondary p-6 transition-[translate] duration-300 hover:[translate:0_-4px] sm:p-7">
       <div>
         <h3 className="display text-balance text-xl font-bold leading-tight text-foreground">
           {doc.title}

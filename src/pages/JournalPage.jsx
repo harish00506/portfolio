@@ -15,6 +15,7 @@ import { journalMeta, publishedEntries, plannedEntries } from '../data/journal.j
  *            parts reveal in sequence. Restyle: real h2s, planned entries on a tone step instead
  *            of a dashed rule, full-ink summaries.
  *            2026-11-29 - Scroll reveals removed.
+ *            2026-12-26 - Entries reveal on scroll again, in CSS (src/motion.css).
  */
 
 /** Renders an ISO day as e.g. "25 Jul 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
@@ -37,12 +38,12 @@ function formatDay(iso) {
 function PublishedRow({ entry }) {
   const { slug, title, date, summary, tags = [], compiled } = entry
   return (
-    <li>
+    <li className="reveal">
         <Link
           to={`/journal/${slug}`}
           className="group block rounded-sm py-7 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
-          <h3 className="display max-w-[30ch] text-balance text-2xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary sm:text-3xl">
+          <h3 data-morph={`/journal/${slug}`} className="display max-w-[30ch] text-balance text-2xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary sm:text-3xl">
             {title}
           </h3>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">

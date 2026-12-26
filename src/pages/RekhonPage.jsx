@@ -22,6 +22,7 @@ import { getProjectBySlug, projectPages } from '../data/portfolio.js'
  *            2026-11-29 - Scroll reveals removed; every block renders in place.
  *            2026-11-29 - ProjectSubNav at the top replaces the "How it was built" and "The documents" buttons.
  *            2026-11-29 - The contents box is the shared OnThisPage component.
+ *            2026-12-26 - The sections around the prose reveal on scroll (src/motion.css); the prose does not.
  */
 export default function RekhonPage() {
   const entries = publishedEntriesForProject('rekhon')
@@ -52,7 +53,7 @@ export default function RekhonPage() {
         </header>
 
         {/* Facts table: scannable for a reader, and the source of the structured data. */}
-        <section aria-labelledby="facts-title" className="mt-14">
+        <section aria-labelledby="facts-title" className="reveal mt-14">
           <h2 id="facts-title" className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
             At a glance
           </h2>
@@ -91,7 +92,7 @@ export default function RekhonPage() {
 
         {/* The documents are the project's least visible asset and the thing a reviewer asks for
             first, so they get a callout rather than only a header button. */}
-        <section aria-labelledby="docs-title" className="mt-20 bg-secondary p-6 sm:p-8">
+        <section aria-labelledby="docs-title" className="reveal mt-20 bg-secondary p-6 sm:p-8">
           <h2
             id="docs-title"
             className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl"
@@ -118,7 +119,7 @@ export default function RekhonPage() {
         </section>
 
         {/* FAQ: visible answers, and the FAQPage structured data is generated from the same data. */}
-        <section aria-labelledby="faq-title" className="mt-20">
+        <section aria-labelledby="faq-title" className="reveal mt-20">
           <h2
             id="faq-title"
             className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
@@ -136,7 +137,7 @@ export default function RekhonPage() {
         </section>
 
         {entries.length > 0 && (
-          <section aria-labelledby="writing-title" className="mt-20">
+          <section aria-labelledby="writing-title" className="reveal mt-20">
             <h2
               id="writing-title"
               className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"

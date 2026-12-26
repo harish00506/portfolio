@@ -29,14 +29,14 @@ export default function ProjectPager({ prev, next }) {
         <span className={directionClass}>
           Previous
         </span>
-        <span className={nameClass}>{prev.name}</span>
+        <span data-morph={`/works/${prev.slug}`} className={nameClass}>{prev.name}</span>
       </Link>
 
       <Link to={`/works/${next.slug}`} className={`${cardClass} sm:text-right`}>
         <span className={`${directionClass} sm:justify-end`}>
           Next
         </span>
-        <span className={nameClass}>{next.name}</span>
+        <span data-morph={`/works/${next.slug}`} className={nameClass}>{next.name}</span>
       </Link>
     </nav>
   )

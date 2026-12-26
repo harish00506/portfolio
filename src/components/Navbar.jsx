@@ -6,6 +6,7 @@
  *         and puts the theme toggle beside the menu button on small screens.
  * Changelog: 2026-09-12 - Added ThemeToggle on desktop and mobile for the Switchboard dark mode.
  *            2026-11-29 - The logo link gives a 44 px hit area (the HG mark alone was 32 px).
+ *            2026-12-26 - `site-nav` keeps the bar still while pages change beneath it.
  */
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -57,7 +58,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+      className={`site-nav fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         scrolled
           ? 'bg-background'
           : 'bg-transparent'

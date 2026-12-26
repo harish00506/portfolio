@@ -8,7 +8,7 @@ export default function Experience() {
           order by position. The role leads, then the dates, then the bullets one by one. */}
       <div className="space-y-14">
         {experience.map((job, i) => (
-          <div key={`${job.company}-${i}`}>
+          <div key={`${job.company}-${i}`} className="reveal">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
                 <h3 className="display text-2xl font-medium text-foreground">
                   {job.role}

@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import { usePageTransition } from './hooks/usePageTransition.js'
 import Layout from './components/Layout.jsx'
 import HomePage from './pages/HomePage.jsx'
 import WorksPage from './pages/WorksPage.jsx'
@@ -12,8 +13,10 @@ import AboutPage from './pages/AboutPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 
 export default function App() {
+  // Trails the router's location while the old page is captured for the page transition.
+  const location = usePageTransition()
   return (
-    <Routes>
+    <Routes location={location}>
       <Route element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="works" element={<WorksPage />} />

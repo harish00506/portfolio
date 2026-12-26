@@ -11,14 +11,16 @@
  *            `proseStagger` helpers. Blocks fading up as they scroll in is a stock template
  *            move; content is now simply there. It also retires the SSR `opacity:0` hazard
  *            that `data-reveal` existed to patch.
+ *            2026-12-26 - Scroll motion is back at the owner's request, as CSS only (src/motion.css):
+ *            the heading reveals and tinted sections open to full width. Nothing is hidden inline.
  */
 export default function Section({ id, title, children, className = '', alt = false, headingLevel = 2 }) {
   const Heading = headingLevel === 1 ? 'h1' : 'h2'
   return (
-    <section id={id} className={`section ${alt ? 'bg-secondary' : 'bg-background'} ${className}`}>
+    <section id={id} className={`section ${alt ? 'section-surface bg-secondary' : 'bg-background'} ${className}`}>
       <div className="container-x">
         {title && (
-          <header className="mb-10 sm:mb-14">
+          <header className="reveal mb-10 sm:mb-14">
             <Heading className="section-title max-w-[22ch] text-balance">{title}</Heading>
           </header>
         )}

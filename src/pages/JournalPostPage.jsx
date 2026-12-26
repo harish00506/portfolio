@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom'
 import { ExternalLink } from 'lucide-react'
 import ProseBlock from '../components/ProseBlock.jsx'
+import ReadingProgress from '../components/ReadingProgress.jsx'
 import OnThisPage from '../components/OnThisPage.jsx'
 import NotFoundPage from './NotFoundPage.jsx'
 import { Badge } from '@/components/ui/badge'
@@ -22,6 +23,7 @@ import { getProjectBySlug } from '../data/portfolio.js'
  *            2026-11-29 - Scroll reveals removed, and no arrows on the back and earlier/later links.
  *            2026-11-29 - The "Build journal" back link is a 44 px tall tap target.
  *            2026-11-29 - Reading time in the date line, and an "On this page" list for posts long enough to need one.
+ *            2026-12-26 - Reading progress bar; the title arrives from the list it was clicked in.
  */
 
 /** Renders an ISO day as e.g. "25 July 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
@@ -64,7 +66,8 @@ export default function JournalPostPage() {
   const minutes = readingMinutes(countWords([summary, body]))
 
   return (
-    <article className="pb-24 pt-28 sm:pt-32">
+    <article className="reading pb-24 pt-28 sm:pt-32">
+      <ReadingProgress />
       <div className="container-x">
         <Link
           to="/journal"
@@ -74,7 +77,7 @@ export default function JournalPostPage() {
         </Link>
 
         <header className="mt-10">
-          <h1 className="display rise max-w-[22ch] text-balance text-[clamp(1.875rem,6vw,4.25rem)] font-extrabold leading-[0.98] text-foreground">
+          <h1 data-morph={`/journal/${slug}`} className="display rise max-w-[22ch] text-balance text-[clamp(1.875rem,6vw,4.25rem)] font-extrabold leading-[0.98] text-foreground">
             {title}
           </h1>
           <p style={{ animationDelay: '0.06s' }} className="kicker rise mt-4">

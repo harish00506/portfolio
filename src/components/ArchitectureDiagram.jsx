@@ -22,7 +22,7 @@ export default function ArchitectureDiagram({ diagram }) {
   const { title, steps = [], stores = [] } = diagram
 
   return (
-    <figure className="bg-secondary p-5 sm:p-8">
+    <figure className="reveal bg-secondary p-5 sm:p-8">
       <figcaption className="display text-lg font-bold text-foreground sm:text-xl">{title}</figcaption>
 
       <ol

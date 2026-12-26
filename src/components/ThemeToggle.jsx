@@ -56,7 +56,7 @@ export default function ThemeToggle({ className }) {
       title={label}
       className={className}
     >
-      {theme === 'dark' ? <Sun /> : <Moon />}
+      {theme === 'dark' ? <Sun key="sun" className="icon-swap" /> : <Moon key="moon" className="icon-swap" />}
     </Button>
   )
 }
