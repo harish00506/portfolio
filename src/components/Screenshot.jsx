@@ -5,17 +5,18 @@
  * What: Figure for one project screenshot.
  * Result: The figure stays hidden until its image has actually loaded; a missing image renders nothing.
  * Changelog: 2026-09-12 - Hide until loaded, replacing the "Visual preview" placeholder frame.
+ *            2026-12-26 - Width and height set, so the page keeps its shape while images load.
  */
 import { useEffect, useRef, useState } from 'react'
 
 /**
  * Screenshot figure.
  *
- * Input:  shot - { src: string path under /public, caption?: string }.
+ * Input:  shot - { src: string path under /public, caption, width, height }.
  * Output: <figure>, hidden until the image loads.
  */
 export default function Screenshot({ shot }) {
-  const { src, caption } = shot
+  const { src, caption, width, height } = shot
   const imgRef = useRef(null)
   const [loaded, setLoaded] = useState(false)
 
@@ -34,9 +35,11 @@ export default function Screenshot({ shot }) {
       <img
         ref={imgRef}
         src={src}
+        width={width}
+        height={height}
         alt={caption || 'Project screenshot'}
         onLoad={() => setLoaded(true)}
-        className="w-full object-cover"
+        className="h-auto w-full"
       />
       {caption && (
         <figcaption className="px-4 py-2.5 text-sm text-muted-foreground">

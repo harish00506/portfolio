@@ -15,6 +15,7 @@
  *            Pointer light and label, scroll reveal, and a title that travels to the case study.
  *            2026-12-26 - A project with a colour world wears it on its card.
  *            2026-12-26 - `layout`: a wide lead card and a compact one for the home page.
+ *            2026-12-26 - `shot`: a screenshot across the top of the card.
  */
 import { Link } from 'react-router-dom'
 import { Github, Star } from 'lucide-react'
@@ -32,13 +33,14 @@ import { ColourWorld } from '../lib/colourWorld.js'
  *         section <h2> comes between (the home page). Mirrors Section's own `headingLevel` prop.
  *         layout - 'full' (/works), 'lead' (wide, two columns: the home page's first project) or
  *         'compact' (no highlights, so the home page can be scanned; the case study has them).
+ *         shot - optional { src, width, height } from screenshots.js, shown across the top.
  *         className - extra classes for the grid cell, e.g. a column span.
  * Output: <article>.
  * Changelog: 2026-10-24 - headingLevel added; /works went <h1> straight to <h3>, leaving a hole in
  *            the screen-reader outline.
  *            2026-11-29 - forwardRef, motion and `delay` removed with the scroll reveal.
  */
-export default function ProjectCard({ project, headingLevel = 3, layout = 'full', className }) {
+export default function ProjectCard({ project, headingLevel = 3, layout = 'full', shot, className }) {
   const Heading = headingLevel === 2 ? 'h2' : 'h3'
   const lead = layout === 'lead'
   const { slug, name, blurb, categories = [], highlights, tags, links = {}, featured, note, appPage, docsPage, cover, world } =
@@ -76,6 +78,19 @@ export default function ProjectCard({ project, headingLevel = 3, layout = 'full'
           loading="lazy"
           decoding="async"
           className="pointer-events-none absolute right-12 top-12 hidden w-72 rounded-lg ring-1 ring-border transition-transform duration-500 group-hover:-translate-y-3 motion-reduce:transition-none lg:block"
+        />
+      )}
+
+      {/* The case study repeats this picture with its caption, so here it is decorative. */}
+      {shot && (
+        <img
+          src={shot.src}
+          alt=""
+          width={shot.width}
+          height={shot.height}
+          loading="lazy"
+          decoding="async"
+          className="pointer-events-none -mx-6 -mt-6 mb-6 aspect-[16/10] w-[calc(100%+3rem)] max-w-none border-b border-border object-cover object-top sm:-mx-8 sm:-mt-8 sm:w-[calc(100%+4rem)]"
         />
       )}
 
