@@ -13,7 +13,7 @@
 %          2026-08-22 - restructured around AI containment as the through-line.
 %            Guardrails and control moved to the first line of the profile and the
 %            top of Core Skills; projects reordered so the two strongest control
-%            exhibits (AI Personal CFO/Talo, LeadCall + review gate) lead.
+%            exhibits (Rekhon/Talo, LeadCall + review gate) lead.
 %            Rationale: human-in-the-loop governance is the most differentiated
 %            and hardest-to-fake asset here, and the target JDs name it outright.
 %          2026-08-22 - tightened margins, leading and section spacing to bring the
@@ -132,17 +132,16 @@ services, and automation scripts.
 % ----------------------------------------------------------------------
 \section{Selected Projects}
 
-\textbf{AI Personal CFO and Talo} \textit{Kotlin, Jetpack Compose, Hilt, Room/SQLCipher, ML Kit, Gemini Live}
+\textbf{Rekhon and Talo} \textit{Kotlin, Jetpack Compose, Hilt, Room/SQLCipher, ML Kit, Gemini Live}
 \begin{itemize}
-  \item Sole author, 159 commits, 34 Gradle modules, 199 test files. Twelve deterministic engines
-        compute every figure and the model is only permitted to explain them, on a written rule:
-        numbers from math, words from AI.
-  \item An output guardrail rewrites any number in model text that is absent from the tool result as
-        \texttt{[unverified]}. An MCP-style in-process tool host exposes the engines through a JSON
-        registry carrying \texttt{inputSchema}, \texttt{readOnlyHint} and \texttt{destructiveHint};
-        chat reads through the registry and never writes.
+  \item Rekhon, an open-source finance app: sole author, 349 of 350 commits, 60 Gradle modules, 355 test
+        files. Deterministic engines compute every figure; the model may only phrase it.
+  \item Its chat reaches data only through 16 registered tools: 14 read, 2 draft entries the user must
+        confirm. A guardrail checks every number in a reply and passes, returns or refuses it.
   \item On-device ML Kit OCR extracts receipt fields; the SMS parser is built to refuse, resolving
         every ambiguous case to null. Both are scored against frozen evaluation fixtures.
+  \item Talo, a voice-driven notes app: an MCP-style in-process tool host exposes 8 tools through a JSON
+        registry carrying \texttt{inputSchema}, \texttt{readOnlyHint} and \texttt{destructiveHint}.
 \end{itemize}
 
 \vspace{1pt}
