@@ -158,7 +158,8 @@
         "Coroutines / Flow",
         "Android Keystore",
         "Gradle",
-        "Room/SQLCipher"
+        "Room/SQLCipher",
+        "Coroutines/Flow"
       ],
       "claims": [
         "Every figure cites the rule id and version behind it, so an answer given months ago stays reproducible",
@@ -175,7 +176,10 @@
         "On-device encryption: SQLCipher keyed from the Android Keystore",
         "Capture pipeline: ML Kit receipt OCR and bank-SMS parsing behind revocable consent",
         "Sole author: 60 Gradle modules on a one-way dependency rule, with 3,822 automated tests across 355 files.",
-        "Rupees are integer paise end to end, and a custom lint rule fails the build if a floating-point type holds an amount. Data is encrypted on device with no server."
+        "Rupees are integer paise end to end, and a custom lint rule fails the build if a floating-point type holds an amount. Data is encrypted on device with no server.",
+        "Open-source, offline personal finance app. Sole author, 349 of 350 commits, 60 Gradle modules, 355 test files. A one-way module graph keeps feature modules independent of each other, and the calculation engines are pure Kotlin with no Android imports, so they are testable without an emulator.",
+        "Compose UI over immutable state, Hilt constructor injection throughout, and Room on SQLCipher with the database key held in the Android Keystore. On-device ML Kit OCR extracts receipt fields, and the SMS parser is built to refuse, resolving every ambiguous case to null.",
+        "30 deterministic engine modules compute every figure. A guardrail checks each number in the model's text against those results, then passes it, asks for a rewrite or refuses it."
       ],
       "commits": "349 of 350",
       "timeline": "July 2026 to present",
@@ -547,9 +551,6 @@
         "Sole author, 159 commits, 34 Gradle modules, 199 test files. Twelve deterministic engines compute every figure and the model is only permitted to explain them, on a written rule: numbers from math, words from AI.",
         "An output guardrail rewrites any number in model text that is absent from the tool result as [unverified]. An MCP-style in-process tool host exposes the engines through a JSON registry carrying inputSchema, readOnlyHint and destructiveHint; chat reads through the registry and never writes.",
         "On-device ML Kit OCR extracts receipt fields; the SMS parser is built to refuse, resolving every ambiguous case to null. Both are scored against frozen evaluation fixtures.",
-        "Sole author, 159 commits, 34 Gradle modules, 199 test files. A one-way module graph keeps feature modules independent of each other, and the calculation engines are pure Kotlin with no Android imports, so they are testable without an emulator.",
-        "Compose UI over immutable state, Hilt constructor injection throughout, and Room on SQLCipher with the database key held in the Android Keystore. On-device ML Kit OCR extracts receipt fields, and the SMS parser is built to refuse, resolving every ambiguous case to null.",
-        "Twelve deterministic engines compute every figure and the model is only permitted to explain them; an output guardrail rewrites any number absent from the tool result as [unverified].",
         "Sole author, 159 commits, 34 Gradle modules, 199 test files. An MCP-style in-process tool host exposes twelve deterministic engines through a JSON registry carrying inputSchema, readOnlyHint and destructiveHint; chat reads through the registry and never writes.",
         "An output guardrail rewrites any number in model text that is absent from the tool result as [unverified], on a written rule: numbers from math, words from AI. On-device ML Kit OCR and the SMS parser are both scored against frozen evaluation fixtures."
       ],
@@ -738,19 +739,19 @@
     }
   ],
   "numbers": {
-    "355": [
+    "60": [
       "Rekhon"
     ],
     "822": [
       "Rekhon"
     ],
-    "60": [
+    "0.10": [
       "Rekhon"
     ],
     "77": [
       "Rekhon"
     ],
-    "0.10": [
+    "355": [
       "Rekhon"
     ],
     "0.13": [
@@ -764,10 +765,15 @@
       "Rekhon"
     ],
     "349": [
+      "Rekhon",
       "Rekhon (commits)"
     ],
     "350": [
+      "Rekhon",
       "Rekhon (commits)"
+    ],
+    "30": [
+      "Rekhon"
     ],
     "1006": [
       "CortexCraft Voice Agent"
@@ -776,12 +782,12 @@
       "CortexCraft Voice Agent",
       "profile.about"
     ],
-    "626": [
+    "589": [
       "CortexCraft Voice Agent",
       "CortexCraft Voice Agent (commits)",
       "Software Developer at CortexCraft.ai"
     ],
-    "589": [
+    "626": [
       "CortexCraft Voice Agent",
       "CortexCraft Voice Agent (commits)",
       "Software Developer at CortexCraft.ai"
@@ -798,24 +804,24 @@
       "KisanVoice AI",
       "Software Developer at CortexCraft.ai"
     ],
-    "192": [
-      "KisanVoice AI",
-      "KisanVoice AI (commits)",
-      "Software Developer at CortexCraft.ai"
-    ],
     "172": [
       "KisanVoice AI",
       "KisanVoice AI (commits)",
       "Software Developer at CortexCraft.ai"
     ],
-    "12": [
-      "Zentrax",
-      "Zentrax (commits)",
-      "Demand Forecasting System"
+    "192": [
+      "KisanVoice AI",
+      "KisanVoice AI (commits)",
+      "Software Developer at CortexCraft.ai"
     ],
     "16": [
       "Zentrax",
       "Zentrax (commits)"
+    ],
+    "12": [
+      "Zentrax",
+      "Zentrax (commits)",
+      "Demand Forecasting System"
     ],
     "159": [
       "AI Personal CFO and Talo"
@@ -826,31 +832,31 @@
     "34": [
       "AI Personal CFO and Talo"
     ],
+    "800": [
+      "Dental Clinic AI Assistant"
+    ],
     "004": [
       "Dental Clinic AI Assistant"
     ],
     "100": [
       "Dental Clinic AI Assistant"
     ],
-    "800": [
-      "Dental Clinic AI Assistant"
-    ],
     "19": [
       "Dental Clinic AI Assistant"
-    ],
-    "21": [
-      "Lendly, lending platform backend"
     ],
     "3.5": [
       "Lendly, lending platform backend"
     ],
-    "36": [
-      "Demand Forecasting System"
+    "21": [
+      "Lendly, lending platform backend"
     ],
     "500": [
       "Demand Forecasting System"
     ],
     "150": [
+      "Demand Forecasting System"
+    ],
+    "36": [
       "Demand Forecasting System"
     ],
     "48": [
