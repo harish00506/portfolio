@@ -2,9 +2,12 @@ import { Link } from 'react-router-dom'
 import Hero from '../components/Hero.jsx'
 import Section from '../components/Section.jsx'
 import MediaShowcase from '../components/MediaShowcase.jsx'
+import ServiceList from '../components/ServiceList.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
+import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { featuredProjects, skills, profile } from '../data/portfolio.js'
+import { experience, featuredProjects, skills, profile } from '../data/portfolio.js'
+import { services } from '../data/services.js'
 import { showcase } from '../data/showcase.js'
 
 // A flat, de-duplicated set of headline skills for the snapshot row.
@@ -49,8 +52,17 @@ export default function HomePage() {
         <MediaShowcase showcase={showcase} />
       </Section>
 
+      {/* The other reader: somebody who wants something built, not somebody hiring. */}
+      <Section id="services" title={services.title}>
+        <p className="mb-10 max-w-[56ch] text-lg leading-relaxed text-foreground sm:text-xl">{services.intro}</p>
+        <ServiceList items={services.items} proofLabel={services.proofLabel} />
+        <Button size="lg" className="mt-10 h-12 w-full text-base sm:w-auto" data-magnetic asChild>
+          <a href={services.enquiry.href}>{services.enquiry.label}</a>
+        </Button>
+      </Section>
+
       {/* Snapshot: skills and about teaser, secondary content */}
-      <Section id="snapshot" title="About me">
+      <Section id="snapshot" title="Experience and skills">
         <div className="reveal grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
           <div>
             <p className="text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-relaxed">
@@ -65,6 +77,16 @@ export default function HomePage() {
           </div>
 
           <div>
+            <h3 className="display text-lg font-semibold text-foreground">Experience</h3>
+            <ul className="mb-10 mt-4 space-y-4">
+              {experience.map(({ role, company, period }) => (
+                <li key={company} className="leading-snug">
+                  <span className="block font-semibold text-foreground">{role}, {company}</span>
+                  <span className="block text-muted-foreground">{period}</span>
+                </li>
+              ))}
+            </ul>
+
             <h3 className="display text-lg font-semibold text-foreground">
               Core toolkit
             </h3>
