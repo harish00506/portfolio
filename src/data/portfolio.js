@@ -156,6 +156,8 @@ export const projects = [
     docsPage: '/rekhon/docs',
     // The design proposals. Same story, found by the same check after they were split out.
     designPage: '/rekhon/design',
+    // Its pages wear the app's green instead of the site's carmine: `.world-<name>` in src/index.css.
+    world: 'rekhon',
     details: {
       role: 'Sole author',
       team: 'Solo project',
@@ -938,6 +940,14 @@ export function projectPages(project) {
   ].filter(([to]) => to)
   if (!extra.length) return []
   return [{ to: `/works/${project.slug}`, label: 'Case study' }, ...extra.map(([to, label]) => ({ to, label }))]
+}
+
+// The colour world a page belongs to: a project's `world` on any of that project's pages, else null.
+// Why: one rule, so the prerendered HTML, the page transition and the share cards agree on the colour.
+// Input: pathname - string, with or without a trailing slash. Output: string or null.
+export function worldFor(pathname) {
+  const page = pathname.replace(/\/+$/, '') || '/'
+  return projects.find((p) => p.world && projectPages(p).some(({ to }) => to === page))?.world ?? null
 }
 
 export const education = {

@@ -124,11 +124,30 @@
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(1rem); } }
 
-[data-transition] .site-nav { view-transition-name: site-nav; }
+[data-transition='page'] .site-nav,
+[data-transition='filter'] .site-nav { view-transition-name: site-nav; }
 
 [data-transition='page']::view-transition-old(root) { animation: page-out 120ms ease-in both; }
 [data-transition='page']::view-transition-new(root) {
   animation: page-in 280ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+/* Into Rekhon: its page, already green, opens as a circle from the point that was clicked. Out again:
+   the green page closes on that point and the site is underneath. The bar at the top is part of the
+   picture here, so the whole window changes colour together. */
+@keyframes world-open {
+  from { clip-path: circle(0 at var(--origin-x) var(--origin-y)); }
+  to { clip-path: circle(150vmax at var(--origin-x) var(--origin-y)); }
+}
+
+[data-transition^='world']::view-transition-old(root),
+[data-transition^='world']::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+[data-transition='world-enter']::view-transition-new(root) {
+  animation: world-open 700ms cubic-bezier(0.4, 0, 0.3, 1) both;
+}
+[data-transition='world-leave']::view-transition-old(root) {
+  z-index: 1;
+  animation: world-open 480ms cubic-bezier(0.3, 0, 0.6, 1) reverse both;
 }
 
 /* The clicked project's title travels to the case study's heading, and back. */

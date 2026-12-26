@@ -4,13 +4,13 @@
 Why:  site.ogImage has always pointed at /og-image.png and the file never existed, so
       every LinkedIn, X, Slack and WhatsApp share of the portfolio rendered a blank card.
 What: Composites the share card from the site's own theme tokens and profile photo.
-Result: A 1200x630 PNG matching the light Pine Switchroom palette, written to public/.
+Result: A 1200x630 PNG matching the light carmine palette, written to public/.
 Changelog:
   2026-08-21 - Created.
   2026-09-12 - Role lines retitled to Agentic AI & Automation Engineer to match profile.title.
   2026-09-12 - Switchboard palette (carmine accent) and grotesque font stand-ins.
   2026-10-01 - Domain follows site.url (harishg.com); fonts resolve on Linux as well as Windows.
-  2026-12-26 - Pine Switchroom palette.
+  2026-12-26 - Bricolage faces; pine for a day, then carmine again.
 
 Fonts fall back to whichever local faces match the site's roles, because the
 Google-hosted originals (Bricolage Grotesque, Atkinson Hyperlegible Next, Martian Mono)
@@ -23,11 +23,11 @@ from PIL import Image, ImageDraw, ImageFont
 W, H = 1200, 630
 
 # Theme tokens read from src/index.css (light theme).
-PAPER = (249, 251, 250)      # --background  #f9fbfa
-INK = (16, 25, 22)           # --foreground  #101916
-MUTED = (82, 96, 91)         # --muted-foreground #52605b
-BORDER = (215, 224, 219)     # --border      #d7e0db
-ACCENT = (13, 94, 70)        # --primary     #0d5e46 (pine)
+PAPER = (252, 252, 253)      # --background  #fcfcfd
+INK = (18, 20, 23)           # --foreground  #121417
+MUTED = (91, 96, 112)        # --muted-foreground #5b6070
+BORDER = (227, 229, 234)     # --border      #e3e5ea
+ACCENT = (179, 34, 58)       # --primary     #b3223a (carmine)
 
 # One entry per text role, most faithful face first. The card is generated from
 # whichever machine is at hand, so each role lists its Windows face and its Linux
