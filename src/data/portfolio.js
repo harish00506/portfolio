@@ -456,11 +456,11 @@ private fun bisect(
     featured: true,
     metaTitle: 'KisanVoice AI: Multilingual Voice Surveys',
     metaDescription:
-      'WhatsApp voice surveys for farmers in 24 locales, 10 of them Indian, on FastAPI with Google speech-to-text, text-to-speech and Gemini answer matching.',
+      'Farmer surveys in 24 locales, 10 of them Indian: by voice on an AI phone call, or by text, buttons and forms on WhatsApp. Built on FastAPI and Gemini.',
     categories: ['AI', 'Full-Stack'],
     note: 'Deployed, built at CortexCraft.ai',
     blurb:
-      'WhatsApp survey platform that lets farmers answer by voice in their own language. A config-driven language registry covers 24 locales (10 Indian) over Google STT/TTS, with WhatsApp Flows for long option sets, phone-call surveys through the voice-agent platform, and a real-time admin dashboard.',
+      'Survey platform that reaches farmers on WhatsApp and lets them answer in their own language: by voice on a phone call run by the voice-agent platform, or by text, buttons and forms in the chat. A config-driven language registry covers 24 locales (10 Indian), and admins follow calls on a real-time dashboard.',
     highlights: [
       '24 locales from a config-driven registry, 10 of them Indian, with no redeploy to add one',
       'Migrated the platform off a Node backend and off Sarvam onto FastAPI + Google STT/TTS',
@@ -480,15 +480,15 @@ private fun bisect(
       ],
     },
     diagram: {
-      title: 'A voice answer on WhatsApp, end to end',
+      title: 'A phone survey, end to end',
       steps: [
-        { label: 'WhatsApp webhook' },
-        { label: 'Session controller' },
-        { label: 'Speech to text' },
-        { label: 'Answer matching' },
-        { label: 'Next question' },
-        { label: 'Text to speech' },
-        { label: 'Reply on WhatsApp' },
+        { label: 'WhatsApp chat', does: 'The farmer picks a language and asks for a phone call.' },
+        { label: 'Survey session', does: 'A session is opened for that farmer and that survey.' },
+        { label: 'Outbound call', does: 'The CortexCraft voice agent rings the farmer.' },
+        { label: 'Conversation', does: 'It asks the survey questions one at a time, in the farmer’s language.' },
+        { label: 'Transcript', does: 'When the call ends, KisanVoice collects the transcript.' },
+        { label: 'Answer extraction', does: 'Gemini picks out the answer to each question.' },
+        { label: 'Saved response', does: 'The answers are stored like any other survey response.' },
       ],
       stores: ['MongoDB'],
     },
@@ -501,20 +501,20 @@ private fun bisect(
       headings: {
         situation: 'Why rural field surveys exclude the people they are meant to reach',
         task: 'Letting farmers answer a survey by voice, in their own language',
-        action: 'WhatsApp voice notes through Google STT and TTS across 24 locales',
-        result: 'A multilingual voice survey platform without the literacy barrier',
+        action: 'Voice surveys by phone, text and forms on WhatsApp, in 24 locales',
+        result: 'A multilingual survey platform with a spoken option',
       },
       situation:
         'Field surveys of rural farmers are slow, expensive and exclude people who cannot read or fill in forms. Enumerators travel village to village, and language barriers across regions make consistent data collection hard.',
       task:
-        'Build a platform that lets farmers answer surveys in their own language by voice over a channel they already use, WhatsApp, while giving administrators a real-time view of incoming responses and a way to verify audio quality.',
+        'Build a platform that lets farmers answer surveys in their own language by voice, starting from a channel they already use, WhatsApp, while giving administrators a real-time view of incoming responses and a way to verify audio quality.',
       action: {
         narrative:
-          'I built the system on the WhatsApp Business API: inbound voice notes are transcribed, auto-translated, and run through conditional survey logic that picks the next question, with the reply synthesised back in the farmer\u2019s language. Long option sets go out as WhatsApp Flows with pagination rather than unusable text menus, and option matching survives imperfect speech through fuzzy and semantic fallback matching. A React dashboard with an audio QC workflow and Excel export receives live call events over Socket.io. Two migrations did the most for the platform: I replaced the Node backend with FastAPI so Python is the single backend, and moved STT/TTS from Sarvam to Google Cloud behind a config-driven language registry \u2014 adding a locale is now a config row, not a deploy. Phone surveys route through the CortexCraft voice-agent platform, and Jenkins drives the build.',
+          'I built the system on the WhatsApp Business API. A farmer picks a language in the chat, then chooses how to answer. On a phone call, the CortexCraft voice-agent platform asks the questions aloud, and Gemini extracts the answers from the transcript. In the chat, they type, tap buttons or fill in WhatsApp Flows, which page through long option sets instead of sending unusable text menus. Conditional survey logic picks the next chat question, and typed answers are matched to the options even when the wording differs. A React dashboard with an audio QC workflow and Excel export receives live call events over Socket.io. Two migrations did the most for the platform: I replaced the Node backend with FastAPI so Python is the single backend, and moved STT/TTS from Sarvam to Google Cloud behind a config-driven language registry \u2014 adding a locale is now a config row, not a deploy. Jenkins drives the build.',
       },
       result: {
         narrative:
-          'A deployed multilingual survey platform that removes the literacy barrier. Farmers answer by voice in their own language and administrators verify responses as they arrive. 172 of the repository\u2019s 192 commits are mine, across a backend migration and an STT/TTS provider swap done without losing the running surveys.',
+          'A deployed multilingual survey platform that does not depend on farmers filling in a form. Farmers can speak their answers on a phone call or reply on WhatsApp, and administrators can review the responses. 172 of the repository\u2019s 192 commits are mine, across a backend migration and an STT/TTS provider swap done without losing the running surveys.',
         metrics: [
           { value: '24', label: 'locales set up for voice surveys' },
           { value: '10', label: 'of them Indian' },
