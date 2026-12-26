@@ -112,14 +112,8 @@ export const experience = [
 export const projectCategories = ['All', 'AI', 'Full-Stack', 'ML', 'Mobile']
 
 // Each project carries a STAR case study (Situation · Task · Action · Result).
-// Flagship projects additionally include `action.samples` (code) and
-// `action.screenshots`. Code samples are real excerpts from each project's repo,
-// trimmed for length.
-//
-// `action.screenshots` is currently empty everywhere on purpose. Three entries used to point at
-// /projects/<slug>/*.png while public/projects/ did not exist, so two live case studies served
-// 404s for every image. Add a screenshot back only once its file is in public/projects/<slug>/:
-//   screenshots: [{ src: '/projects/<slug>/<file>.png', caption: '<what it shows>' }]
+// Flagship projects additionally include `action.samples`: real excerpts from each project's
+// repo, trimmed for length. Screenshots live in screenshots.js, keyed by slug.
 export const projects = [
   {
     slug: 'rekhon',

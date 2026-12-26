@@ -12,10 +12,12 @@
  *            2026-11-29 - A project spanning several pages shows ProjectSubNav under "All work"; its app, documents and design buttons left the header.
  *            2026-11-29 - The result figures moved from the Result chapter to just under the header.
  *            2026-11-29 - Reading time in the category line, and an "On this page" list on case studies long enough to need one.
+ *            2026-12-26 - Screenshots come from src/data/screenshots.js.
  */
 import { Link, useParams } from 'react-router-dom'
 import { ExternalLink, Github } from 'lucide-react'
 import { projects, getProjectBySlug, projectPages } from '../data/portfolio.js'
+import { screenshotsFor } from '../data/screenshots.js'
 import { publishedEntriesForProject } from '../data/journal.js'
 import ArchitectureDiagram from '../components/ArchitectureDiagram.jsx'
 import CodeSample from '../components/CodeSample.jsx'
@@ -101,7 +103,7 @@ export default function ProjectDetailPage() {
   const headings = star.headings ?? {}
   const pages = projectPages(project)
   const samples = action.samples ?? []
-  const screenshots = action.screenshots ?? []
+  const screenshots = screenshotsFor(slug)
   const metrics = star.result?.metrics ?? []
   const { prev, next } = neighbours(slug)
 

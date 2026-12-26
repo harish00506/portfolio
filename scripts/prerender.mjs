@@ -22,6 +22,7 @@
 //   2026-09-12 - Search titles/descriptions come from portfolio.js (metaTitle / metaDescription) with a
 //                length gate, BreadcrumbList on case studies, ProfilePage on /about, and a noindex 404.
 import { showcase } from '../src/data/showcase.js'
+import { screenshots } from '../src/data/screenshots.js'
 import { readFile, writeFile, readdir, rm, mkdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -338,6 +339,14 @@ for (const item of showcase.items) {
   }
   if (!existsSync(path.join(distDir, item.src))) {
     docProblems.push(`showcase: no image at dist${item.src}`)
+  }
+}
+
+for (const [slug, shots] of Object.entries(screenshots)) {
+  if (!projects.some((p) => p.slug === slug)) docProblems.push(`screenshots: no project "${slug}"`)
+  for (const shot of shots) {
+    if (!shot.caption || !shot.width || !shot.height) docProblems.push(`screenshot ${shot.src}: needs caption, width and height`)
+    if (!existsSync(path.join(distDir, shot.src))) docProblems.push(`screenshots: no image at dist${shot.src}`)
   }
 }
 

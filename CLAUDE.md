@@ -117,6 +117,10 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   screenshot-test baselines in the `AI_personal_cfo` repository, never from the dated PDFs in
   `public/docs`; when the app's design changes, copy them again. The prerender fails if one is missing.
   A replaced image needs a new filename or a wait: `/media` gets the host's default cache.
+- **Project screenshots live in `src/data/screenshots.js`** and feed both the `/works` cards and the case studies.
+  Only the project's own code on sample data: no customer data, and no CortexCraft product screens (voice
+  agent, LeadCall, KisanVoice) without the company's permission. Never show StockSense's accuracy screen:
+  that code scores the model on its own training rows.
 - **Home page figures come from `homeProof` in `portfolio.js`,** which points at metrics the case studies
   already state. Never type a figure into `Hero.jsx`.
 - **A figure is something the work does or has, with a number.** No commit counts and no technology names in

@@ -2,7 +2,8 @@
  * Why: A reader comparing candidates needs the strongest work first, not ten equal cards.
  * What: /works: every project, in two groups (main, then smaller and earlier), with a category filter.
  * Result: The main projects read in full; the rest are there for anyone who wants depth.
- * Changelog: 2026-12-26 - Two groups, and the copy moved to `worksPage` in portfolio.js.
+ * Changelog: 2026-12-26 - Cards show a screenshot where the project has one.
+ *            2026-12-26 - Two groups, and the copy moved to `worksPage` in portfolio.js.
  */
 import { flushSync } from 'react-dom'
 import { useMemo, useState } from 'react'
@@ -11,6 +12,7 @@ import ProjectCard from '../components/ProjectCard.jsx'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { viewTransitions } from '@/lib/viewTransition'
 import { projects, projectCategories, worksPage } from '../data/portfolio.js'
+import { screenshotsFor } from '../data/screenshots.js'
 
 export default function WorksPage() {
   const [filter, setFilter] = useState('All')
@@ -56,7 +58,7 @@ export default function WorksPage() {
             </h2>
             <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {group.map((project) => (
-                <ProjectCard key={project.slug} project={project} layout={layout} />
+                <ProjectCard key={project.slug} project={project} layout={layout} shot={screenshotsFor(project.slug)[0] ?? project.cover} />
               ))}
             </div>
           </section>
