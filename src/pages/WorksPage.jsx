@@ -1,10 +1,16 @@
+/**
+ * Why: A reader comparing candidates needs the strongest work first, not ten equal cards.
+ * What: /works: every project, in two groups (main, then smaller and earlier), with a category filter.
+ * Result: The main projects read in full; the rest are there for anyone who wants depth.
+ * Changelog: 2026-12-26 - Two groups, and the copy moved to `worksPage` in portfolio.js.
+ */
 import { flushSync } from 'react-dom'
 import { useMemo, useState } from 'react'
 import Section from '../components/Section.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { viewTransitions } from '@/lib/viewTransition'
-import { projects, projectCategories } from '../data/portfolio.js'
+import { projects, projectCategories, worksPage } from '../data/portfolio.js'
 
 export default function WorksPage() {
   const [filter, setFilter] = useState('All')
@@ -20,19 +26,9 @@ export default function WorksPage() {
   }
 
   return (
-    <Section id="works" title="Everything I've built" className="pt-28 sm:pt-32" alt headingLevel={1}>
-      {/* The index had no prose at all, which left the page with nothing describing what these
-          projects are — for a reader skimming, or for a search engine deciding what it is about. */}
-      <p className="mb-10 max-w-[70ch] text-lg leading-relaxed text-foreground">
-        {projects.length} case studies, each with the problem it solved, the architecture behind it, code
-        from the repository and what actually shipped. The work spans AI engineering — Gemini Live
-        voice agents, RAG retrieval, tool-calling agents and output guardrails — alongside
-        full-stack platforms in FastAPI, Spring Boot and React, machine-learning forecasting, and
-        Android apps in Kotlin and Jetpack Compose.
-      </p>
+    <Section id="works" title={worksPage.title} className="pt-28 sm:pt-32" alt headingLevel={1}>
+      <p className="mb-10 max-w-[62ch] text-lg leading-relaxed text-foreground sm:text-xl">{worksPage.intro}</p>
 
-      {/* Filter tabs */}
-      <div>
       <Tabs value={filter} onValueChange={changeFilter} className="mb-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-full overflow-x-auto">
@@ -49,13 +45,23 @@ export default function WorksPage() {
           </span>
         </div>
       </Tabs>
-      </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {visible.map((project) => (
-          <ProjectCard key={project.slug} project={project} headingLevel={2} />
-        ))}
-      </div>
+      {worksPage.groups.map(({ id, title, layout, includes }) => {
+        const group = visible.filter(includes)
+        if (!group.length) return null
+        return (
+          <section key={id} aria-labelledby={`works-${id}`} className="mt-16 first-of-type:mt-0">
+            <h2 id={`works-${id}`} className="display mb-6 text-2xl font-bold text-foreground sm:text-3xl">
+              {title}
+            </h2>
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {group.map((project) => (
+                <ProjectCard key={project.slug} project={project} layout={layout} />
+              ))}
+            </div>
+          </section>
+        )
+      })}
     </Section>
   )
 }

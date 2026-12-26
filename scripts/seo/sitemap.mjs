@@ -49,6 +49,7 @@ export class Sitemap {
   lastmodFor(route) {
     if (route === '/') return this.lastCommitDate([DATA_FILE, 'src/pages/HomePage.jsx', 'src/components/Hero.jsx'])
     if (route === '/works') return this.lastCommitDate([DATA_FILE, 'src/pages/WorksPage.jsx'])
+    if (route === '/services') return this.lastCommitDate(['src/data/services.js', 'src/pages/ServicesPage.jsx'])
     if (route === '/about') return this.lastCommitDate([DATA_FILE, 'src/pages/AboutPage.jsx'])
     if (route === '/rekhon') return this.lastCommitDate(['src/data/rekhon.js', 'src/pages/RekhonPage.jsx'])
     if (route === '/rekhon/docs')

@@ -29,6 +29,7 @@ import ThemeToggle from './ThemeToggle.jsx'
 const links = [
   { to: '/', label: 'Home', end: true },
   { to: '/works', label: 'Work' },
+  { to: '/services', label: 'Services' },
   { to: '/journal', label: 'Journal' },
   { to: '/about', label: 'About' },
 ]

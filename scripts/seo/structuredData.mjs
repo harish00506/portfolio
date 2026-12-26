@@ -89,6 +89,17 @@ export class StructuredData {
     }
   }
 
+  /** One thing a client can ask for. Input: s - an item from services.js. Output: Service node. */
+  service(s) {
+    return {
+      '@type': 'Service',
+      name: s.title,
+      description: s.text,
+      url: this.abs('/services'),
+      provider: { '@id': this.personId() },
+    }
+  }
+
   /** One case study. Input: p - a project from portfolio.js. Output: SoftwareSourceCode node. */
   project(p) {
     return {

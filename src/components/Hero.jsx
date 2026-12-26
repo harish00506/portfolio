@@ -10,11 +10,13 @@
  *            2026-11-29 - No arrow icon on the primary button.
  *            2026-11-29 - Contact icons give a 44 px hit area (was 36) and sit 24 px apart, so the
  *            larger areas do not overlap.
+ *            2026-12-26 - A second way in, for clients, beside the line for employers.
  *            2026-12-26 - Parallax on the name and portrait, magnetic buttons (src/motion.css).
  *            2026-12-26 - Pine Switchroom: the name spans the page, the pitch and portrait sit under it,
  *            and three linked figures close the first screen.
  */
 import { FileText, Github, Linkedin, Mail } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { Button } from '@/components/ui/button'
 import ProofStrip from './ProofStrip.jsx'
 import { profile, experience, homeProof } from '../data/portfolio.js'
@@ -71,7 +73,14 @@ export default function Hero() {
             </div>
 
             <div {...riseDelay(0.32)} className="rise mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <p className="mr-2 basis-full text-base text-muted-foreground sm:basis-auto">{profile.availability}</p>
+              <p className="mr-2 basis-full text-base text-muted-foreground sm:basis-auto">{profile.availability}{' '}
+                <Link
+                  to="/services"
+                  className="rounded-sm font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {profile.clientPrompt}
+                </Link>
+              </p>
               {contactLinks.map(({ href, icon: Icon, label }) => (
                 <a
                   key={label}

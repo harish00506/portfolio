@@ -41,6 +41,7 @@ const { render } = await import(pathToFileURL(ssrEntry).href)
 const { site, profile, skills, projects, projectCategories, experience, education, worldFor } = await import(
   pathToFileURL(path.join(root, 'src', 'data', 'portfolio.js')).href
 )
+const { services } = await import(pathToFileURL(path.join(root, 'src', 'data', 'services.js')).href)
 const { journalMeta, publishedEntries, plannedEntries } = await import(
   pathToFileURL(path.join(root, 'src', 'data', 'journal.js')).href
 )
@@ -117,6 +118,16 @@ function metaFor(route) {
       description: `${profile.name}, ${profile.title} in ${sd.locality}: skills, experience at ${experience[0].company} and education.`,
       ogType: 'profile',
       ld: { '@context': 'https://schema.org', '@type': 'ProfilePage', url: abs('/about'), mainEntity: sd.person() },
+    }
+  }
+  if (route === '/services') {
+    const image = shareImage(route, { title: services.title, label: 'Android apps, web tools, AI assistants and automation' })
+    return {
+      image,
+      title: `${services.metaTitle} | ${profile.name}`,
+      description: services.metaDescription,
+      ogType: 'website',
+      ld: { '@context': 'https://schema.org', '@graph': services.items.map((s) => sd.service(s)) },
     }
   }
   if (route === '/rekhon') {
@@ -364,6 +375,7 @@ for (const { world } of projects.filter((p) => p.world)) {
 const routes = [
   '/',
   '/works',
+  '/services',
   '/about',
   ...projects.map((p) => `/works/${p.slug}`),
   '/rekhon',

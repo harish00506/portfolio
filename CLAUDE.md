@@ -119,6 +119,11 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   A replaced image needs a new filename or a wait: `/media` gets the host's default cache.
 - **Home page figures come from `homeProof` in `portfolio.js`,** which points at metrics the case studies
   already state. Never type a figure into `Hero.jsx`.
+- **A figure is something the work does or has, with a number.** No commit counts and no technology names in
+  `star.result.metrics`; commits go in `details`. A project with no such number has no `metrics` at all.
+- **`/services` is for clients, the rest for employers** (`src/data/services.js`). Each service needs a project
+  on this site as proof, and it offers nothing the employer sells (phone agents). No prices, times or
+  guarantees until the owner sets them.
 - **No stock AI-template patterns.** Specifically: no arrow icons on buttons or text links; arrows only
   where they show flow in a diagram, and chevrons on the gallery's previous / next buttons. No `·` between words (use
   commas or a colon). No label above a heading (an eyebrow); a `.kicker` goes under it. No step or

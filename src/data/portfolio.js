@@ -14,6 +14,7 @@ export const profile = {
   title: 'Agentic AI & Automation Engineer',
   tagline: 'I build voice agents, RAG pipelines and the Java, Python and JavaScript backends they run on.',
   availability: 'Open to AI, backend and full-stack roles.',
+  clientPrompt: 'Need an app built?',
   location: 'Bengaluru, India',
   metaDescription:
     'Harish G is an Agentic AI & Automation Engineer in Bengaluru building Gemini Live voice agents, tool-calling systems and RAG with Python, FastAPI and Java.',
@@ -22,7 +23,7 @@ export const profile = {
   resumeUrl: '/resume.pdf',
   photo: '/profile.jpg',
   contactNote:
-    'I am looking for AI engineering, backend or full-stack work. If you are hiring for one of those, or want to compare notes on voice agents or RAG, email me.',
+    'Hiring for AI, backend or full-stack work, or need an app or an automation built? Email me and tell me what you are working on.',
   socials: {
     github: 'https://github.com/harish00506/',
     linkedin: 'https://www.linkedin.com/in/harishgreddy/',
@@ -336,9 +337,9 @@ private fun bisect(
         narrative:
           'Fourteen epics are built and verified — foundation, onboarding and security, capture, categorisation and budgets, dashboard and export, wealth, goals, backup, the AI core engines, the advisor and chat, privacy hardening, release quality and expansion — at v0.13.9, with the most recent committed work dated 10 October 2026. Eleven account types roll up into a daily net-worth snapshot; credit cards carry their billing cycle and utilisation; loans amortise to the rupee; holdings carry dated lots and a money-weighted return. The source is public on purpose — the central claim is that nothing about your money leaves your device, and that is not something a store listing can prove.',
         metrics: [
-          { value: '349', label: 'of 350 commits authored' },
           { value: '3,822', label: 'tests across 355 files' },
-          { value: '60 modules', label: 'one-way dependency graph' },
+          { value: '11', label: 'account types in one net worth' },
+          { value: '60', label: 'modules, one-way dependencies' },
         ],
       },
     },
@@ -351,6 +352,7 @@ private fun bisect(
     metaDescription:
       'Gemini Live phone agents over Twilio and Plivo: campaign dispatch, post-call extraction and webhooks. 589 of 626 commits on the SaaS platform.',
     categories: ['AI'],
+    note: 'In production at CortexCraft.ai',
     blurb:
       'Production platform for building and running Gemini Live phone agents. It gives you a dashboard to configure them, Twilio and Plivo call handling, RAG document grounding, saved transcripts, and an external REST API so other products can drive calls.',
     highlights: [
@@ -436,9 +438,9 @@ while True:
         narrative:
           'One platform now backs several shipped products instead of several codebases. The multi-tenant lead dialer, KisanVoice’s phone surveys and client-specific agents all run on it, so a fix to the call pipeline reaches every one of them at once.',
         metrics: [
-          { value: '589', label: 'commits authored' },
+          { value: 'Live', label: 'phone agents in client deployments' },
           { value: '1 API', label: 'drives every product' },
-          { value: 'Live', label: 'in client deployments' },
+          { value: '132', label: 'pytest files gate each merge' },
         ],
       },
     },
@@ -451,6 +453,7 @@ while True:
     metaDescription:
       'Multi-tenant outbound-calling SaaS on a voice-agent platform, with Celery dial workers, pitch-document RAG and Excel lead import.',
     categories: ['AI', 'Full-Stack'],
+    note: 'Built at CortexCraft.ai',
     blurb:
       'Multi-tenant outbound-calling SaaS built on the voice-agent platform. Upload a lead list and a pitch document, and Celery workers dial through the platform API, sync transcripts back and keep each tenant’s leads and credentials apart.',
     highlights: [
@@ -478,11 +481,6 @@ while True:
       result: {
         narrative:
           'A lead list and a pitch document become a running campaign with per-call transcripts and an exportable call log, without the client operating any telephony of their own.',
-        metrics: [
-          { value: 'Multi-tenant', label: 'encrypted per-tenant keys' },
-          { value: 'Celery', label: 'dial + callback workers' },
-          { value: 'Excel', label: 'lead import + log export' },
-        ],
       },
     },
   },
@@ -494,6 +492,7 @@ while True:
     metaDescription:
       'WhatsApp voice surveys for farmers in 24 locales, 10 of them Indian, on FastAPI with Google speech-to-text, text-to-speech and Gemini answer matching.',
     categories: ['AI', 'Full-Stack'],
+    note: 'Deployed, built at CortexCraft.ai',
     blurb:
       'WhatsApp survey platform that lets farmers answer by voice in their own language. A config-driven language registry covers 24 locales (10 Indian) over Google STT/TTS, with WhatsApp Flows for long option sets, phone-call surveys through the voice-agent platform, and a real-time admin dashboard.',
     highlights: [
@@ -575,9 +574,9 @@ for raw in config.get("languages") or []:
         narrative:
           'A deployed multilingual survey platform that removes the literacy barrier. Farmers answer by voice in their own language and administrators verify responses as they arrive. 172 of the repository\u2019s 192 commits are mine, across a backend migration and an STT/TTS provider swap done without losing the running surveys.',
         metrics: [
-          { value: '24', label: 'locales configured' },
-          { value: '172', label: 'commits authored' },
-          { value: 'Node → FastAPI', label: 'backend migrated' },
+          { value: '24', label: 'locales set up for voice surveys' },
+          { value: '10', label: 'of them Indian' },
+          { value: '1 row', label: 'of config to add another' },
         ],
       },
     },
@@ -598,7 +597,7 @@ for raw in config.get("languages") or []:
       'FastAPI backend with React + Streamlit dashboards',
     ],
     tags: ['Python', 'FastAPI', 'LightGBM', 'Prophet', 'PostgreSQL', 'React', 'Streamlit', 'Docker'],
-    links: {},
+    links: { github: 'https://github.com/harish00506/Inventory_Prediction' },
     details: {
       team: 'Solo',
       timeline: 'February to April 2026',
@@ -622,11 +621,6 @@ for raw in config.get("languages") or []:
       result: {
         narrative:
           'A decision-support platform that converts raw sales history into actionable stocking policy, surfaced through interactive dashboards.',
-        metrics: [
-          { value: '2 models', label: 'LightGBM + Prophet' },
-          { value: 'EOQ / ABC', label: 'optimisation' },
-          { value: 'Interactive', label: 'forecast dashboards' },
-        ],
       },
     },
   },
@@ -646,7 +640,7 @@ for raw in config.get("languages") or []:
       'JWT + bcrypt authentication, with ADMIN-only admin and audit routes',
     ],
     tags: ['Node.js', 'Express', 'React', 'Neo4j', 'Supabase pgvector', 'Hugging Face', 'Groq', 'JWT'],
-    links: {},
+    links: { github: 'https://github.com/harish00506/BankChat-AI' },
     details: {
       team: 'Solo',
       timeline: 'January 2026',
@@ -709,11 +703,6 @@ async function semanticSearch(query, contentType = null, limit = 5) {
       result: {
         narrative:
           'A banking assistant whose answers carry the relationships behind them, not just the closest matching text.',
-        metrics: [
-          { value: 'Graph + Vector', label: 'hybrid retrieval' },
-          { value: 'Neo4j', label: 'relationship enrichment' },
-          { value: 'JWT + bcrypt', label: 'authentication' },
-        ],
       },
     },
   },
@@ -733,7 +722,7 @@ async function semanticSearch(query, contentType = null, limit = 5) {
       'The agent proposes and a human merges, so it never pushes to main',
     ],
     tags: ['Python', 'React', 'Vite', 'Jira API', 'GitHub API', 'LLM Agents'],
-    links: {},
+    links: { github: 'https://github.com/harish00506/jira_test_AI' },
     details: {
       team: 'Solo',
       timeline: 'January to February 2026',
@@ -756,11 +745,6 @@ async function semanticSearch(query, contentType = null, limit = 5) {
       result: {
         narrative:
           'Small tickets close as reviewable pull requests without a context switch, and every automated change is traceable to the issue that asked for it.',
-        metrics: [
-          { value: 'Ticket → PR', label: 'fully automated' },
-          { value: '1 branch', label: 'per ticket' },
-          { value: 'Human', label: 'stays the merge gate' },
-        ],
       },
     },
   },
@@ -780,7 +764,7 @@ async function semanticSearch(query, contentType = null, limit = 5) {
       'Real-time WebSocket monitoring dashboard',
     ],
     tags: ['Python', 'Whisper', 'MediaPipe', 'WebSocket', 'Ollama', 'Docker'],
-    links: {},
+    links: { github: 'https://github.com/harish00506/Zentrax' },
     details: {
       timeline: 'October 2025 to March 2026',
       commits: '12 of 16',
@@ -803,11 +787,6 @@ async function semanticSearch(query, contentType = null, limit = 5) {
       result: {
         narrative:
           'A fully local voice-and-gesture assistant that keeps data on-device while automating desktop tasks.',
-        metrics: [
-          { value: 'Local LLM', label: 'privacy-first (Ollama)' },
-          { value: 'Voice + Gesture', label: 'dual control' },
-          { value: 'Real-time', label: 'monitoring dashboard' },
-        ],
       },
     },
   },
@@ -827,7 +806,7 @@ async function semanticSearch(query, contentType = null, limit = 5) {
       'Task prioritisation and tracking in a Vite + TypeScript UI',
     ],
     tags: ['Java', 'Spring Boot', 'Vite', 'TypeScript', 'PostgreSQL'],
-    links: {},
+    links: { github: 'https://github.com/harish00506/task_tracker' },
     details: {
       timeline: 'May to July 2025',
       commits: '8 of 9',
@@ -850,11 +829,6 @@ async function semanticSearch(query, contentType = null, limit = 5) {
       result: {
         narrative:
           'A maintainable full-stack productivity app with a clean split between persistence and API contracts.',
-        metrics: [
-          { value: 'Spring Boot', label: 'REST API' },
-          { value: 'DTO-based', label: 'clean architecture' },
-          { value: 'PostgreSQL', label: 'persistent tracking' },
-        ],
       },
     },
   },
@@ -874,7 +848,7 @@ async function semanticSearch(query, contentType = null, limit = 5) {
       'Final project of my Internshala Android development training',
     ],
     tags: ['Kotlin', 'Jetpack Compose', 'Firebase'],
-    links: {},
+    links: { github: 'https://github.com/harish00506/grossory-app' },
     details: {
       team: 'Solo',
       timeline: 'June to July 2025',
@@ -898,11 +872,6 @@ async function semanticSearch(query, contentType = null, limit = 5) {
       result: {
         narrative:
           'A working Compose + Firebase grocery app, and the project where I learned MVVM on Android.',
-        metrics: [
-          { value: 'Compose', label: 'declarative UI' },
-          { value: 'Firebase', label: 'auth + realtime DB' },
-          { value: 'MVVM', label: 'architecture' },
-        ],
       },
     },
   },
@@ -911,12 +880,27 @@ async function semanticSearch(query, contentType = null, limit = 5) {
 // Projects shown on the Home page (in `projects` order).
 export const featuredProjects = projects.filter((p) => p.featured)
 
+// What a project's figures may be: something the work does or has, with a number. Commit counts belong in
+// `details`, and a technology name is not a result; a project with neither simply shows no figures.
+
+// The /works page: its intro, and the two groups. Hiring advice agrees on three to six strong projects,
+// so the featured ones lead at full size and the rest follow as shorter cards.
+export const worksPage = {
+  title: 'Work',
+  intro:
+    'Voice agents, retrieval systems and the backends behind them, plus an Android app. Each case study covers the problem, how it was built, and what shipped. Where the code is public, the card links to it.',
+  groups: [
+    { id: 'main', title: 'Main projects', layout: 'full', includes: (p) => Boolean(p.featured) },
+    { id: 'smaller', title: 'Smaller and earlier projects', layout: 'compact', includes: (p) => !p.featured },
+  ],
+}
+
 // The figures under the home page's headline. Each names a metric a case study already states, so the
 // number has one definition; a slug or index that stops matching fails the build.
 export const homeProof = [
-  { slug: 'rekhon', metric: 1 },
   { slug: 'cortexcraft-voice-agent', metric: 0 },
   { slug: 'kisanvoice-ai', metric: 0 },
+  { slug: 'rekhon', metric: 0 },
 ].map(({ slug, metric }) => {
   const project = projects.find((p) => p.slug === slug)
   return { slug, name: project.name, ...project.star.result.metrics[metric] }

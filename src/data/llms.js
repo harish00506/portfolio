@@ -37,6 +37,11 @@ export const llmsContent = {
     { route: '/', label: 'Home', note: 'Positioning, featured work, skills.' },
     // The counts and the filter names are appended from the data, so the note does not state them.
     { route: '/works', label: 'Work', note: 'Index of the case studies.' },
+    {
+      route: '/services',
+      label: 'Services',
+      note: 'For people and small businesses who want something built: Android apps, websites and business tools, assistants over their own data, automation and forecasting, each with a project as proof. No prices or delivery times are published.',
+    },
     { route: '/about', label: 'About', note: 'Experience, skills by group, education.' },
     {
       route: '/journal',
