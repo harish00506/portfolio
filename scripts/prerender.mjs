@@ -21,6 +21,7 @@
 //   2026-10-01 - Sitemap <lastmod> follows the last commit per route instead of claiming today.
 //   2026-09-12 - Search titles/descriptions come from portfolio.js (metaTitle / metaDescription) with a
 //                length gate, BreadcrumbList on case studies, ProfilePage on /about, and a noindex 404.
+import { showcase } from '../src/data/showcase.js'
 import { readFile, writeFile, rm, mkdir } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -314,6 +315,15 @@ for (const sec of articleSections) {
   if (!f.alt || !f.caption) docProblems.push(`article ${sec.id}: figure needs alt text and a caption`)
   if (!existsSync(path.join(distDir, f.src))) {
     docProblems.push(`article ${sec.id}: no image at dist${f.src} — copy it into public${f.src}`)
+  }
+}
+
+for (const item of showcase.items) {
+  if (!item.title || !item.caption || !item.kind || !item.width || !item.height) {
+    docProblems.push(`showcase ${item.src}: needs title, caption, kind, width and height`)
+  }
+  if (!existsSync(path.join(distDir, item.src))) {
+    docProblems.push(`showcase: no image at dist${item.src}`)
   }
 }
 
