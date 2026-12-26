@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom'
 import Hero from '../components/Hero.jsx'
 import Section from '../components/Section.jsx'
+import MediaShowcase from '../components/MediaShowcase.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { Badge } from '@/components/ui/badge'
 import { featuredProjects, skills, profile } from '../data/portfolio.js'
+import { showcase } from '../data/showcase.js'
 
 // A flat, de-duplicated set of headline skills for the snapshot row.
 const skillPreview = [
@@ -22,7 +24,7 @@ export default function HomePage() {
 
       {/* Selected work: the featured projects, projects-first ordering */}
       <Section id="projects" title="Selected work" alt>
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="reveal-grid grid gap-5 sm:grid-cols-2">
           {featuredProjects.map((project, i) => (
             <ProjectCard
               key={project.slug}
@@ -41,9 +43,14 @@ export default function HomePage() {
         </Link>
       </Section>
 
+      {/* Proof straight after the claims: what one of those projects looks like in use. */}
+      <Section id="on-screen" title={showcase.title}>
+        <MediaShowcase showcase={showcase} />
+      </Section>
+
       {/* Snapshot: skills and about teaser, secondary content */}
-      <Section id="snapshot" title="About me">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
+      <Section id="snapshot" title="About me" alt>
+        <div className="reveal grid gap-12 md:grid-cols-[1.4fr_1fr] md:gap-16">
           <div>
             <p className="display text-2xl font-medium leading-snug text-foreground sm:text-[1.7rem]">
               {profile.about[0]}

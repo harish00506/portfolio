@@ -1,0 +1,210 @@
+/*
+ * Why: All of the site's movement in one place, so it can be read, tuned and switched off together.
+ * What: Scroll-linked motion (reveals, section surfaces, parallax, reading progress), page and filter
+ *       transitions, pointer effects and micro-interactions. Imported by main.jsx after index.css.
+ * Result: Nothing here is needed to see the content. The rules that hide or shift anything apply only
+ *         where the browser supports scroll timelines, on screen, without reduced motion. Elsewhere, and
+ *         with JavaScript off, every element simply sits in its final place.
+ * Changelog: 2026-12-26 - Created.
+ *
+ * `animation-timeline` always follows the `animation` shorthand, which resets it.
+ * A scroll-linked element must not sit inside an `overflow: hidden` box: view() would track that box
+ * instead of the page. Use `overflow: clip`.
+ */
+
+/* ---- Scroll-linked motion ------------------------------------------------ */
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Blocks settle into place over the first 10rem of scroll after they enter the screen. */
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(2rem); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .reveal {
+      animation: reveal ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 10rem;
+    }
+
+    /* The right-hand card of a pair follows the left one. */
+    .reveal-grid > .reveal:nth-child(even) {
+      animation-range: entry 2.5rem entry 12.5rem;
+    }
+
+    /* Tabbing to something at the screen's edge must not land on a half-faded element. */
+    .reveal:has(:focus-visible) { animation: none; }
+
+    /* Section transition: a tinted section opens from an inset panel to the full width. */
+    @keyframes surface-open {
+      from { clip-path: inset(0 5% round 2rem); }
+      to { clip-path: inset(0 0% round 0rem); }
+    }
+
+    .section-surface {
+      animation: surface-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+
+    /* Hero parallax: the name leaves faster than the page, the portrait slower. */
+    @keyframes drift { to { transform: translateY(var(--drift)); } }
+
+    .hero-layer {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    /* The photo also slides inside its own frame, which needs the extra scale to stay covered. */
+    @keyframes photo-pan {
+      from { transform: scale(1.12) translateY(-4%); }
+      to { transform: scale(1.12) translateY(4%); }
+    }
+
+    .hero-photo {
+      animation: photo-pan linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100vh;
+    }
+
+    /* The closing headline slides into line as the footer arrives. */
+    @keyframes slide-into-line { from { transform: translateX(min(8vw, 6rem)); } }
+
+    .footer-headline {
+      animation: slide-into-line ease-out both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 20rem;
+    }
+
+    /* Gallery parallax: neighbouring screens move against each other. The timeline is named on the
+       wrapper because the strip scrolls sideways and would capture an anonymous view(). */
+    .showcase { view-timeline: --showcase block; }
+
+    @keyframes showcase-drift {
+      from { transform: translateY(var(--from)); }
+      to { transform: translateY(calc(var(--from) * -1)); }
+    }
+
+    .showcase-item {
+      --from: 1.5rem;
+      animation: showcase-drift linear both;
+      animation-timeline: --showcase;
+    }
+
+    .showcase-item:nth-child(even) { --from: -1.5rem; }
+  }
+}
+
+/* How far through an article the reader is. Driven by their own scrolling, so reduced motion keeps it. */
+.reading-progress { display: none; }
+
+@supports (animation-timeline: view()) {
+  @keyframes fill-bar { from { transform: scaleX(0); } }
+
+  .reading { view-timeline: --reading block; }
+
+  .reading-progress {
+    display: block;
+    position: fixed;
+    inset: 4rem 0 auto; /* the navbar's height */
+    z-index: 40;
+    height: 3px;
+    background: hsl(var(--primary));
+    transform-origin: left;
+    animation: fill-bar linear both;
+    animation-timeline: --reading;
+    animation-range: contain 0% contain 100%;
+  }
+}
+
+/* ---- Page and filter transitions (src/lib/viewTransition.js) -------------- */
+
+@keyframes page-out { to { opacity: 0; } }
+@keyframes page-in { from { opacity: 0; transform: translateY(1rem); } }
+
+[data-transition] .site-nav { view-transition-name: site-nav; }
+
+[data-transition='page']::view-transition-old(root) { animation: page-out 120ms ease-in both; }
+[data-transition='page']::view-transition-new(root) {
+  animation: page-in 280ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+/* The clicked project's title travels to the case study's heading, and back. */
+::view-transition-group(morph) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* After an in-app page change the transition is the entrance, so the load entrance stays off. This is a
+   lasting attribute: tied to data-transition, `rise` would start the moment the transition ended. */
+[data-navigated] :is(.rise, .rise-scale) { animation: none; }
+
+/* On /works each card is named, so the ones that stay glide to their new cell. */
+[data-transition='filter'] .filter-card { view-transition-name: var(--card-name); }
+[data-transition='filter']::view-transition-group(*) {
+  animation-duration: 260ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ---- Pointer effects (src/lib/pointerEffects.js) -------------------------- */
+
+.spotlight { isolation: isolate; }
+
+.spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1; /* above the card's surface, below its text */
+  opacity: 0;
+  background: radial-gradient(20rem circle at var(--mx, 50%) var(--my, 50%), hsl(var(--primary) / 0.12), transparent 70%);
+  transition: opacity 0.25s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight:hover::before { opacity: 1; }
+}
+
+[data-magnetic] { transition: translate 0.2s ease-out, background-color 0.2s, border-color 0.2s, color 0.2s; }
+
+.cursor-label {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 45;
+  pointer-events: none;
+  white-space: nowrap;
+  border-radius: var(--radius);
+  padding: 0.35rem 0.7rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  opacity: 0;
+  transition: opacity 0.15s ease-out;
+}
+
+.cursor-label[data-visible] { opacity: 1; }
+
+/* The gallery's scrollbar stays, as a hint that there is more, but thin. */
+.showcase-strip { scrollbar-width: thin; scrollbar-color: hsl(var(--border)) transparent; }
+
+/* ---- Micro-interactions ---------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The theme and copy icons turn into their new state. */
+  @keyframes icon-swap { from { opacity: 0; transform: rotate(-60deg) scale(0.6); } }
+  .icon-swap { animation: icon-swap 0.25s ease-out; }
+
+  @keyframes media-swap { from { opacity: 0; transform: scale(0.98); } }
+  .media-swap { animation: media-swap 0.2s ease-out; }
+
+  /* A card gives slightly under the press, so a slow tap still feels received. */
+  .press { transition: scale 0.15s ease-out; }
+  .press:has(> a:first-child:active) { scale: 0.985; }
+
+  .showcase-strip { scroll-behavior: smooth; }
+  .showcase-image { transition: scale 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+  button:hover .showcase-image { scale: 1.03; }
+}

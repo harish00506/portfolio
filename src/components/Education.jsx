@@ -5,8 +5,8 @@ import { education } from '../data/portfolio.js'
 export default function Education() {
   return (
     <Section id="education" title="Academic background">
-      <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
-        <div>
+      <div className="grid gap-6 reveal-grid md:grid-cols-[1.3fr_1fr]">
+        <div className="reveal">
           <Card className="flex h-full flex-col border-0 bg-secondary p-7">
             <h3 className="display text-2xl font-medium leading-snug text-foreground">
               {education.degree}
@@ -15,7 +15,7 @@ export default function Education() {
           </Card>
         </div>
 
-        <div>
+        <div className="reveal">
           <Card className="flex h-full flex-col border-0 bg-secondary p-7">
             <h3 className="display text-lg font-semibold text-foreground">Highlights</h3>
             <ul className="mt-5 space-y-3.5">

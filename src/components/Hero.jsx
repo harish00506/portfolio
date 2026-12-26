@@ -10,6 +10,7 @@
  *            2026-11-29 - No arrow icon on the primary button.
  *            2026-11-29 - Contact icons give a 44 px hit area (was 36) and sit 24 px apart, so the
  *            larger areas do not overlap.
+ *            2026-12-26 - Parallax on the name and portrait, magnetic buttons (src/motion.css).
  */
 import { FileText, Github, Linkedin, Mail } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -33,12 +34,15 @@ export default function Hero() {
       <div className="container-x">
         <div className="grid items-end gap-12 lg:grid-cols-[1.55fr_1fr]">
           <div>
-            <h1
-              {...riseDelay(0)}
-              className="display rise text-[clamp(3.5rem,12vw,9rem)] font-semibold leading-[0.92] text-foreground"
-            >
-              Harish&nbsp;G
-            </h1>
+            {/* Parallax sits on a wrapper: the h1's own transform belongs to `rise`. */}
+            <div className="hero-layer" style={{ '--drift': '-3rem' }}>
+              <h1
+                {...riseDelay(0)}
+                className="display rise text-[clamp(3.5rem,12vw,9rem)] font-semibold leading-[0.92] text-foreground"
+              >
+                Harish&nbsp;G
+              </h1>
+            </div>
 
             <p
               {...riseDelay(0.08)}
@@ -55,12 +59,12 @@ export default function Hero() {
             </p>
 
             <div {...riseDelay(0.24)} className="rise mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button size="lg" className="w-full sm:w-auto" asChild>
+              <Button size="lg" className="w-full sm:w-auto" data-magnetic asChild>
                 <a href="#projects">
                   View selected work
                 </a>
               </Button>
-              <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
+              <Button size="lg" variant="outline" className="w-full sm:w-auto" data-magnetic asChild>
                 <a href={profile.resumeUrl} target="_blank" rel="noreferrer">
                   <FileText />
                   Download résumé
@@ -86,21 +90,25 @@ export default function Hero() {
           </div>
 
           {/* The portrait, square-cornered, with the current role as a plain caption. */}
-          <figure {...riseDelay(0.2)} className="rise-scale hidden w-full max-w-sm justify-self-end lg:block">
-            <img
-              src={profile.photo}
-              alt="Harish G"
-              width={520}
-              height={540}
-              fetchpriority="high"
-              decoding="async"
-              className="aspect-[4/5] w-full bg-secondary object-cover"
-            />
-            <figcaption className="mt-4 text-base text-muted-foreground">
-              Now <span className="font-semibold text-foreground">{now.role}</span> at{' '}
-              <span className="font-semibold text-primary">{now.company}</span>
-            </figcaption>
-          </figure>
+          <div className="hero-layer hidden w-full max-w-sm justify-self-end lg:block" style={{ '--drift': '4rem' }}>
+            <figure {...riseDelay(0.2)} className="rise-scale">
+              <div className="overflow-clip">
+                <img
+                  src={profile.photo}
+                  alt="Harish G"
+                  width={520}
+                  height={540}
+                  fetchpriority="high"
+                  decoding="async"
+                  className="hero-photo aspect-[4/5] w-full bg-secondary object-cover"
+                />
+              </div>
+              <figcaption className="mt-4 text-base text-muted-foreground">
+                Now <span className="font-semibold text-foreground">{now.role}</span> at{' '}
+                <span className="font-semibold text-primary">{now.company}</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
       </div>
     </section>

@@ -1,7 +1,9 @@
+import { flushSync } from 'react-dom'
 import { useMemo, useState } from 'react'
 import Section from '../components/Section.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { viewTransitions } from '@/lib/viewTransition'
 import { projects, projectCategories } from '../data/portfolio.js'
 
 export default function WorksPage() {
@@ -11,6 +13,11 @@ export default function WorksPage() {
     if (filter === 'All') return projects
     return projects.filter((p) => p.categories.includes(filter))
   }, [filter])
+
+  /** Switches the category; cards that stay glide to their new place. Input: value - category name. */
+  function changeFilter(value) {
+    viewTransitions().run(() => flushSync(() => setFilter(value)), { kind: 'filter' })
+  }
 
   return (
     <Section id="works" title="Everything I've built" className="pt-28 sm:pt-32" alt headingLevel={1}>
@@ -26,7 +33,7 @@ export default function WorksPage() {
 
       {/* Filter tabs */}
       <div>
-      <Tabs value={filter} onValueChange={setFilter} className="mb-10">
+      <Tabs value={filter} onValueChange={changeFilter} className="mb-10">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="max-w-full overflow-x-auto">
             <TabsList>
@@ -37,8 +44,8 @@ export default function WorksPage() {
               ))}
             </TabsList>
           </div>
-          <span className="text-sm font-medium text-muted-foreground">
-            {visible.length} projects
+          <span role="status" className="text-sm font-medium text-muted-foreground">
+            {visible.length} {visible.length === 1 ? 'project' : 'projects'}
           </span>
         </div>
       </Tabs>

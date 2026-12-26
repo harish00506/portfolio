@@ -26,6 +26,7 @@ import Reflection, { reflectionHeading } from '../components/Reflection.jsx'
 import OnThisPage from '../components/OnThisPage.jsx'
 import ProjectRoadmap, { roadmapHeading } from '../components/ProjectRoadmap.jsx'
 import ProjectSubNav from '../components/ProjectSubNav.jsx'
+import ReadingProgress from '../components/ReadingProgress.jsx'
 import Screenshot from '../components/Screenshot.jsx'
 import { Button } from '@/components/ui/button'
 import { countWords, readingMinutes, contentsWorthShowing } from '@/lib/readingTime'
@@ -46,7 +47,7 @@ function Chapter({ id, label, heading, text, media }) {
   // coloured "Situation" over the real heading was an eyebrow, and nobody searches for it. Without
   // one, the label stays the h2 so the older case studies keep their heading outline unchanged.
   return (
-    <section className="pt-10">
+    <section className="reveal pt-10">
       <div className="grid gap-4 md:grid-cols-[12rem_1fr] md:gap-12">
         {heading ? (
           <span aria-hidden className="hidden md:block" />
@@ -151,7 +152,8 @@ export default function ProjectDetailPage() {
   ) : null
 
   return (
-    <article className="pb-24 pt-28 sm:pt-32">
+    <article className="reading pb-24 pt-28 sm:pt-32">
+      <ReadingProgress />
       <div className="container-x">
         <Link
           to="/works"
@@ -163,7 +165,7 @@ export default function ProjectDetailPage() {
         <ProjectSubNav name={name} pages={pages} current={`/works/${slug}`} className="mt-6" />
 
         <header className={pages.length ? 'mt-8' : 'mt-10'}>
-          <h1 className="display max-w-[18ch] text-balance text-[clamp(2.5rem,7vw,5rem)] font-extrabold uppercase leading-[0.95] text-foreground">
+          <h1 data-morph={`/works/${slug}`} className="display max-w-[18ch] text-balance text-[clamp(2.5rem,7vw,5rem)] font-extrabold uppercase leading-[0.95] text-foreground">
             {name}
           </h1>
           <p className="kicker mt-4">

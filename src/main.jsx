@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom'
 import { Analytics } from '@vercel/analytics/react'
 import App from './App.jsx'
 import './index.css'
+import './motion.css'
 
 const rootEl = document.getElementById('root')
 // Analytics is mounted here rather than in App.jsx so the prerendered tree in
