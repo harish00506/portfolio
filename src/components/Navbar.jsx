@@ -7,6 +7,7 @@
  * Changelog: 2026-09-12 - Added ThemeToggle on desktop and mobile for the Switchboard dark mode.
  *            2026-11-29 - The logo link gives a 44 px hit area (the HG mark alone was 32 px).
  *            2026-12-26 - `site-nav` keeps the bar still while pages change beneath it.
+ *            2026-12-26 - Links are 44 px targets and the current page is a filled tab, not an underline.
  */
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
@@ -31,6 +32,10 @@ const links = [
   { to: '/journal', label: 'Journal' },
   { to: '/about', label: 'About' },
 ]
+
+// 44 px tall: the text alone was a 24 px target (Fitts's Law).
+const navLinkClass =
+  'flex min-h-11 items-center rounded-md px-3.5 text-[0.95rem] font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -79,7 +84,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-7 md:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {links.map((l) => {
             const active = isActive(l.to, l.end)
             return (
@@ -88,13 +93,11 @@ export default function Navbar() {
                   to={l.to}
                   aria-current={active ? 'page' : undefined}
                   className={cn(
-                    'group flex items-baseline text-[0.95rem] font-medium transition-colors',
-                    active ? 'text-foreground' : 'text-muted-foreground hover:text-foreground',
+                    navLinkClass,
+                    active ? 'bg-foreground/[0.08] text-foreground' : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
-                  <span className="link-underline">
-                    {l.label}
-                  </span>
+                  {l.label}
                 </Link>
               </li>
             )
@@ -102,9 +105,9 @@ export default function Navbar() {
           <li>
             <Link
               to="/#contact"
-              className="group flex items-baseline text-[0.95rem] font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className={cn(navLinkClass, 'text-muted-foreground hover:text-foreground')}
             >
-              <span className="link-underline">Contact</span>
+              Contact
             </Link>
           </li>
         </ul>

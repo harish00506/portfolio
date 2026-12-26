@@ -22,7 +22,7 @@ export default function ArchitectureDiagram({ diagram }) {
   const { title, steps = [], stores = [] } = diagram
 
   return (
-    <figure className="reveal bg-secondary p-5 sm:p-8">
+    <figure className="reveal rounded-lg bg-secondary p-5 sm:p-8">
       <figcaption className="display text-lg font-bold text-foreground sm:text-xl">{title}</figcaption>
 
       <ol
@@ -31,7 +31,7 @@ export default function ArchitectureDiagram({ diagram }) {
       >
         {steps.map(({ label, detail }, i) => (
           <li key={label} className="relative">
-            <div className="h-full bg-secondary p-4">
+            <div className="h-full rounded-md bg-card p-4">
               <p className="text-sm font-semibold leading-snug text-foreground">{label}</p>
               {detail && (
                 <p className="mt-1 break-words text-sm font-medium leading-snug text-muted-foreground">
@@ -61,7 +61,7 @@ export default function ArchitectureDiagram({ diagram }) {
         <p className="mt-7 flex flex-wrap items-center gap-2 pt-4 text-sm font-medium text-muted-foreground">
           <span className="mr-1">Data</span>
           {stores.map((store) => (
-            <span key={store} className="bg-background px-2 py-0.5 text-foreground">
+            <span key={store} className="rounded-sm bg-background px-2 py-0.5 text-foreground">
               {store}
             </span>
           ))}

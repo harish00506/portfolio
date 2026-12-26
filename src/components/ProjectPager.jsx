@@ -9,7 +9,7 @@
 import { Link } from 'react-router-dom'
 
 const cardClass =
-  'group bg-secondary p-6 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-8'
+  'group rounded-lg bg-secondary p-6 transition-colors hover:bg-primary/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:p-8'
 const directionClass = 'flex items-center gap-2 text-sm font-medium text-muted-foreground'
 const nameClass = 'display mt-2 block text-2xl font-bold leading-tight text-foreground group-hover:text-primary'
 

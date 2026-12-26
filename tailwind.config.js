@@ -3,7 +3,7 @@
  *      (CLAUDE.md §4) and a theme change is a token change rather than a hunt through JSX.
  * What: Tailwind theme wired to the CSS variables declared in src/index.css.
  * Result: Semantic colour utilities (bg-primary, text-muted-foreground, ...) that follow the active
- *         light or dark Switchboard palette, plus the site's three font roles.
+ *         light or dark Pine Switchroom palette, plus the site's three font roles.
  * Changelog: 2026-09-12 - Switchboard: Schibsted Grotesk / Atkinson Hyperlegible Next / Martian Mono,
  *            and shadows derived from theme tokens instead of fixed rgba values.
  *            2026-10-31 - Removed the card shadows: surfaces are separated by a tone step now.
@@ -53,7 +53,7 @@ export default {
           DEFAULT: 'hsl(var(--card))',
           foreground: 'hsl(var(--card-foreground))',
         },
-        // Switchboard brand accents: carmine primary + slate-blue accent for code strings and notes.
+        // Pine primary + copper accent for code strings and notes.
         brand: {
           DEFAULT: 'hsl(var(--brand))',
           foreground: 'hsl(var(--brand-foreground))',
@@ -61,7 +61,7 @@ export default {
         },
       },
       fontFamily: {
-        display: ['"Schibsted Grotesk"', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
         sans: ['"Atkinson Hyperlegible Next"', '"Atkinson Hyperlegible"', 'ui-sans-serif', 'system-ui', 'Segoe UI', 'sans-serif'],
         mono: ['"Martian Mono"', 'ui-monospace', 'SFMono-Regular', 'Consolas', 'monospace'],
       },

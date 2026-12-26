@@ -148,6 +148,8 @@ export const projects = [
     ],
     links: { github: 'https://github.com/harish00506/Rekhon' },
     // The project's own page: what the app is, as opposed to this page, which is how it was built.
+    // Shown on the home page's lead card. One of the gallery's images (see showcase.js for its source).
+    cover: { src: '/media/rekhon/reports.webp', width: 461, height: 1000 },
     appPage: '/rekhon',
     // The documents page. Listed here for the same reason as appPage: an audit found it with one
     // inbound link against three or more for every other page on the site.
@@ -906,6 +908,17 @@ async function semanticSearch(query, contentType = null, limit = 5) {
 
 // Projects shown on the Home page (in `projects` order).
 export const featuredProjects = projects.filter((p) => p.featured)
+
+// The figures under the home page's headline. Each names a metric a case study already states, so the
+// number has one definition; a slug or index that stops matching fails the build.
+export const homeProof = [
+  { slug: 'rekhon', metric: 1 },
+  { slug: 'cortexcraft-voice-agent', metric: 0 },
+  { slug: 'kisanvoice-ai', metric: 0 },
+].map(({ slug, metric }) => {
+  const project = projects.find((p) => p.slug === slug)
+  return { slug, name: project.name, ...project.star.result.metrics[metric] }
+})
 
 // Look up a single project by its URL slug (used by the detail page + prerender).
 export function getProjectBySlug(slug) {

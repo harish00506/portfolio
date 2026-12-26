@@ -165,7 +165,7 @@ export default function ProjectDetailPage() {
         <ProjectSubNav name={name} pages={pages} current={`/works/${slug}`} className="mt-6" />
 
         <header className={pages.length ? 'mt-8' : 'mt-10'}>
-          <h1 data-morph={`/works/${slug}`} className="display max-w-[18ch] text-balance text-[clamp(2.5rem,7vw,5rem)] font-extrabold uppercase leading-[0.95] text-foreground">
+          <h1 data-morph={`/works/${slug}`} className="display max-w-[14ch] text-balance text-[clamp(3rem,10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-foreground">
             {name}
           </h1>
           <p className="kicker mt-4">

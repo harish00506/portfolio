@@ -60,7 +60,7 @@ Routes live in `src/App.jsx` and nowhere else.
 
 ## 3. Stack (pinned: a swap needs a note in this file)
 
-React 18, Vite 5, **react-router-dom 6**, Tailwind CSS 3 + shadcn/ui (Switchboard tokens) and
+React 18, Vite 5, **react-router-dom 6**, Tailwind CSS 3 + shadcn/ui (Pine Switchroom tokens) and
 lucide-react. Ship no new dependency for what a few lines of the existing stack does.
 
 > **2026-09-12:** Editorial Light → **Switchboard**: Schibsted Grotesk / Atkinson Hyperlegible Next /
@@ -80,6 +80,12 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
 >
 > **2026-12-26:** Motion is back at the owner's request, without a library: CSS scroll timelines and the
 > View Transitions API. All of it is in `src/motion.css`; the rules for it are in §4.
+>
+> **2026-12-26:** Switchboard → **Pine Switchroom**, documented in `docs/DESIGN.md`: pine accent on
+> green-tempered neutrals, Bricolage Grotesque for display (Atkinson and Martian Mono stay), 12 px radius,
+> and `.band`, a dark pine block for the gallery and footer. A palette change means updating `src/index.css`,
+> `docs/DESIGN.md`, `index.html` (`theme-color`), `make-og-image.py` and `make-share-cards.mjs` (bump
+> `CARD_DESIGN_VERSION`, then redraw).
 
 ## 4. Styling
 
@@ -106,6 +112,8 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   screenshot-test baselines in the `AI_personal_cfo` repository, never from the dated PDFs in
   `public/docs`; when the app's design changes, copy them again. The prerender fails if one is missing.
   A replaced image needs a new filename or a wait: `/media` gets the host's default cache.
+- **Home page figures come from `homeProof` in `portfolio.js`,** which points at metrics the case studies
+  already state. Never type a figure into `Hero.jsx`.
 - **No stock AI-template patterns.** Specifically: no arrow icons on buttons or text links; arrows only
   where they show flow in a diagram, and chevrons on the gallery's previous / next buttons. No `·` between words (use
   commas or a colon). No label above a heading (an eyebrow); a `.kicker` goes under it. No step or

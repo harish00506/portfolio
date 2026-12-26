@@ -21,7 +21,7 @@ const root = path.resolve(fileURLToPath(import.meta.url), '../..')
 
 // Light-theme tokens from src/index.css, as make-og-image.py mirrors them. A palette change means
 // updating these too (CLAUDE.md §3).
-const PALETTE = { paper: '#fcfcfd', ink: '#121417', muted: '#5b6070', accent: '#b3223a' }
+const PALETTE = { paper: '#f9fbfa', ink: '#101916', muted: '#526059', accent: '#0d5e46' }
 
 /** Escapes text for HTML. Input: any value. Output: string. */
 export function escapeHtml(value) {
@@ -74,17 +74,17 @@ export class ShareCardRenderer {
     const asset = (p) => pathToFileURL(path.join(this.root, 'public', p)).href
     const domain = new URL(this.site.url).host.replace(/^www\./, '')
     return `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face { font-family: 'Schibsted Grotesk'; font-weight: 500 800; font-display: block; src: url('${asset('fonts/schibsted-grotesk-normal-latin.woff2')}') format('woff2'); }
+@font-face { font-family: 'Bricolage Grotesque'; font-weight: 500 800; font-display: block; src: url('${asset('fonts/bricolage-grotesque-normal-latin.woff2')}') format('woff2'); }
 @font-face { font-family: 'Atkinson Hyperlegible Next'; font-weight: 400 700; font-display: block; src: url('${asset('fonts/atkinson-hyperlegible-next-normal-latin.woff2')}') format('woff2'); }
 * { box-sizing: border-box; margin: 0; }
 html, body { width: 1200px; height: 630px; overflow: hidden; }
 body { background: ${PALETTE.paper}; color: ${PALETTE.ink}; padding: 72px 84px 64px; display: flex; flex-direction: column; justify-content: space-between; font-family: 'Atkinson Hyperlegible Next', sans-serif; }
-h1 { font-family: 'Schibsted Grotesk', sans-serif; font-weight: 800; font-size: ${titleSize(title)}px; line-height: 1.04; letter-spacing: -0.02em; max-width: 1000px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: ${titleSize(title)}px; line-height: 1.04; letter-spacing: -0.02em; max-width: 1000px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .label { margin-top: 26px; font-size: 30px; font-weight: 700; color: ${PALETTE.accent}; }
 .foot { display: flex; align-items: center; justify-content: space-between; }
 .who { display: flex; align-items: center; gap: 22px; }
 .who img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; }
-.name { font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700; font-size: 30px; }
+.name { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 30px; }
 .role { font-size: 24px; color: ${PALETTE.muted}; margin-top: 2px; }
 .domain { font-size: 26px; color: ${PALETTE.muted}; }
 </style></head><body>

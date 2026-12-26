@@ -24,7 +24,7 @@ export default function Reflection({ items = [] }) {
   return (
     <section
       aria-labelledby={reflectionHeading.id}
-      className="bg-secondary p-6 sm:p-10"
+      className="rounded-lg bg-secondary p-6 sm:p-10"
     >
       <h2
         id={reflectionHeading.id}

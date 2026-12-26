@@ -21,7 +21,7 @@ export default function About({ headingLevel = 2 }) {
               key={i}
               className={
                 i === 0
-                  ? 'display text-2xl font-medium leading-snug text-foreground sm:text-[1.7rem]'
+                  ? 'text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-relaxed'
                   : 'max-w-prose text-lg leading-relaxed text-foreground'
               }
             >

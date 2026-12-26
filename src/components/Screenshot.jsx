@@ -28,7 +28,7 @@ export default function Screenshot({ shot }) {
   return (
     <figure
       hidden={!loaded}
-      className="overflow-hidden bg-secondary"
+      className="overflow-hidden rounded-lg bg-secondary"
     >
       {/* No loading="lazy": a lazy image inside a hidden figure would never start loading. */}
       <img

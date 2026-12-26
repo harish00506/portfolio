@@ -59,7 +59,7 @@ export default function RekhonPage() {
           </h2>
           <dl className="mt-5 grid gap-2 sm:grid-cols-2">
             {rekhon.facts.map((f, i) => (
-              <div key={f.label} className="bg-secondary p-5">
+              <div key={f.label} className="rounded-lg bg-secondary p-5">
                 <dt className="text-sm text-muted-foreground">
                   {f.label}
                 </dt>
@@ -92,7 +92,7 @@ export default function RekhonPage() {
 
         {/* The documents are the project's least visible asset and the thing a reviewer asks for
             first, so they get a callout rather than only a header button. */}
-        <section aria-labelledby="docs-title" className="reveal mt-20 bg-secondary p-6 sm:p-8">
+        <section aria-labelledby="docs-title" className="reveal mt-20 rounded-lg bg-secondary p-6 sm:p-8">
           <h2
             id="docs-title"
             className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl"

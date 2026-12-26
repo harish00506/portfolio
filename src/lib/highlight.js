@@ -50,7 +50,7 @@ export function tokenize(code) {
   return out
 }
 
-// Switchboard palette: carmine keywords, slate-blue strings/numbers, muted comments.
+// Pine Switchroom palette: pine keywords, copper strings/numbers, muted comments.
 export const TOKEN_CLASS = {
   comment: 'italic text-muted-foreground',
   string: 'text-brand-accent',

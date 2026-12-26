@@ -94,7 +94,7 @@ export default function ProjectRoadmap({ roadmap }) {
   return (
     <section
       aria-labelledby={roadmapHeading.id}
-      className="bg-secondary p-6 sm:p-10"
+      className="rounded-lg bg-secondary p-6 sm:p-10"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <div>
