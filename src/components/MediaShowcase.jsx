@@ -43,7 +43,7 @@ function ShowcaseItem({ item, onOpen }) {
         type="button"
         onClick={onOpen}
         data-cursor="Enlarge"
-        aria-label={`Enlarge: ${item.title}, ${item.kind.toLowerCase()}`}
+        aria-label={`Enlarge: ${item.title}`}
         className="group block w-full rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
       >
         <span className="block overflow-hidden rounded-lg bg-secondary">
@@ -60,7 +60,6 @@ function ShowcaseItem({ item, onOpen }) {
         <span className="mt-4 block font-semibold leading-snug text-foreground transition-colors group-hover:text-primary">
           {item.title}
         </span>
-        <span className="mt-0.5 block text-sm text-muted-foreground">{item.kind}</span>
       </button>
     </li>
   )
@@ -141,7 +140,6 @@ export default function MediaShowcase({ showcase }) {
             {/* Announced on change, so stepping through is not silent to a screen reader. */}
             <div aria-live="polite" className="space-y-2">
               <DialogTitle className="display text-2xl font-bold leading-tight">{current.title}</DialogTitle>
-              <p className="text-sm font-medium text-primary">{current.kind}</p>
               <DialogDescription className="text-base leading-relaxed text-foreground">
                 {current.caption}
               </DialogDescription>

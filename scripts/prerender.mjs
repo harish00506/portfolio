@@ -319,8 +319,8 @@ for (const sec of articleSections) {
 }
 
 for (const item of showcase.items) {
-  if (!item.title || !item.caption || !item.kind || !item.width || !item.height) {
-    docProblems.push(`showcase ${item.src}: needs title, caption, kind, width and height`)
+  if (!item.title || !item.caption || !item.width || !item.height) {
+    docProblems.push(`showcase ${item.src}: needs title, caption, width and height`)
   }
   if (!existsSync(path.join(distDir, item.src))) {
     docProblems.push(`showcase: no image at dist${item.src}`)

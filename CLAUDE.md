@@ -102,9 +102,10 @@ lucide-react. Ship no new dependency for what a few lines of the existing stack 
   - **Never put `overflow: hidden` on an ancestor of a `.reveal`; use `clip`.** A hidden box becomes the
     scroll container that `view()` tracks, and the element stays invisible.
   - Page changes go through `usePageTransition`, which also restores scroll on Back and sets the tab title.
-- **The home gallery (`src/data/showcase.js`) labels every picture shipped or proposal.** The images are
-  extracted from the PDFs in `public/docs`; the prerender fails if one is missing. A replaced image
-  needs no new filename: `/media` is not cached as immutable.
+- **The home gallery (`src/data/showcase.js`) shows the app as it is now.** The images come from the
+  screenshot-test baselines in the `AI_personal_cfo` repository, never from the dated PDFs in
+  `public/docs`; when the app's design changes, copy them again. The prerender fails if one is missing.
+  A replaced image needs a new filename or a wait: `/media` gets the host's default cache.
 - **No stock AI-template patterns.** Specifically: no arrow icons on buttons or text links; arrows only
   where they show flow in a diagram, and chevrons on the gallery's previous / next buttons. No `·` between words (use
   commas or a colon). No label above a heading (an eyebrow); a `.kicker` goes under it. No step or
