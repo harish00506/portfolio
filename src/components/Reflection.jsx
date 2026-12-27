@@ -6,6 +6,7 @@
  * Changelog: 2026-09-12 - Created for the Switchboard case-study layout.
  *            2026-11-29 - Removed the "Looking back" eyebrow above the heading.
  *            2026-11-29 - Heading text and id exported as reflectionHeading for the case-study contents list.
+ *            2026-12-27 - Same line length and ink as the chapters above.
  */
 
 // The section's heading and its id, exported so a page's "On this page" list links here with the
@@ -34,9 +35,9 @@ export default function Reflection({ items = [] }) {
       </h2>
       <ul className="mt-8 space-y-4">
         {items.map((item) => (
-          <li key={item} className="flex max-w-[68ch] gap-4 text-lg leading-relaxed text-foreground/85">
+          <li key={item} className="flex max-w-[52ch] gap-4 text-lg leading-relaxed text-foreground">
             <span aria-hidden className="mt-3 h-1.5 w-1.5 flex-none bg-primary" />
-            {item}
+            <span className="min-w-0">{item}</span>
           </li>
         ))}
       </ul>
