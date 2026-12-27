@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { rekhon, rekhonBlocks, rekhonContents } from '../data/rekhon.js'
 import { publishedEntriesForProject } from '../data/journal.js'
 import { getProjectBySlug, projectPages } from '../data/portfolio.js'
+import { formatDay } from '../lib/formatDay.js'
 
 /**
  * Why: The case study at /works/rekhon is about building the app, and its headings are STAR labels
@@ -23,6 +24,7 @@ import { getProjectBySlug, projectPages } from '../data/portfolio.js'
  *            2026-11-29 - ProjectSubNav at the top replaces the "How it was built" and "The documents" buttons.
  *            2026-11-29 - The contents box is the shared OnThisPage component.
  *            2026-12-26 - The sections around the prose reveal on scroll (src/motion.css); the prose does not.
+ *            2026-12-27 - Text lines hold about 75 characters. 44px targets on the buttons and closing links, and large text wraps button labels instead of pushing them off the page.
  */
 export default function RekhonPage() {
   const entries = publishedEntriesForProject('rekhon')
@@ -43,7 +45,7 @@ export default function RekhonPage() {
           </p>
 
           <div style={{ animationDelay: '0.18s' }} className="rise mt-8 flex flex-wrap items-center gap-3">
-            <Button asChild>
+            <Button className="h-auto min-h-11 max-w-full whitespace-normal" asChild>
               <a href={rekhon.repo} target="_blank" rel="noreferrer">
                 <Github />
                 Source on GitHub
@@ -73,7 +75,7 @@ export default function RekhonPage() {
 
         <div className="mt-14 space-y-6">
           {rekhon.intro.map((p, i) => (
-            <p key={p.slice(0, 40)} className="max-w-[68ch] text-lg leading-relaxed text-foreground">
+            <p key={p.slice(0, 40)} className="max-w-[52ch] text-lg leading-relaxed text-foreground">
               {p}
             </p>
           ))}
@@ -99,20 +101,20 @@ export default function RekhonPage() {
           >
             Read the documents, explained simply
           </h2>
-          <p className="mt-4 max-w-[66ch] leading-relaxed text-foreground">
+          <p className="mt-4 max-w-[52ch] leading-relaxed text-foreground">
             Seven documents come with this app: the as-built blueprint, a report listing everything
             still wrong with it, a picture of every screen, and the map of how a person moves
             through it. The page explains the app itself first, in plain English, and every
             document is free to download. Three redesign proposals, and the design that was adopted, live separately.
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Button asChild>
+            <Button className="h-auto min-h-11 max-w-full whitespace-normal" asChild>
               <Link to="/rekhon/docs">
                 <FileText />
                 Read it, and take the papers
               </Link>
             </Button>
-            <Button variant="outline" asChild>
+            <Button variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal" asChild>
               <Link to="/rekhon/design">Three redesigns of it</Link>
             </Button>
           </div>
@@ -128,7 +130,7 @@ export default function RekhonPage() {
           </h2>
           <dl className="mt-10 space-y-8">
             {rekhon.faq.map((item, i) => (
-              <div key={item.q} className="max-w-[72ch]">
+              <div key={item.q} className="max-w-[52ch]">
                 <dt className="text-lg font-semibold leading-snug text-foreground">{item.q}</dt>
                 <dd className="mt-2 leading-relaxed text-foreground">{item.a}</dd>
               </div>
@@ -144,7 +146,7 @@ export default function RekhonPage() {
             >
               Written up in depth
             </h2>
-            <p className="mt-4 max-w-[66ch] leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-[52ch] leading-relaxed text-muted-foreground">
               Dated entries on the decisions behind the app, each linking to the record it came from.
             </p>
             <ul className="mt-8">
@@ -152,13 +154,13 @@ export default function RekhonPage() {
                 <li key={entry.slug}>
                   <Link
                     to={`/journal/${entry.slug}`}
-                    className="group flex flex-col gap-1.5 py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-baseline sm:gap-6"
+                    className="group flex flex-col gap-1.5 rounded-sm py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-baseline sm:gap-6"
                   >
                     <time
                       dateTime={entry.date}
                       className="min-w-[7rem] flex-none text-sm font-medium text-muted-foreground"
                     >
-                      {entry.date}
+                      {formatDay(entry.date)}
                     </time>
                     <span className="min-w-0">
                       <span className="block text-lg font-medium leading-snug text-foreground transition-colors group-hover:text-primary">
@@ -172,16 +174,16 @@ export default function RekhonPage() {
                 </li>
               ))}
             </ul>
-            <div className="mt-7 flex flex-wrap gap-6">
+            <div className="mt-5 flex flex-wrap gap-x-6">
               <Link
                 to="/journal"
-                className="inline-flex items-center gap-2 rounded-sm text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="text-link"
               >
                 All journal entries
               </Link>
               <Link
                 to={rekhon.caseStudy}
-                className="inline-flex items-center gap-2 rounded-sm text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="text-link"
               >
                 The full case study
               </Link>

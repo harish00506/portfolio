@@ -1,19 +1,19 @@
+/*
+ * Why: The page needs an introduction before the lists of tools and jobs.
+ * What: The /about opening: profile text beside four facts.
+ * Result: This page's <h1>, clear of the fixed navbar.
+ * Changelog: 2026-12-27 - Top padding matches the other pages; it was flush with the navbar on phones.
+ *            Paragraphs avoid one-word last lines. The facts moved to portfolio.js. Header comment added.
+ */
 import Section from './Section.jsx'
-import { profile } from '../data/portfolio.js'
-
-const meta = [
-  { k: 'Focus', v: 'AI, backend, full-stack' },
-  { k: 'Stack', v: 'Java, Python, JavaScript' },
-  { k: 'Based in', v: profile.location },
-  { k: 'Status', v: 'Software Developer @ CortexCraft.ai' },
-]
+import { profile, profileFacts } from '../data/portfolio.js'
 
 /**
  * Input: headingLevel - passed to Section; the About page sets 1 because this is its main heading.
  */
 export default function About({ headingLevel = 2 }) {
   return (
-    <Section id="about" title="A bit about me" alt headingLevel={headingLevel}>
+    <Section id="about" title="A bit about me" className="pt-28 sm:pt-32" alt headingLevel={headingLevel}>
       <div className="grid gap-12 md:grid-cols-[1.7fr_1fr] md:gap-16">
         <div className="space-y-6">
           {profile.about.map((para, i) => (
@@ -21,8 +21,8 @@ export default function About({ headingLevel = 2 }) {
               key={i}
               className={
                 i === 0
-                  ? 'text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-relaxed'
-                  : 'max-w-prose text-lg leading-relaxed text-foreground'
+                  ? 'text-pretty text-xl leading-relaxed text-foreground sm:text-2xl sm:leading-relaxed'
+                  : 'max-w-prose text-pretty text-lg leading-relaxed text-foreground'
               }
             >
               {para}
@@ -32,7 +32,7 @@ export default function About({ headingLevel = 2 }) {
 
         <div>
           <dl className="space-y-5">
-            {meta.map((item, i) => (
+            {profileFacts.map((item) => (
               <div key={item.k} className="flex flex-col gap-1">
                 <dt className="text-sm font-medium text-muted-foreground">
                   {item.k}

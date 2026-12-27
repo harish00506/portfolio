@@ -11,6 +11,8 @@
  *            2026-12-26 - One row per step instead of seven narrow boxes in a line: file names broke
  *            mid-word there and nothing said what a step does. Steps can now carry a `does` sentence.
  *            2026-12-26 - File names removed: most readers do not need them, and some repos are private.
+ *            2026-12-27 - role="list", because Safari drops list semantics from an unstyled <ol> and the
+ *            order is the content. Less padding on phones, where the text column was 164px wide.
  */
 import { ChevronDown } from 'lucide-react'
 
@@ -30,7 +32,7 @@ function FlowStep({ step: { label, does }, isLast }) {
           <ChevronDown size={16} className="-mt-2.5 flex-none" />
         </span>
       )}
-      <div className="grid gap-1 lg:grid-cols-[11rem_minmax(0,1fr)] lg:items-baseline lg:gap-6">
+      <div className="grid grid-cols-1 gap-1 break-words lg:grid-cols-[11rem_minmax(0,1fr)] lg:items-baseline lg:gap-6">
         <p className="font-semibold leading-snug text-foreground">{label}</p>
         {does && <p className="max-w-[68ch] leading-relaxed text-foreground">{does}</p>}
       </div>
@@ -49,17 +51,17 @@ export default function ArchitectureDiagram({ diagram }) {
   const { title, steps = [], stores = [] } = diagram
 
   return (
-    <figure className="reveal rounded-lg bg-secondary p-5 sm:p-8">
-      <figcaption className="display text-xl font-bold text-foreground sm:text-2xl">{title}</figcaption>
+    <figure className="reveal rounded-lg bg-secondary p-3 sm:p-8">
+      <figcaption className="display text-balance px-2 pt-2 text-xl font-bold text-foreground sm:p-0 sm:text-2xl">{title}</figcaption>
 
-      <ol className="mt-6 rounded-md bg-card p-5 sm:p-7">
+      <ol role="list" className="mt-5 rounded-md bg-card p-4 sm:mt-6 sm:p-7">
         {steps.map((step, i) => (
           <FlowStep key={step.label} step={step} isLast={i === steps.length - 1} />
         ))}
       </ol>
 
       {stores.length > 0 && (
-        <p className="mt-6 flex flex-wrap items-center gap-2 text-sm font-medium text-muted-foreground">
+        <p className="mt-4 flex flex-wrap items-center gap-2 px-2 pb-2 text-sm font-medium text-muted-foreground sm:mt-6 sm:p-0">
           <span className="mr-1">Data is kept in</span>
           {stores.map((store) => (
             <span key={store} className="rounded-sm bg-background px-2 py-0.5 text-foreground">

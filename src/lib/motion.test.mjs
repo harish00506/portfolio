@@ -135,3 +135,14 @@ test('applying a world replaces the last one, keeps the theme and colours the br
   world.apply(null)
   assert.deepEqual([...classes], ['dark'])
 })
+
+test('switching the theme recolours the browser bar without touching the world', () => {
+  const classes = new Set(['dark', 'world-rekhon'])
+  const meta = { content: 'old' }
+  new ColourWorld({
+    document: { documentElement: { classList: classes }, body: {}, querySelectorAll: () => [meta] },
+    getComputedStyle: () => ({ backgroundColor: 'rgb(4, 5, 6)' }),
+  }).matchBrowserBar()
+  assert.equal(meta.content, 'rgb(4, 5, 6)')
+  assert.deepEqual([...classes], ['dark', 'world-rekhon'])
+})

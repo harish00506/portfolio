@@ -9,6 +9,7 @@ import { rekhon, rekhonCounted } from '../data/rekhon.js'
 import { getProjectBySlug, projectPages } from '../data/portfolio.js'
 import { docsMeta, docGroups, docContents, docTotals, docsSource } from '../data/rekhonDocs.js'
 import { articleSections, articleContents } from '../data/rekhonArticle.js'
+import { formatDay } from '../lib/formatDay.js'
 
 /**
  * Why: The project's paperwork — a 234-page as-built blueprint, a report listing its own faults,
@@ -28,17 +29,10 @@ import { articleSections, articleContents } from '../data/rekhonArticle.js'
  *   2026-11-29 - Scroll reveals removed, and no arrow icon on the back button.
  *   2026-11-29 - ProjectSubNav at the top replaces the "What the app is" button.
  *   2026-11-29 - Both contents boxes are the shared OnThisPage component.
+ *   2026-12-27 - Text lines hold about 75 characters. 44px targets on the buttons and closing links, and large text wraps button labels instead of pushing them off the page.
+ *                A wider gap where the article ends and the documents begin. Opening one card no
+ *                longer stretches its neighbour.
  */
-
-/** Renders an ISO day as e.g. "23 October 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
-function formatDay(iso) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-}
 
 export default function RekhonDocsPage() {
   const project = getProjectBySlug(rekhon.slug)
@@ -57,7 +51,7 @@ export default function RekhonDocsPage() {
           </p>
 
           <div style={{ animationDelay: '0.18s' }} className="rise mt-8 flex flex-wrap items-center gap-3">
-            <Button variant="outline" asChild>
+            <Button variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal" asChild>
               <a href={rekhon.repo} target="_blank" rel="noreferrer">
                 <Github />
                 Source on GitHub
@@ -68,7 +62,7 @@ export default function RekhonDocsPage() {
 
         <div className="mt-14 space-y-6">
           {docsMeta.intro.map((p, i) => (
-            <p key={p.slice(0, 40)} className="max-w-[68ch] text-lg leading-relaxed text-foreground">
+            <p key={p.slice(0, 40)} className="max-w-[52ch] text-lg leading-relaxed text-foreground">
               {p}
             </p>
           ))}
@@ -94,7 +88,7 @@ export default function RekhonDocsPage() {
             {section.body.map((para, i) => (
               <p
                 key={para.slice(0, 40)}
-                className="mt-5 max-w-[68ch] text-lg leading-relaxed text-foreground"
+                className="mt-5 max-w-[52ch] text-lg leading-relaxed text-foreground"
               >
                 {para}
               </p>
@@ -106,15 +100,14 @@ export default function RekhonDocsPage() {
           </section>
         ))}
 
-
-        <section aria-labelledby="library-title" className="mt-16">
+        <section aria-labelledby="library-title" className="mt-28">
           <h2
             id="library-title"
             className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
           >
             Now the papers themselves
           </h2>
-          <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-foreground">
+          <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-foreground">
             That was the short version. Underneath it sit {docTotals.documents} documents and{' '}
             {docTotals.pages} pages, free to download, none of which you need in order to have
             understood the article above. Each one gets the same four lines so you can tell in ten
@@ -150,12 +143,12 @@ export default function RekhonDocsPage() {
             >
               {group.title}
             </h2>
-            <p className="mt-4 max-w-[66ch] leading-relaxed text-foreground">
+            <p className="mt-4 max-w-[52ch] leading-relaxed text-foreground">
               {group.blurb}
             </p>
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
+            <div className="mt-8 grid grid-cols-1 gap-6 [&:has(details[open])]:items-start lg:grid-cols-2">
               {group.docs.map((doc, i) => (
-                <div key={doc.slug} className="h-full">
+                <div key={doc.slug}>
                   <DocCard doc={doc} form={docsMeta.form} />
                 </div>
               ))}
@@ -172,13 +165,13 @@ export default function RekhonDocsPage() {
           >
             Three ideas for redrawing it, and what was adopted
           </h2>
-          <p className="mt-4 max-w-[66ch] leading-relaxed text-foreground">
+          <p className="mt-4 max-w-[52ch] leading-relaxed text-foreground">
             In October, three separate proposals redrew all 25 screens three different ways, each
             arguing with the one before it. The app took a fourth route in November. The proposals
             and the decision live on their own page.
           </p>
           <div className="mt-7">
-            <Button asChild>
+            <Button className="h-auto min-h-11 max-w-full whitespace-normal" asChild>
               <Link to="/rekhon/design">
                 <Palette />
                 The design proposals
@@ -194,15 +187,15 @@ export default function RekhonDocsPage() {
           >
             Where these come from
           </h2>
-          <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-foreground">
+          <p className="mt-4 max-w-[52ch] text-lg leading-relaxed text-foreground">
             All {docTotals.documents} are copies of files in the app&rsquo;s own repository, taken
-            at version {docsSource.version} on {formatDay(docsSource.copiedOn)} — the path under
+            at version {docsSource.version} on {formatDay(docsSource.copiedOn, 'long')} — the path under
             each download button is where the original lives. The picture book is the exception: it
-            was rebuilt from the app as of {formatDay(docsSource.screensAsOf)}. They are written and rebuilt
+            was rebuilt from the app as of {formatDay(docsSource.screensAsOf, 'long')}. They are written and rebuilt
             alongside the code, not assembled for this page, which is the only reason the figures in
             them are worth anything.
           </p>
-          <p className="mt-6 max-w-[68ch] text-lg leading-relaxed text-foreground">
+          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-foreground">
             One difference worth explaining before you notice it yourself. The case study counts{' '}
             {rekhonCounted.tests} tests and {rekhonCounted.adrs} decision records, because it counts
             the public branch, which is still at v{rekhonCounted.version}. These documents describe
@@ -210,7 +203,7 @@ export default function RekhonDocsPage() {
             {docsSource.adrs}. Same project, a fortnight apart, and both numbers were counted rather
             than remembered.
           </p>
-          <p className="mt-6 max-w-[68ch] text-lg leading-relaxed text-foreground">
+          <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-foreground">
             Every one of them is printed by a script from a source that lives beside the code, so
             none is a second copy somebody has to remember to update. Two go further: the picture
             book is assembled from the screenshots the test suite itself records, and the map is
@@ -218,22 +211,22 @@ export default function RekhonDocsPage() {
             failing the build. The honest report is the one I would read first if I were deciding
             whether to trust the other ten.
           </p>
-          <div className="mt-8 flex flex-wrap gap-6">
+          <div className="mt-6 flex flex-wrap gap-x-6">
             <Link
               to="/rekhon"
-              className="inline-flex items-center gap-2 rounded-sm text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-link"
             >
               What the app is
             </Link>
             <Link
               to={rekhon.caseStudy}
-              className="inline-flex items-center gap-2 rounded-sm text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-link"
             >
               How it was built
             </Link>
             <Link
               to="/journal"
-              className="inline-flex items-center gap-2 rounded-sm text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-link"
             >
               Journal entries
             </Link>

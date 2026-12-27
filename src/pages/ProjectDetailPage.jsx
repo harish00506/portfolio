@@ -13,6 +13,8 @@
  *            2026-11-29 - The result figures moved from the Result chapter to just under the header.
  *            2026-11-29 - Reading time in the category line, and an "On this page" list on case studies long enough to need one.
  *            2026-12-26 - Screenshots come from src/data/screenshots.js.
+ *            2026-12-27 - Chapter lines cut from about 100 characters to 75 (as in ProseBlock), journal entries start on the
+ *            chapters' text column, and one or three screenshots no longer leave an empty half row.
  */
 import { Link, useParams } from 'react-router-dom'
 import { ExternalLink, Github } from 'lucide-react'
@@ -33,7 +35,22 @@ import Screenshot from '../components/Screenshot.jsx'
 import { Button } from '@/components/ui/button'
 import { countWords, readingMinutes, contentsWorthShowing } from '@/lib/readingTime'
 import { uniqueHeadingId } from '@/lib/headingId'
+import { formatDay } from '@/lib/formatDay'
 import NotFoundPage from './NotFoundPage.jsx'
+
+// The build-journal section's heading, shared by its h2 and the contents list.
+const journalHeading = { id: 'journal-title', label: 'How the thinking moved' }
+
+/**
+ * Classes for the Action chapter's screenshots. One alone sits under the text column; an odd set opens
+ * with a full-width picture. Both used to leave half a row empty.
+ *
+ * Input:  count - how many screenshots there are. Output: a class string.
+ */
+function screenGrid(count) {
+  if (count === 1) return 'md:ml-[15rem]' // the chapter grid's 12rem label column plus its 3rem gap
+  return `grid gap-6 sm:grid-cols-2 ${count % 2 ? 'sm:[&>figure:first-child]:col-span-2' : ''}`
+}
 
 /**
  * One chapter of the story (Situation, Task, Action or Result): the label beside a readable text
@@ -50,7 +67,7 @@ function Chapter({ id, label, heading, text, media }) {
   // one, the label stays the h2 so the older case studies keep their heading outline unchanged.
   return (
     <section className="reveal pt-10">
-      <div className="grid gap-4 md:grid-cols-[12rem_1fr] md:gap-12">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-12">
         {heading ? (
           <span aria-hidden className="hidden md:block" />
         ) : (
@@ -63,7 +80,7 @@ function Chapter({ id, label, heading, text, media }) {
             </h2>
           )}
           {text && (
-            <p className={`max-w-[68ch] text-lg leading-relaxed text-foreground/85${heading ? ' mt-5' : ''}`}>
+            <p className={`max-w-[52ch] text-pretty text-lg leading-relaxed text-foreground${heading ? ' mt-5' : ''}`}>
               {text}
             </p>
           )}
@@ -81,9 +98,6 @@ function Chapter({ id, label, heading, text, media }) {
  * Input:  slug - the current project's slug (known to exist).
  * Output: { prev, next } project objects.
  */
-// The build-journal section's heading, shared by its h2 and the contents list.
-const journalHeading = { id: 'journal-title', label: 'How the thinking moved' }
-
 function neighbours(slug) {
   const i = projects.findIndex((p) => p.slug === slug)
   const at = (k) => projects[(k + projects.length) % projects.length]
@@ -134,7 +148,7 @@ export default function ProjectDetailPage() {
           <CodeSample key={sample.filename} sample={sample} />
         ))}
         {screenshots.length > 0 && (
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className={screenGrid(screenshots.length)}>
             {screenshots.map((shot) => (
               <Screenshot key={shot.src} shot={shot} />
             ))}
@@ -164,13 +178,13 @@ export default function ProjectDetailPage() {
           All work
         </Link>
 
-        <ProjectSubNav name={name} pages={pages} current={`/works/${slug}`} className="mt-6" />
+        <ProjectSubNav name={name} pages={pages} current={`/works/${slug}`} className="mt-2" />
 
         <header className={pages.length ? 'mt-8' : 'mt-10'}>
-          <h1 data-morph={`/works/${slug}`} className="display max-w-[14ch] text-balance text-[clamp(3rem,10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-foreground">
+          <h1 data-morph={`/works/${slug}`} className="display max-w-[14ch] text-balance text-[clamp(min(3rem,17vw),10vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.04em] text-foreground">
             {name}
           </h1>
-          <p className="kicker mt-4">
+          <p className="kicker mt-4 flex-wrap gap-x-4 gap-y-0.5">
             {[...categories, 'Case study', `${minutes} min read`].join(', ')}
             {note && <span className="text-brand-accent">{note}</span>}
           </p>
@@ -179,7 +193,7 @@ export default function ProjectDetailPage() {
           {(links.live || links.github) && (
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {links.live && (
-                <Button asChild>
+                <Button className="h-11" asChild>
                   <a href={links.live} target="_blank" rel="noreferrer">
                     <ExternalLink />
                     Live site
@@ -187,7 +201,7 @@ export default function ProjectDetailPage() {
                 </Button>
               )}
               {links.github && (
-                <Button variant="outline" asChild>
+                <Button variant="outline" className="h-11" asChild>
                   <a href={links.github} target="_blank" rel="noreferrer">
                     <Github />
                     Source code
@@ -239,7 +253,7 @@ export default function ProjectDetailPage() {
             >
               {journalHeading.label}
             </h2>
-            <p className="mt-4 max-w-[66ch] leading-relaxed text-muted-foreground">
+            <p className="mt-4 max-w-[52ch] leading-relaxed text-muted-foreground">
               Dated entries on the decisions behind this project, each linking to the record it came
               from.
             </p>
@@ -248,13 +262,13 @@ export default function ProjectDetailPage() {
                 <li key={entry.slug}>
                   <Link
                     to={`/journal/${entry.slug}`}
-                    className="group flex flex-col gap-1.5 py-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-baseline sm:gap-6"
+                    className="group flex flex-col gap-1.5 rounded-sm py-5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:flex-row sm:items-baseline sm:gap-6 md:gap-12"
                   >
                     <time
                       dateTime={entry.date}
-                      className="min-w-[7rem] flex-none text-sm font-medium text-muted-foreground"
+                      className="flex-none text-sm font-medium tabular-nums sm:w-28 md:w-48 text-muted-foreground"
                     >
-                      {entry.date}
+                      {formatDay(entry.date)}
                     </time>
                     <span className="min-w-0">
                       <span className="block text-lg font-medium leading-snug text-foreground transition-colors group-hover:text-primary">

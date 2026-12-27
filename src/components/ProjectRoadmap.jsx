@@ -9,6 +9,9 @@
  * Changelog: 2026-10-11 - Created for the Rekhon case study.
  *            2026-11-29 - Removed the "Where it stands" eyebrow above the heading.
  *            2026-11-29 - Heading text and id exported as roadmapHeading for the case-study contents list.
+ *            2026-12-27 - A shipped item's version sits tight under its own title (it was as close to the
+ *            next one), lane titles outrank their items, `code` in a title is
+ *            set as code, and a linked title has an underline that can be seen.
  */
 
 // The section's heading and its id, exported so a page's "On this page" list links here with the
@@ -19,8 +22,19 @@ const LANE_STYLE = {
   shipped: { dot: 'bg-primary', label: 'text-foreground' },
   current: { dot: 'bg-brand-accent', label: 'text-foreground' },
   open: { dot: 'bg-brand-accent/60', label: 'text-foreground' },
-  designed: { dot: 'border border-border bg-transparent', label: 'text-muted-foreground' },
-  blocked: { dot: 'border border-primary/50 bg-transparent', label: 'text-muted-foreground' },
+  designed: { dot: 'border border-muted-foreground bg-transparent', label: 'text-muted-foreground' },
+  blocked: { dot: 'border border-primary bg-transparent', label: 'text-muted-foreground' },
+}
+
+/**
+ * A roadmap title with its `backticked` names set as code. The titles are written like commit subjects,
+ * and the raw backticks used to show on the page.
+ *
+ * Input:  text - string. Output: an array of strings and <code> elements.
+ */
+function withCode(text) {
+  // Splitting on a capturing group puts the backticked parts at the odd positions.
+  return text.split(/`([^`]+)`/).map((part, i) => (i % 2 ? <code key={i} className="font-mono text-[0.9em]">{part}</code> : part))
 }
 
 /**
@@ -39,35 +53,37 @@ function Lane({ lane }) {
     <section aria-labelledby={`lane-${id}`} className="min-w-0">
       <h3
         id={`lane-${id}`}
-        className="flex items-center gap-2.5 text-sm font-medium text-muted-foreground"
+        className="flex items-baseline gap-2.5 text-base font-semibold text-foreground"
       >
-        <span aria-hidden className={`h-2 w-2 flex-none rounded-full ${style.dot}`} />
-        {label}
-        <span className="text-muted-foreground">{items.length}</span>
+        <span aria-hidden className={`h-2 w-2 flex-none -translate-y-px rounded-full ${style.dot}`} />
+        <span>
+          {label}{' '}
+          <span className="ml-1 text-sm font-medium tabular-nums text-muted-foreground">{items.length}</span>
+        </span>
       </h3>
 
-      <ul className={`mt-4 ${compact ? 'space-y-1.5' : 'space-y-4'}`}>
+      <ul className={`mt-4 ${compact ? 'space-y-3.5' : 'space-y-4'}`}>
         {items.map((item) => (
-          <li key={item.title} className="min-w-0 text-sm leading-relaxed">
+          <li key={item.title} className={`min-w-0 text-sm ${compact ? 'leading-snug' : 'leading-relaxed'}`}>
             <p className={`font-medium ${style.label}`}>
               {item.href ? (
                 <a
                   href={item.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="rounded-sm underline decoration-border decoration-1 underline-offset-[3px] transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-sm py-1 underline decoration-primary/60 decoration-1 underline-offset-[3px] transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  {item.title}
+                  {withCode(item.title)}
                 </a>
               ) : (
-                item.title
+                withCode(item.title)
               )}
             </p>
             {item.detail && (
               <p className="mt-1 max-w-[62ch] text-muted-foreground">{item.detail}</p>
             )}
             {item.ref && (
-              <p className="mt-1 text-sm font-medium text-muted-foreground">
+              <p className={`text-muted-foreground ${compact ? '' : 'mt-1 font-medium'}`}>
                 {item.ref}
               </p>
             )}
@@ -94,10 +110,10 @@ export default function ProjectRoadmap({ roadmap }) {
   return (
     <section
       aria-labelledby={roadmapHeading.id}
-      className="rounded-lg bg-secondary p-6 sm:p-10"
+      className="rounded-lg bg-secondary p-[min(1.5rem,7vw)] sm:p-10"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-        <div>
+        <div className="min-w-0">
           <h2
             id={roadmapHeading.id}
             className="display text-balance text-3xl font-bold leading-tight text-foreground sm:text-4xl"
@@ -125,13 +141,13 @@ export default function ProjectRoadmap({ roadmap }) {
         )}
       </div>
 
-      <div className="mt-9 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
+      <div className="mt-9 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-14">
         <div className="space-y-10">{shipped.map((lane) => <Lane key={lane.id} lane={lane} />)}</div>
         <div className="space-y-10">{rest.map((lane) => <Lane key={lane.id} lane={lane} />)}</div>
       </div>
 
       {source && (
-        <p className="mt-10 pt-5 text-xs leading-relaxed text-muted-foreground">
+        <p className="mt-10 max-w-[62ch] text-sm leading-relaxed text-muted-foreground">
           Read from {source}. Items that are designed, open or blocked are labelled as such and are
           not claimed as shipped.
         </p>
