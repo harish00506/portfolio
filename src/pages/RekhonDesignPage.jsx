@@ -19,6 +19,8 @@ import { designMeta, designDocs, designTotals } from '../data/rekhonDesign.js'
  *            2026-11-29 - Scroll reveals removed, no arrow icon on the back button, commas in the totals heading.
  *            2026-12-26 - The closing section says what was adopted, read from the data file.
  *            2026-11-29 - ProjectSubNav at the top replaces the "The app as it is" button.
+ *            2026-12-27 - Text lines hold about 75 characters. 44px targets on the button and closing links, and large text wraps button labels instead of pushing them off the page.
+ *            Opening one card no longer stretches its neighbour.
  */
 export default function RekhonDesignPage() {
   const project = getProjectBySlug(rekhon.slug)
@@ -37,7 +39,7 @@ export default function RekhonDesignPage() {
           </p>
 
           <div style={{ animationDelay: '0.18s' }} className="rise mt-8 flex flex-wrap items-center gap-3">
-            <Button variant="outline" asChild>
+            <Button variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal" asChild>
               <a href={rekhon.repo} target="_blank" rel="noreferrer">
                 <Github />
                 Source on GitHub
@@ -48,7 +50,7 @@ export default function RekhonDesignPage() {
 
         <div className="mt-14 space-y-6">
           {designMeta.intro.map((p, i) => (
-            <p key={p.slice(0, 40)} className="max-w-[68ch] text-lg leading-relaxed text-foreground">
+            <p key={p.slice(0, 40)} className="max-w-[52ch] text-lg leading-relaxed text-foreground">
               {p}
             </p>
           ))}
@@ -58,9 +60,9 @@ export default function RekhonDesignPage() {
           <h2 id="proposals-title" className="display text-balance text-2xl font-bold leading-tight text-foreground sm:text-3xl">
             {designTotals.documents} documents, {designTotals.pages} pages
           </h2>
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
+          <div className="mt-8 grid grid-cols-1 gap-6 [&:has(details[open])]:items-start lg:grid-cols-2">
             {designDocs.map((doc) => (
-              <div key={doc.slug} className="h-full">
+              <div key={doc.slug}>
                 <DocCard doc={doc} form={designMeta.form} />
               </div>
             ))}
@@ -75,26 +77,26 @@ export default function RekhonDesignPage() {
             {designMeta.adopted.title}
           </h2>
           {designMeta.adopted.paragraphs.map((p) => (
-            <p key={p.slice(0, 40)} className="mt-4 max-w-[68ch] text-lg leading-relaxed text-foreground">
+            <p key={p.slice(0, 40)} className="mt-4 max-w-[52ch] text-lg leading-relaxed text-foreground">
               {p}
             </p>
           ))}
-          <div className="mt-8 flex flex-wrap gap-6">
+          <div className="mt-6 flex flex-wrap gap-x-6">
             <Link
               to="/rekhon/docs"
-              className="inline-flex items-center gap-2 rounded-sm text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-link"
             >
               The documents
             </Link>
             <Link
               to="/rekhon"
-              className="inline-flex items-center gap-2 rounded-sm text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-link"
             >
               What the app is
             </Link>
             <Link
               to={rekhon.caseStudy}
-              className="inline-flex items-center gap-2 rounded-sm text-base font-semibold text-foreground underline decoration-primary decoration-2 underline-offset-[6px] transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="text-link"
             >
               How it was built
             </Link>
