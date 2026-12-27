@@ -5,6 +5,7 @@
  * What: The "On this page" contents box: a title and a list of in-page links.
  * Result: One definition of the box. Same markup the three hand-written copies had.
  * Changelog: 2026-11-29 - Created from the three copies on RekhonPage and RekhonDocsPage.
+ *            2026-12-27 - Each link is a 46 px tap target; they were 21 px tall on a phone.
  */
 
 /**
@@ -21,14 +22,14 @@ export default function OnThisPage({ items, title = 'On this page', ordered = fa
   if (!items?.length) return null
   const List = ordered ? 'ol' : 'ul'
   return (
-    <nav aria-label={title} className={`${className} rounded-lg bg-secondary p-6`}>
+    <nav aria-label={title} className={`${className} rounded-lg bg-secondary px-6 pb-3.5 pt-6`}>
       <h2 className="display text-xl font-bold text-foreground">{title}</h2>
-      <List className="mt-4 grid gap-2 sm:grid-cols-2">
+      <List className="mt-1.5 grid gap-x-8 sm:grid-cols-2">
         {items.map((item) => (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
-              className="rounded-sm leading-relaxed text-foreground underline decoration-primary/60 underline-offset-[4px] transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="inline-block max-w-full break-words rounded-sm py-2.5 leading-relaxed text-foreground underline decoration-primary/60 underline-offset-[4px] transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {item.label}
               {item.note != null && (

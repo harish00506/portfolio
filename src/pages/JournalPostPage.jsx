@@ -8,6 +8,7 @@ import { Badge } from '@/components/ui/badge'
 import { countWords, readingMinutes, contentsWorthShowing } from '@/lib/readingTime'
 import { uniqueHeadingId } from '@/lib/headingId'
 import { getEntryBySlug, publishedEntries } from '../data/journal.js'
+import { formatDay } from '../lib/formatDay.js'
 import { getProjectBySlug } from '../data/portfolio.js'
 
 /**
@@ -24,28 +25,23 @@ import { getProjectBySlug } from '../data/portfolio.js'
  *            2026-11-29 - The "Build journal" back link is a 44 px tall tap target.
  *            2026-11-29 - Reading time in the date line, and an "On this page" list for posts long enough to need one.
  *            2026-12-26 - Reading progress bar; the title arrives from the list it was clicked in.
+ *            2026-12-27 - "Earlier" and "Later" pointed the wrong way round: the list runs newest
+ *            first, so the entry before this one is the later one. The project link in the date
+ *            line is underlined, because the plain text beside it is the same colour. A long
+ *            identifier in the source label wraps instead of running out of its card at 320 px.
  */
 
-/** Renders an ISO day as e.g. "25 July 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
-function formatDay(iso) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-}
-
 /**
- * Previous and next published entries in date order.
+ * The entries published just before and just after this one.
  *
  * Input:  slug - the current entry's slug.
- * Output: { prev, next } — either may be undefined at the ends of the list (no wraparound, because
- *         a two-entry journal would otherwise link an entry to itself).
+ * Output: { earlier, later }. `publishedEntries` is newest first, so the later entry comes before
+ *         this one. Either may be undefined at the ends of the list (no wraparound, because a
+ *         two-entry journal would otherwise link an entry to itself).
  */
 function neighbours(slug) {
   const i = publishedEntries.findIndex((e) => e.slug === slug)
-  return { prev: publishedEntries[i - 1], next: publishedEntries[i + 1] }
+  return { earlier: publishedEntries[i + 1], later: publishedEntries[i - 1] }
 }
 
 export default function JournalPostPage() {
@@ -56,7 +52,7 @@ export default function JournalPostPage() {
   if (!entry || entry.status !== 'published') return <NotFoundPage />
 
   const { title, date, summary, tags = [], body = [], source, compiled, project } = entry
-  const { prev, next } = neighbours(slug)
+  const { earlier, later } = neighbours(slug)
   const parent = project ? getProjectBySlug(project) : undefined
 
   // Journal h2 blocks carry no id in the data, so each gets one from its text for the contents list.
@@ -77,11 +73,11 @@ export default function JournalPostPage() {
         </Link>
 
         <header className="mt-10">
-          <h1 data-morph={`/journal/${slug}`} className="display rise max-w-[22ch] text-balance text-[clamp(1.875rem,6vw,4.25rem)] font-extrabold leading-[0.98] text-foreground">
+          <h1 data-morph={`/journal/${slug}`} className="display rise max-w-[22ch] text-balance break-words text-[clamp(1.875rem,6vw,4.25rem)] font-extrabold leading-[0.98] text-foreground">
             {title}
           </h1>
-          <p style={{ animationDelay: '0.06s' }} className="kicker rise mt-4">
-            <time dateTime={date}>{formatDay(date)}</time>
+          <p style={{ animationDelay: '0.06s' }} className="kicker rise mt-4 flex-wrap">
+            <time dateTime={date}>{formatDay(date, 'long')}</time>
             {parent && (
               <>
                 <span aria-hidden className="text-muted-foreground">
@@ -89,7 +85,7 @@ export default function JournalPostPage() {
                 </span>
                 <Link
                   to={parent.appPage ?? `/works/${parent.slug}`}
-                  className="transition-colors hover:text-primary"
+                  className="rounded-sm underline decoration-primary/60 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   {parent.name}
                 </Link>
@@ -100,7 +96,7 @@ export default function JournalPostPage() {
             </span>
             <span>{minutes} min read</span>
           </p>
-          <p style={{ animationDelay: '0.12s' }} className="rise mt-6 max-w-3xl text-xl leading-relaxed text-foreground">{summary}</p>
+          <p style={{ animationDelay: '0.12s' }} className="rise mt-6 max-w-[52ch] text-pretty text-xl leading-relaxed text-foreground">{summary}</p>
 
           {tags.length > 0 && (
             <div style={{ animationDelay: '0.18s' }} className="rise mt-7 flex flex-wrap gap-2">
@@ -113,7 +109,7 @@ export default function JournalPostPage() {
           )}
 
           {compiled && (
-            <p style={{ animationDelay: '0.24s' }} className="rise mt-8 max-w-[68ch] rounded-lg bg-secondary p-4 text-sm leading-relaxed text-foreground">
+            <p style={{ animationDelay: '0.24s' }} className="rise mt-8 max-w-[56ch] text-pretty rounded-lg bg-secondary p-4 text-sm leading-relaxed text-foreground">
               Compiled from the repository’s decision records and changelog rather than written as a
               first-person account. The reasoning is the project’s; the summarising is editorial.
               {source && ' The record itself is linked at the end.'}
@@ -138,44 +134,44 @@ export default function JournalPostPage() {
               href={source.href}
               target="_blank"
               rel="noreferrer"
-              className="group mt-3 inline-flex max-w-full items-start gap-2 rounded-sm text-lg font-medium leading-snug text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="mt-1 inline-flex max-w-full items-start gap-2 rounded-sm py-2.5 text-lg font-medium leading-snug text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
-              <span className="min-w-0">{source.label}</span>
+              <span className="min-w-0 break-words">{source.label}</span>
               <ExternalLink size={16} aria-hidden className="mt-1.5 flex-none" />
             </a>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+            <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">
               Read the decision at its source instead of taking this summary on trust.
             </p>
           </aside>
         )}
 
-        {(prev || next) && (
-          <nav aria-label="Other entries" className="mt-20 grid gap-6 pt-10 sm:grid-cols-2">
-            {prev ? (
+        {(earlier || later) && (
+          <nav aria-label="Other entries" className="mt-20 grid gap-6 sm:grid-cols-2">
+            {earlier ? (
               <Link
-                to={`/journal/${prev.slug}`}
-                className="group rounded-sm py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                to={`/journal/${earlier.slug}`}
+                className="group rounded-sm py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
               >
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
                   Earlier
                 </span>
                 <p className="display mt-2 max-w-[24ch] text-balance text-xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
-                  {prev.title}
+                  {earlier.title}
                 </p>
               </Link>
             ) : (
-              <span />
+              <span className="hidden sm:block" />
             )}
-            {next && (
+            {later && (
               <Link
-                to={`/journal/${next.slug}`}
-                className="group rounded-sm py-2 text-right focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:justify-self-end"
+                to={`/journal/${later.slug}`}
+                className="group rounded-sm py-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:justify-self-end sm:text-right"
               >
                 <span className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground">
                   Later
                 </span>
                 <p className="display mt-2 max-w-[24ch] text-balance text-xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary">
-                  {next.title}
+                  {later.title}
                 </p>
               </Link>
             )}

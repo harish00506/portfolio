@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Section from '../components/Section.jsx'
 import { Badge } from '@/components/ui/badge'
 import { journalMeta, publishedEntries, plannedEntries } from '../data/journal.js'
+import { formatDay } from '../lib/formatDay.js'
 
 /**
  * Why: The case studies say what each project became; they cannot show the order the decisions
@@ -16,17 +17,10 @@ import { journalMeta, publishedEntries, plannedEntries } from '../data/journal.j
  *            of a dashed rule, full-ink summaries.
  *            2026-11-29 - Scroll reveals removed.
  *            2026-12-26 - Entries reveal on scroll again, in CSS (src/motion.css).
+ *            2026-12-27 - "Published" and "Planned" are a step larger than the entry titles they
+ *            group (both were 30 px); text columns hold about 75 characters; planned titles are
+ *            headings, and their source links are 44 px tap targets.
  */
-
-/** Renders an ISO day as e.g. "25 Jul 2026". Input: iso - 'YYYY-MM-DD'. Output: string. */
-function formatDay(iso) {
-  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-}
 
 /**
  * One published entry in the list.
@@ -41,9 +35,9 @@ function PublishedRow({ entry }) {
     <li className="reveal">
         <Link
           to={`/journal/${slug}`}
-          className="group block rounded-sm py-7 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="group block rounded-sm py-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
         >
-          <h3 data-morph={`/journal/${slug}`} className="display max-w-[30ch] text-balance text-2xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary sm:text-3xl">
+          <h3 data-morph={`/journal/${slug}`} className="display max-w-[30ch] text-balance break-words text-2xl font-bold leading-tight text-foreground transition-colors group-hover:text-primary sm:text-3xl">
             {title}
           </h3>
           <div className="mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1">
@@ -59,7 +53,7 @@ function PublishedRow({ entry }) {
               </span>
             )}
           </div>
-          <p className="mt-3 max-w-[68ch] leading-relaxed text-foreground">
+          <p className="mt-3 max-w-[52ch] text-pretty leading-relaxed text-foreground">
             {summary}
           </p>
 
@@ -94,14 +88,14 @@ function PlannedRow({ entry }) {
         {formatDay(date)}
       </time>
       <div className="min-w-0">
-        <p className="font-medium leading-snug text-foreground">{title}</p>
-        {scope && <p className="mt-1 max-w-[62ch] leading-relaxed text-foreground">{scope}</p>}
+        <h3 className="font-medium leading-snug text-foreground">{title}</h3>
+        {scope && <p className="mt-1 max-w-[52ch] text-pretty leading-relaxed text-foreground">{scope}</p>}
         {source && (
           <a
             href={source.href}
             target="_blank"
             rel="noreferrer"
-            className="mt-1.5 inline-block rounded-sm text-sm font-medium text-foreground underline decoration-primary underline-offset-[3px] transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="-mb-3 inline-block max-w-full break-words rounded-sm py-3 text-sm font-medium text-foreground underline decoration-primary underline-offset-[3px] transition-colors hover:text-primary hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             {source.label}
           </a>
@@ -119,11 +113,11 @@ export default function JournalPage() {
       className="pt-28 sm:pt-32"
       headingLevel={1}
     >
-      <div className="max-w-[72ch]">
-        <p className="text-xl leading-relaxed text-foreground">
+      <div>
+        <p className="max-w-[52ch] text-pretty text-xl leading-relaxed text-foreground">
           {journalMeta.intro}
         </p>
-        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+        <p className="mt-5 max-w-[56ch] text-pretty text-sm leading-relaxed text-muted-foreground">
           {journalMeta.provenanceNote}
         </p>
       </div>
@@ -131,7 +125,7 @@ export default function JournalPage() {
       {publishedEntries.length > 0 && (
         <>
           <div className="mt-16 flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className="display text-2xl font-bold leading-tight text-foreground sm:text-3xl">Published</h2>
+            <h2 className="display text-3xl font-bold leading-tight text-foreground sm:text-4xl">Published</h2>
             <span className="text-sm font-medium text-muted-foreground">
               {publishedEntries.length} entries
             </span>
@@ -147,12 +141,12 @@ export default function JournalPage() {
       {plannedEntries.length > 0 && (
         <div className="mt-20">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 className="display text-2xl font-bold leading-tight text-foreground sm:text-3xl">Planned</h2>
+            <h2 className="display text-3xl font-bold leading-tight text-foreground sm:text-4xl">Planned</h2>
             <span className="text-sm font-medium text-muted-foreground">
               {journalMeta.cadenceLabel}
             </span>
           </div>
-          <p className="mt-6 max-w-[68ch] leading-relaxed text-foreground">
+          <p className="mt-6 max-w-[52ch] text-pretty leading-relaxed text-foreground">
             These are scheduled topics, each tied to a decision already recorded in the repository.
             They are not drafts being withheld, and nothing below has been written yet.
           </p>
