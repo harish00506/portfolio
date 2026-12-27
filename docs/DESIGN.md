@@ -88,13 +88,16 @@ moves. These are uses of psychology to orient people; nothing here pressures the
 
 | Role | Family | Size | Weight | Line height | Tracking |
 |---|---|---|---|---|---|
-| Name (home h1) | Bricolage Grotesque | clamp(4.5rem, 22vw, 17rem) | 700 | 0.86 | -0.05em |
+| Name (home h1) | Bricolage Grotesque | min(26vw, clamp(4.5rem, 22vw, 17rem)) | 700 | 0.86 | -0.05em |
 | Closing headline | Bricolage Grotesque | clamp(4rem, 18vw, 15rem) | 700 | 0.84 | -0.045em |
-| Case-study title | Bricolage Grotesque | clamp(3rem, 10vw, 7.5rem) | 700 | 0.9 | -0.04em |
+| Case-study title | Bricolage Grotesque | clamp(min(3rem, 17vw), 10vw, 7.5rem) | 700 | 0.9 | -0.04em |
 | Section title | Bricolage Grotesque | clamp(2.75rem, 8vw, 6rem) | 700 | 0.94 | -0.035em |
 | Small headings | Bricolage Grotesque | 1.125 to 2.25rem | 600 to 700 | 1.02 to 1.25 | -0.01em |
 | Body | Atkinson Hyperlegible Next | 1 to 1.5rem | 400 | 1.6 | 0 |
 | Code only | Martian Mono | 0.8rem | 400 | 1.6 | 0 |
+
+Running text is at most `52ch` wide, about 75 characters: `ch` is the width of Atkinson's wide zero, so `68ch`
+held nearly 100.
 
 All three are open-licensed and self-hosted. Bricolage is pinned to its largest optical size, so do not set
 running text in it.
@@ -108,6 +111,8 @@ running text in it.
 ## Components
 
 - **Primary button:** accent fill, one per view. **Secondary:** outline.
+- **Standalone text link** (`.text-link`): ink text, accent underline, 44 px target.
+- **Dialogs and the phone menu** take `.roomy-close`, which makes the generated close button 44 px.
 - **Nav link:** 44 px target; the current page is a filled tab.
 - **Proof tile** (`ProofStrip`): a figure, what it counts, and its project. The whole tile links to the case study.
 - **Project card:** `lead` (full width, with a screen), `compact` (home), `full` (/works).

@@ -6,6 +6,8 @@
  *         where the browser supports scroll timelines, on screen, without reduced motion. Elsewhere, and
  *         with JavaScript off, every element simply sits in its final place.
  * Changelog: 2026-12-26 - Created.
+ *            2026-12-27 - Curves are the shared --ease-out token. Quick filter clicks on /works all count,
+ *            and the gallery's hover zoom needs a pointer that hovers.
  *
  * `animation-timeline` always follows the `animation` shorthand, which resets it.
  * A scroll-linked element must not sit inside an `overflow: hidden` box: view() would track that box
@@ -129,7 +131,7 @@
 
 [data-transition='page']::view-transition-old(root) { animation: page-out 120ms ease-in both; }
 [data-transition='page']::view-transition-new(root) {
-  animation: page-in 280ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+  animation: page-in 280ms var(--ease-out) 60ms both;
 }
 
 /* Into Rekhon: its page, already green, opens as a circle from the point that was clicked. Out again:
@@ -153,7 +155,7 @@
 /* The clicked project's title travels to the case study's heading, and back. */
 ::view-transition-group(morph) {
   animation-duration: 320ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-timing-function: var(--ease-out);
 }
 
 /* After an in-app page change the transition is the entrance, so the load entrance stays off. This is a
@@ -161,10 +163,14 @@
 [data-navigated] :is(.rise, .rise-scale) { animation: none; }
 
 /* On /works each card is named, so the ones that stay glide to their new cell. */
+/* The page itself stays live while cards glide: a captured root ignores clicks until the end, so quick
+   changes of filter were dropped. */
+[data-transition='filter'] { view-transition-name: none; }
+[data-transition='filter']::view-transition { pointer-events: none; }
 [data-transition='filter'] .filter-card { view-transition-name: var(--card-name); }
 [data-transition='filter']::view-transition-group(*) {
   animation-duration: 260ms;
-  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-timing-function: var(--ease-out);
 }
 
 /* ---- Pointer effects (src/lib/pointerEffects.js) -------------------------- */
@@ -185,7 +191,7 @@
   .spotlight:hover::before { opacity: 1; }
 }
 
-[data-magnetic] { transition: translate 0.2s ease-out, background-color 0.2s, border-color 0.2s, color 0.2s; }
+[data-magnetic] { transition: translate 0.2s var(--ease-out), scale 0.15s var(--ease-out), background-color 0.2s, border-color 0.2s, color 0.2s; }
 
 .cursor-label {
   position: fixed;
@@ -222,8 +228,11 @@
   /* A card gives slightly under the press, so a slow tap still feels received. */
   .press { transition: scale 0.15s ease-out; }
   .press:has(> a:first-child:active) { scale: 0.985; }
+  [data-magnetic]:active { scale: 0.97; }
 
   .showcase-strip { scroll-behavior: smooth; }
-  .showcase-image { transition: scale 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
-  button:hover .showcase-image { scale: 1.03; }
+  .showcase-image { transition: scale 0.3s var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    button:hover .showcase-image { scale: 1.03; }
+  }
 }

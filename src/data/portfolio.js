@@ -35,6 +35,14 @@ export const profile = {
   ],
 }
 
+// The four facts beside the introduction on /about.
+export const profileFacts = [
+  { k: 'Focus', v: 'AI, backend, full-stack' },
+  { k: 'Stack', v: 'Java, Python, JavaScript' },
+  { k: 'Based in', v: profile.location },
+  { k: 'Status', v: 'Software Developer @ CortexCraft.ai' },
+]
+
 export const skills = [
   {
     group: 'Languages',

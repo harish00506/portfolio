@@ -17,6 +17,7 @@ import { ColourWorld } from '../lib/colourWorld.js'
  *            that `data-reveal` existed to patch.
  *            2026-12-26 - Scroll motion is back at the owner's request, as CSS only (src/motion.css):
  *            the heading reveals and tinted sections open to full width. Nothing is hidden inline.
+ *            2026-12-27 - Long words in a heading wrap, so enlarged text is not cut off on phones.
  */
 export default function Section({ id, title, children, className = '', alt = false, band = false, world, headingLevel = 2 }) {
   const Heading = headingLevel === 1 ? 'h1' : 'h2'
@@ -30,7 +31,7 @@ export default function Section({ id, title, children, className = '', alt = fal
       <div className="container-x">
         {title && (
           <header className="reveal mb-10 sm:mb-16">
-            <Heading className="section-title max-w-[16ch] text-balance">{title}</Heading>
+            <Heading className="section-title max-w-[16ch] text-balance break-words">{title}</Heading>
           </header>
         )}
         {children}

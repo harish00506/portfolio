@@ -7,6 +7,7 @@
  * Result: Entering a world opens a circle at the click, leaving closes one there, and moving within a
  *         world stays an ordinary page change. The look is in motion.css, the colours in index.css.
  * Changelog: 2026-12-26 - Created.
+ *            2026-12-27 - matchBrowserBar() split out of apply(), so the theme switch can use it too.
  */
 
 const PREFIX = 'world-'
@@ -46,6 +47,16 @@ export class ColourWorld {
     const stale = [...root.classList].filter((name) => name.startsWith(PREFIX))
     root.classList.remove(...stale)
     if (world) root.classList.add(ColourWorld.className(world))
+    this.matchBrowserBar()
+  }
+
+  /**
+   * Gives the browser's own bar the page's current background. Also needed when the theme is switched by
+   * hand, which the media-query versions in index.html cannot see.
+   * Input: none. Output: none; updates every theme-color meta tag.
+   */
+  matchBrowserBar() {
+    const { document: doc } = this.win
     const colour = this.win.getComputedStyle(doc.body).backgroundColor
     doc.querySelectorAll('meta[name="theme-color"]').forEach((meta) => { meta.content = colour })
   }
